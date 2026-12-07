@@ -43,3 +43,29 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
  await expect(page.locator('#overviewChart .overview-column')).toHaveCount(24);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('Sunlight shared components cover input, guide, workspace and analytics',async({page})=>{
+ await page.goto('/');
+ await page.locator('#pdfEntry>summary').click();
+ await expect(page.locator('#billPdf')).toBeVisible();
+ await page.locator('#pdfEntry>summary').click();
+ await page.locator('#guide>summary').click();
+ await expect(page.locator('#guideNext')).toBeVisible();
+ const height=(await page.locator('#guideSlides').boundingBox()).height;
+ await page.locator('#guideNext').click();
+ expect(Math.abs((await page.locator('#guideSlides').boundingBox()).height-height)).toBeLessThan(2);
+ await page.locator('#guide>summary').click();
+ await page.locator('#homeDemo').click();
+ await expect(page.locator('#prefs')).toBeVisible();
+ await expect(page.locator('#output .recommend')).toHaveCSS('background-color','rgb(255, 250, 233)');
+ await page.locator('#openUsage').click();
+ await expect(page.locator('#usagePanel .chart-section')).toHaveCount(10);
+ await expect(page.locator('#heat .heatrow span')).toHaveCount(168);
+ await expect(page.locator('.heat-legend')).toBeVisible();
+ await page.locator('#openRanking').click();
+ await page.locator('#openOffer').click();
+ await expect(page.locator('#offerName')).toBeVisible();
+ await page.locator('[data-panel="retentionPanel"]').click();
+ await expect(page.locator('#retention')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
