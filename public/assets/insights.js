@@ -4,7 +4,7 @@ const oneDecimal=n=>n.toLocaleString('he-IL',{maximumFractionDigits:1,minimumFra
 const dayNames=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 function usageMetric(container,label,value,hint){const el=document.createElement('div'),l=document.createElement('small'),v=document.createElement('strong');l.textContent=label;v.textContent=value;el.append(l,v);if(hint){const sub=document.createElement('small');sub.textContent=hint;el.append(sub)}container.append(el)}
 function drawInsights(){
- const data=window.wattResults;if(!data)return;const u=usageStats(data.r);lastUsageStats=u;
+ const data=window.wattResults;if(!data)return;const u=usageStats(data.r);lastUsageStats=u;drawOverview(u,data);
  const summary=$('usageSummary');summary.replaceChildren();
  usageMetric(summary,'ממוצע יומי',oneDecimal(u.averageDay)+' קוט״ש');
  usageMetric(summary,'ממוצע חודשי',fmt(u.averageMonth)+' קוט״ש');
