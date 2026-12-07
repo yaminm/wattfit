@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.1 — guide action placement
+- Place login and direct consumption links alongside their respective instructions, before the illustration.
+- Move email search next to the download instruction; remove duplicate top-level direct link.
+- Compact guide illustrations and stack action rows on mobile.
+
 ## 0.5.0 — editorial utility interface
 - Remove marketing hero and repeated card styling; compact file import and workspace layout.
 - Semantic plan ranking table with explicit effective discount, savings and current-plan delta.
