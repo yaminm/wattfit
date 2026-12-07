@@ -35,7 +35,7 @@
  by('homeDemo').addEventListener('click',()=>by('demo').click());
  if(location.hash==='#demo-report')by('demo').click();
  by('homeUseEstimate').addEventListener('click',()=>{selectIntake('manualEntry');by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
- by('openRanking').addEventListener('click',()=>{document.querySelector('[data-panel="compare"]').click();document.querySelector('.result-tabs').scrollIntoView({block:'start',behavior:'smooth'})});
+ 
 })();
 
 function drawOverview(u,d){
