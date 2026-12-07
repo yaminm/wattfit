@@ -20,7 +20,7 @@ function drawInsights(){
  u.hourAverage.forEach((v,i)=>{const el=document.createElement('div');el.style.height=(v!==null&&max?v/max*100:0)+'%';el.title=String(i).padStart(2,'0')+':00 · '+(v===null?'אין נתונים':oneDecimal(v)+' קוט״ש בממוצע');el.setAttribute('aria-label',el.title);hours.append(el)});
  const w=$('weekdayChart');w.replaceChildren();const wm=Math.max(...u.weekdayAverage.filter(x=>x!==null),0);
  u.weekdayAverage.forEach((v,i)=>{const row=document.createElement('div'),label=document.createElement('span'),bar=document.createElement('div'),fill=document.createElement('i'),val=document.createElement('strong');label.textContent=dayNames[i];bar.className='bar';fill.style.width=(v!==null&&wm?v/wm*100:0)+'%';bar.append(fill);val.textContent=v===null?'—':oneDecimal(v);row.append(label,bar,val);w.append(row)});
- const select=$('dailyMonth'),prior=select.value;select.replaceChildren();[...u.months.keys()].reverse().forEach(m=>select.add(new Option(m,m)));select.value=u.months.has(prior)?prior:[...u.months.keys()].at(-1);drawDaily();
+ const select=$('dailyMonth'),prior=select.value;select.replaceChildren();[...u.months.keys()].reverse().forEach(m=>select.add(new Option(m,m)));select.value=u.months.has(prior)?prior:[...u.months.keys()].at(-1);drawDaily();drawAdvanced();
 }
 function drawDaily(){
  const u=lastUsageStats;if(!u)return;const m=$('dailyMonth').value;const vals=[...u.days].filter(([date])=>date.startsWith(m+'-'));const max=Math.max(...vals.map(x=>x[1]),0),grid=$('dailyChart');grid.replaceChildren();
