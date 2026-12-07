@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 — product-first entry and dashboard
+- Live initial fixed-plan estimate using existing catalog; provider discovery, three input routes and demonstration entry.
+- Hide discovery content after interval results are available; retain existing workspace.
+- Actual usage-hour snapshot and ranked savings chart at the top of interval results, with links to the full analysis.
+- Estimate transfers directly into manual comparison; loaded workspace takes priority over secondary input routes.
+- No new tariff assumptions or fabricated customer metrics.
+
 ## 0.11.0 — private PDF text intake
 - Bundle pinned PDF.js locally. Read text from bills in the browser with no external upload.
 - Suggest only unambiguous candidates, require explicit user verification, route to manual fixed-plan estimate or bill reconciliation.

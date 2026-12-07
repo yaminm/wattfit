@@ -1,0 +1,30 @@
+
+(function(){
+ const by=id=>document.getElementById(id);
+ const slider=by('homeConsumption'),rate=.6352;
+ function update(){
+  const k=Number(slider.value),x=manualComparison(k,1,rate,'',false,false,false,''),best=x.rows[0];
+  by('homeKwh').textContent=fmt(k)+' קוט״ש';
+  if(!best)return;
+  by('homeSaving').textContent=money(best.s);
+  by('homePlan').textContent=best.p[0]+' · '+best.p[1]+' · '+best.p[2]+'%';
+  by('homeFull').textContent=money(x.base);by('homeDiscounted').textContent=money(x.base-best.s);
+  by('homeBar').style.width=Math.max(0,Math.min(100,(x.base-best.s)/x.base*100))+'%';
+  by('homeAssumptions').textContent='לפי '+rate+' ₪ לקוט״ש וצריכה חודשית קבועה. ללא תשלומים קבועים, מסלולי שעות או זכאות מיוחדת.';
+ }
+ slider.addEventListener('input',update);update();
+ for(const name of new Set(plans.map(p=>p[0]))){const el=document.createElement('span');el.textContent=name;by('homeProviders').append(el)}
+ document.querySelectorAll('[data-open-details]').forEach(a=>a.addEventListener('click',()=>{by(a.dataset.openDetails).open=true}));
+ by('homeDemo').addEventListener('click',()=>by('demo').click());
+ by('homeUseEstimate').addEventListener('click',()=>{by('manualEntry').open=true;by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
+ by('openRanking').addEventListener('click',()=>{document.querySelector('[data-panel="compare"]').click();document.querySelector('.result-tabs').scrollIntoView({block:'start',behavior:'smooth'})});
+})();
+
+function drawOverview(u,d){
+ const root=$('overviewChart'),rank=$('overviewRank');root.replaceChildren();rank.replaceChildren();
+ const peak=Math.max(0,...u.hourAverage.filter(x=>x!==null));
+ u.hourAverage.forEach((v,h)=>{const col=document.createElement('div'),bar=document.createElement('i');col.className='overview-column';bar.style.height=(v!==null&&peak?Math.max(1,v/peak*100):0)+'%';if(h===u.peakHour)col.classList.add('peak');col.title=String(h).padStart(2,'0')+':00 · '+(v===null?'אין נתונים':v.toFixed(2)+' קוט״ש בממוצע');col.setAttribute('aria-label',col.title);col.append(bar);root.append(col)});
+ $('overviewInsight').textContent=u.peakHour===null?'אין מספיק נתונים לפי שעה.':'שעת הצריכה הממוצעת הגבוהה ביותר: '+String(u.peakHour).padStart(2,'0')+':00 · '+u.hourAverage[u.peakHour].toFixed(2)+' קוט״ש.';
+ const top=d.results.slice(0,3),max=Math.max(1,...top.map(x=>x.s));
+ top.forEach((x,index)=>{const item=document.createElement('div'),line=document.createElement('div'),name=document.createElement('span'),value=document.createElement('strong'),track=document.createElement('div'),fill=document.createElement('i');item.className='snapshot-plan';line.className='snapshot-plan-label';name.textContent=x.p[0]+' · '+x.p[1];value.textContent=money(x.s);line.append(name,value);track.className='snapshot-plan-track';fill.style.width=Math.max(0,x.s/max*100)+'%';if(index===0)track.classList.add('first');track.append(fill);item.append(line,track);rank.append(item)});
+}
