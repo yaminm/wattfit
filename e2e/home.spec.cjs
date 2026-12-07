@@ -56,7 +56,10 @@ test('Sunlight shared components cover input, guide, workspace and analytics',as
  expect(Math.abs((await page.locator('#guideSlides').boundingBox()).height-height)).toBeLessThan(2);
  await page.locator('#guide>summary').click();
  await page.locator('#homeDemo').click();
+ await expect(page.locator('#reportSettings')).not.toHaveAttribute('open','');
+ await page.locator('#reportSettings>summary').click();
  await expect(page.locator('#prefs')).toBeVisible();
+ await page.locator('#closeSettings').click();
  await expect(page.locator('#output .recommend')).toHaveCSS('background-color','rgb(255, 250, 233)');
  await page.locator('#openUsage').click();
  await expect(page.locator('#usagePanel .chart-section')).toHaveCount(10);
@@ -123,4 +126,29 @@ test('report tab switches retain the navigation viewport position',async({page})
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
   expect(Math.abs((await nav.boundingBox()).y-16)).toBeLessThan(3);
  }
+});
+
+test('report starts with results, optional settings remain accessible after validation errors',async({page})=>{
+ await page.goto('/#demo-report');
+ await expect(page.locator('#output')).toBeVisible();
+ await expect(page.locator('#prefs')).toBeHidden();
+ const rec=page.locator('.recommend'),settings=page.locator('#reportSettings');
+ expect((await rec.boundingBox()).y<(await settings.boundingBox()).y).toBeTruthy();
+ await page.locator('#editCurrentPlan').click();
+ await expect(page.locator('#currentPlan')).toBeFocused();
+ await page.locator('#currentPlan').selectOption('none');
+ await expect(page.locator('#extra')).not.toHaveText('—');
+ await settings.locator('.advanced>summary').click();
+ await page.locator('#rate').fill('0');
+ await page.locator('#rate').dispatchEvent('change');
+ await expect(page.locator('#prefsError')).toBeVisible();
+ await expect(rec).toBeHidden();
+ await expect(page.locator('#rate')).toBeVisible();
+ await page.locator('#rate').fill('0.6352');
+ await page.locator('#rate').dispatchEvent('change');
+ await expect(rec).toBeVisible();
+ await expect(page.locator('#prefsError')).toBeHidden();
+ await page.locator('#closeSettings').click();
+ await expect(page.locator('#prefs')).toBeHidden();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
