@@ -2,11 +2,11 @@
 const $=x=>document.getElementById(x), fmt=x=>Math.round(x).toLocaleString('he-IL'), money=x=>fmt(x)+' ₪';
 const plans=[
 ['סופר פאוור','POWER',6.5,'all','https://super-power.co.il/'],['סופר פאוור','יום פלוס',21,'day','https://super-power.co.il/'],['סופר פאוור','לילה פלוס',21,'night','https://super-power.co.il/'],['סופר פאוור','10X10',10,'ten','https://super-power.co.il/'],
-['בזק','קבוע',6,'all','https://www.bezeq.co.il/'],['בזק','יום',15,'day','https://www.bezeq.co.il/'],['בזק','לילה',20,'night','https://www.bezeq.co.il/'],['בזק','סוף שבוע',25,'weekend','https://www.bezeq.co.il/'],
-['אמישראגז','קבוע',6,'all','https://www.amisragas.co.il/'],['אמישראגז','לקוחות גז',7,'all','https://www.amisragas.co.il/','gas'],
+['בזק','קבוע',6,'all','https://www.bezeq.co.il/benergy/'],['בזק','יום',15,'day','https://www.bezeq.co.il/benergy/'],['בזק','לילה',20,'night','https://www.bezeq.co.il/benergy/'],['בזק','סוף שבוע',25,'weekend','https://www.bezeq.co.il/benergy/'],
+['אמישראגז','קבוע',6,'all','https://www.amisragas.co.il/amisragas-energy-electricity/'],['אמישראגז','לקוחות גז',7,'all','https://www.amisragas.co.il/amisragas-energy-electricity/','gas'],
 ['פרטנר','קבוע – שנה ראשונה',5,'all','https://www.partner.co.il/'],['פרטנר','עובדים מהבית',15,'day','https://www.partner.co.il/'],['פרטנר','חיות לילה',20,'night','https://www.partner.co.il/'],
-['הוט','יום',15,'day','https://www.hot.net.il/'],['הוט','לילה',20,'night','https://www.hot.net.il/'],['הוט','לקוחות HOT/NEXT',6,'all','https://www.hot.net.il/','hot'],
-['סלקום','24/5',7.5,'weekday','https://cellcom.co.il/'],['סלקום','יום',20,'day','https://cellcom.co.il/'],['סלקום','לילה',15,'nightAll','https://cellcom.co.il/'],['סלקום','משפחה',18,'family','https://cellcom.co.il/'],['סלקום','משפחה פלוס',18,'familyPlus','https://cellcom.co.il/'],['פזגז','קבוע',5,'all','https://www.pazgas.co.il/']];
+['הוט','יום',15,'day','https://www.hot.net.il/heb/hotenergy/'],['הוט','לילה',20,'night','https://www.hot.net.il/heb/hotenergy/'],['הוט','לקוחות HOT/NEXT',6,'all','https://www.hot.net.il/heb/hotenergy/','hot'],
+['סלקום','24/5',7.5,'weekday','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','יום',20,'day','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','לילה',15,'nightAll','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','משפחה',18,'family','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','משפחה פלוס',18,'familyPlus','https://cellcom.co.il/production/Private/1/energy3/'],['פזגז','קבוע',5,'all','https://www.pazgas.co.il/he/electricity/']];
 const desc={all:'כל השבוע · כל השעות',day:'א׳–ה׳ 07:00–17:00',night:'א׳–ה׳ 23:00–07:00 למחרת',ten:'א׳–ה׳ 10:00–22:00',weekend:'שישי 12:00 עד שבת 18:00',weekday:'א׳–ה׳ כל היממה',nightAll:'כל השבוע 23:00–07:00',family:'א׳–ה׳ 14:00–20:00',familyPlus:'א׳–ה׳ 20:00–02:00 למחרת'};
 function qualifies(d,kind){let h=d.getUTCHours()+d.getUTCMinutes()/60,w=d.getUTCDay(),wd=w<=4,prev=(w+6)%7<=4;switch(kind){case 'day':return wd&&h>=7&&h<17;case 'night':return wd&&h>=23||prev&&h<7;case 'ten':return wd&&h>=10&&h<22;case 'weekend':return w===5&&h>=12||w===6&&h<18;case 'weekday':return wd;case 'nightAll':return h>=23||h<7;case 'family':return wd&&h>=14&&h<20;case 'familyPlus':return wd&&h>=20||prev&&h<2;default:return true}}
 function norm(s){return String(s||'').replace(/[\uFEFF\u200e\u200f\u202a-\u202e]/g,'').trim()}
@@ -72,4 +72,18 @@ function customDescription(o){
  const days=o.days.length===7?'כל השבוע':o.days.slice().sort((a,b)=>a-b).map(x=>dayNames[x]).join(', ');
  let label=o.mode==='all'?'כל השבוע · כל השעות':days+(o.mode==='days'?' · כל היממה':' · '+clock(o.start)+'–'+clock(o.end)+(o.start>o.end?' למחרת':''));
  if(o.cap!==null)label+=' · תקרה '+o.cap+' ₪ לחודש';if(o.fee)label+=' · עלות '+o.fee+' ₪ לחודש';return label;
+}
+
+const catalogReviewDate='2026-12-07';
+const providerSources={"סופר פאוור":"https://super-power.co.il/","בזק":"https://www.bezeq.co.il/benergy/","אמישראגז":"https://www.amisragas.co.il/amisragas-energy-electricity/","פזגז":"https://www.pazgas.co.il/he/electricity/","סלקום":"https://cellcom.co.il/production/Private/1/energy3/","הוט":"https://www.hot.net.il/heb/hotenergy/","פרטנר":"https://www.partner.co.il/"};
+const catalogEvidence={'סופר פאוור|POWER':'published','סופר פאוור|יום פלוס':'published','סופר פאוור|לילה פלוס':'published','סופר פאוור|10X10':'published','בזק|קבוע':'published','אמישראגז|לקוחות גז':'conditional','סלקום|24/5':'published','סלקום|לילה':'published','סלקום|משפחה':'published','פזגז|קבוע':'published','פזגז|Yellow – צבירה משוערת':'conditional'};
+function planEvidence(p){return catalogEvidence[p[0]+'|'+p[1]]||'review'}
+function evidenceText(p){return {published:'תעריף/חלון פורסם אצל הספק',conditional:'תנאים וזכאות לבדיקה',review:'טרם אומת מול הספק'}[planEvidence(p)]}
+function availablePlan(p,gas,hot,includeReview){return (!p[5]||p[5]==='gas'&&gas||p[5]==='hot'&&hot)&&(planEvidence(p)==='published'||planEvidence(p)==='conditional'&&p[5]==='gas'&&gas||includeReview)}
+function manualComparison(kwh,months,rate,current,gas,hot,includeReview,custom){
+ if(!Number.isFinite(kwh)||kwh<=0||![1,2,3,6,12].includes(months)||!Number.isFinite(rate)||rate<=0)throw Error('יש להזין צריכה, תקופה ותעריף תקינים.');
+ const yearly=kwh/months*12,base=yearly*rate,discount=validPercent(current),cp=validPercent(custom);
+ let rows=plans.filter(p=>p[3]==='all'&&availablePlan(p,gas,hot,includeReview)).map(p=>({p,s:base*p[2]/100,status:planEvidence(p),url:providerSources[p[0]]}));
+ if(cp!==null)rows.push({p:['הצעה אישית','הנחה קבועה',cp,'all'],s:base*cp/100,status:'personal',url:null});
+ rows.sort((a,b)=>b.s-a.s);return {yearly,base,rows,current:discount===null?null:base*discount/100};
 }
