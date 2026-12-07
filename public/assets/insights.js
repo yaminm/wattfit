@@ -25,7 +25,7 @@ function drawInsights(){
 function drawDaily(){
  const u=lastUsageStats;if(!u)return;const m=$('dailyMonth').value;const vals=[...u.days].filter(([date])=>date.startsWith(m+'-'));const max=Math.max(...vals.map(x=>x[1]),0),grid=$('dailyChart');grid.replaceChildren();
  const byDate=new Map(vals),[y,mo]=m.split('-').map(Number),count=new Date(Date.UTC(y,mo,0)).getUTCDate();
- for(let i=1;i<=count;i++){const date=m+'-'+String(i).padStart(2,'0'),value=byDate.get(date),el=document.createElement('div'),bar=document.createElement('span'),lab=document.createElement('small');el.className='daily-column';bar.style.height=(value!==undefined&&max?value/max*100:0)+'%';if(value===undefined)el.classList.add('missing-day');el.title=date+' · '+(value===undefined?'אין נתונים':oneDecimal(value)+' קוט״ש');lab.textContent=i;el.append(bar,lab);grid.append(el)}
+ for(let i=1;i<=count;i++){const date=m+'-'+String(i).padStart(2,'0'),value=byDate.get(date),el=document.createElement('div'),bar=document.createElement('span'),lab=document.createElement('small');el.className='daily-column';const ratio=value!==undefined&&max?value/max:0;bar.style.height='calc('+ratio*100+'% - '+ratio*19+'px)';if(value===undefined)el.classList.add('missing-day');el.title=date+' · '+(value===undefined?'אין נתונים':oneDecimal(value)+' קוט״ש');lab.textContent=i;el.append(bar,lab);grid.append(el)}
  $('dailyLegend').textContent=vals.length+' ימים עם נתונים · '+fmt(vals.reduce((s,x)=>s+x[1],0))+' קוט״ש בחודש. ימים ללא נתונים אינם נספרים כאפס.';
 }
 $('dailyMonth').onchange=drawDaily;
