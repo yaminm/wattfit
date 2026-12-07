@@ -5,5 +5,6 @@
  tabs.forEach(t=>t.addEventListener('click',()=>select(t.dataset.panel)));
  const reset=document.getElementById('reset'),old=reset.onclick;reset.onclick=()=>{old();select('compare')};
  document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('guide').open=true}));
+ document.getElementById('openUsage').addEventListener('click',()=>{select('usagePanel');document.querySelector('.result-tabs').scrollIntoView({block:'start',behavior:'smooth'})});
  select('compare');
 })();
