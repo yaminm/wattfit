@@ -18,3 +18,9 @@ function convert(raw,m,end=false){let rows=[],bad=0,dup=0,seen=new Set(),meters=
 function quality(rows){if(!rows.length)throw Error('לא נמצאו מדידות עם תאריך ושעה תקינים. בדקו את בחירת העמודות.');let hours=new Set(rows.map(r=>r.d.getUTCHours()));if(hours.size<2)throw Error('כל המדידות משויכות לאותה שעה. החישוב נעצר כדי למנוע המלצה שגויה. בחרו בעמודת מועד תחילת הפעימה.');return hours.size}
 const monthKey=d=>d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0'),dateStr=d=>d.toISOString().slice(0,10),sum=rows=>rows.reduce((s,r)=>s+r.k,0);
 function selectedRows(rows,period){let hi=rows.at(-1).d,start=new Date(Date.UTC(hi.getUTCFullYear(),hi.getUTCMonth()-12,1)),end=new Date(Date.UTC(hi.getUTCFullYear(),hi.getUTCMonth(),1));return period==='year'?rows.filter(r=>r.d>=start&&r.d<end):rows}
+
+function validPercent(value){const s=String(value??'').trim(),n=Number(s);return s!==''&&Number.isFinite(n)&&n>=0&&n<=100?n:null}
+function consumptionCoverage(r){if(!r.length)return {days:0,span:0,missing:0};const keys=new Set(r.map(x=>dateStr(x.d)));const first=new Date(dateStr(r[0].d)),last=new Date(dateStr(r.at(-1).d));const span=Math.round((+last-+first)/864e5)+1;return {days:keys.size,span,missing:Math.max(0,span-keys.size)}}
+function retentionOffer(base,percentage){const p=validPercent(percentage);return p===null?null:base*p/100}
+function compareOptions(current,alternative,offer){const items=[{name:'alternative',value:alternative}];if(current!==null)items.push({name:'current',value:current});if(offer!==null)items.push({name:'offer',value:offer});const max=Math.max(...items.map(x=>x.value));return {winner:items.filter(x=>Math.abs(x.value-max)<0.005).map(x=>x.name),gap:current===null?null:alternative-current}}
+function planKey(x){return x.p[0]+'|'+x.p[1]}
