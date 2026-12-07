@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 — manual comparison and catalog provenance
+- Add fixed-plan comparison from bill kWh, with explicit annual extrapolation.
+- Display source links and review status; unverified plans are opt-in.
+- Document authorized IEC data access discovery. No OTP or ID collection.
+
 ## 0.6.0 — consumption insights and personal offers
 - Surface consumption metrics alongside comparison; add daily and weekday charts and per-observed-day/hour averages.
 - Add editable personal offers (fixed, days, or time windows), monthly caps and fees; rank in the same comparison and retention views.
