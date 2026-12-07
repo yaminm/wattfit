@@ -22,9 +22,9 @@ function drawShift(){
  const d=window.wattResults,root=$('shiftResult');root.replaceChildren();if(!d)return;
  const x=d.results.find(x=>!x.custom&&!x.y&&x.p[3]!=='all'&&planKey(x)===$('shiftPlan').value),shift=Number($('shiftKwh').value);
  if(!x||!Number.isFinite(shift)||shift<0||$('shiftKwh').value.trim()===''){$('shiftNote').textContent='בחרו מסלול לפי שעות והזינו כמות לא שלילית.';return}
- const eligible=sum(d.r.filter(r=>qualifies(r.d,x.p[3]))),fixed=Math.max(0,...d.results.filter(v=>!v.y&&!v.custom&&v.p[3]==='all').map(v=>v.s));
+ const eligible=sum(d.r.filter(r=>planEligible(r.d,x.p))),fixed=Math.max(0,...d.results.filter(v=>!v.y&&!v.custom&&v.p[3]==='all').map(v=>v.s));
  const a=shiftScenario({total:d.total,eligible,rate:d.base/d.total,percent:x.p[2],shift,bestFixed:fixed});
  usageMetric(root,'חיסכון כיום',money(a.before));usageMetric(root,'לאחר העברה',money(a.after));usageMetric(root,'תוספת משוערת',money(a.additional));
- $('shiftNote').textContent='הועברו '+oneDecimal(a.moved)+' קוט״ש מתוך הצריכה מחוץ לחלון. '+(a.possible?'כדי להשתוות למסלול הקבוע המוביל נדרשת העברה של כ־'+oneDecimal(a.needed)+' קוט״ש.':'גם העברת כל הצריכה לא תשתווה למסלול הקבוע המוביל.')+' החישוב מניח שההנחה המפורסמת חלה בכל החלון ואינו כולל החרגות חגים או תקרות.';
+ $('shiftNote').textContent='הועברו '+oneDecimal(a.moved)+' קוט״ש מתוך הצריכה מחוץ לחלון. '+(a.possible?'כדי להשתוות למסלול הקבוע המוביל נדרשת העברה של כ־'+oneDecimal(a.needed)+' קוט״ש.':'גם העברת כל הצריכה לא תשתווה למסלול הקבוע המוביל.')+' החישוב משתמש במודל ההנחה של המסלול. הוא אינו כולל תקרות, ואינו מבטיח שניתן להעביר את הצריכה בפועל.';
 }
 $('shiftPlan').onchange=drawShift;$('shiftKwh').oninput=drawShift;
