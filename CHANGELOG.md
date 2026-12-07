@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.5 — Editorial usability pass
+- Compact tutorial with named steps, one active slide, aligned instructions and illustration, stable navigation above changing content.
+- Results-first settings and controlled scroll navigation, flatter consumption layout with contextual section links, clearer provider conditions links and direct access to calculators.
+- Remove repetitive introductory blocks, retain all financial assumptions and input flows. Browser checks cover guide height, tab navigation, settings recovery and tools.
+
 ## 0.14.4 — Result-first report
 - Move comparison settings below the recommendation, collapsed by default, with a concise current selection summary and direct current-plan edit action.
 - Preserve editable controls when validation fails while hiding stale calculations.
