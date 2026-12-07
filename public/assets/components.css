@@ -339,3 +339,73 @@ main:has(#output:not([hidden])) #reportSettings #prefs>.advanced{grid-column:1/-
 #editCurrentPlan{padding:5px 0;font-size:13px;min-height:30px;text-align:right}
 #output[data-invalid=true]>.recommend,#output[data-invalid=true]>.result-snapshot,#output[data-invalid=true]>.report-nav-title,#output[data-invalid=true]>.result-tabs,#output[data-invalid=true]>#compare,#output[data-invalid=true]>#retentionPanel,#output[data-invalid=true]>#usagePanel,#output[data-invalid=true]>#qualityDetails,#output[data-invalid=true]>#coverageNote,#output[data-invalid=true] #range,#output[data-invalid=true] #copyResults,#output[data-invalid=true] #downloadReport{display:none!important}
 @media(max-width:780px){main:has(#output:not([hidden])) #reportSettings #prefs{grid-template-columns:1fr;padding:14px;gap:12px}.report-settings>summary{padding:13px 12px;gap:8px}.settings-footer{padding:10px 12px 13px}.settings-action{font-size:12px}.settings-copy small{font-size:11px}}
+
+/* Editorial cleanup: a focused guide, flatter data hierarchy, consistent action labels. */
+#guide .guide-body>p:first-child{font-size:13px;max-width:76ch;margin:0 0 14px}
+#guide .guide-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0;margin:0 0 8px}
+#guide .guide-steps button{background:transparent;color:var(--muted);border:0;border-top:3px solid var(--line);border-radius:0;min-height:44px;padding:8px 3px;font-size:12px;white-space:normal;line-height:1.3}
+#guide .guide-steps button[aria-current=step]{border-color:var(--accent);color:var(--accent);font-weight:700}
+#guide .guide-nav{position:static;margin:0;padding:6px 0 10px;border-bottom:1px solid var(--line);background:transparent}
+#stepCount{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#guideSlides>.gslide:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;padding:18px 0 6px}
+.guide-instruction{min-width:0}.guide-instruction h3{font-size:22px;line-height:1.3;margin:0 0 12px}
+.guide-instruction>p{font-size:14px;line-height:1.65;margin:8px 0}
+#guide .guide-actions{border:0;margin:0}
+#guide .guide-action{display:block;padding:10px 0}
+#guide .guide-action+.guide-action{border-top:1px solid var(--line)}
+#guide .guide-action .button{margin:8px 0 0;min-width:0;width:auto;max-width:100%}
+#guide .guide-action p{font-size:13px}
+.guide-visual{min-width:0;max-width:410px;width:100%;justify-self:center}
+#guideSlides .iec-screen,#guideSlides .mail-preview{margin:0;max-width:100%;padding:13px;border-radius:9px}
+#guideSlides .iec-heading{font-size:19px;margin:7px 0 10px}
+#guideSlides .iec-address{font-size:11px;margin:0 0 7px}
+#guideSlides .iec-white{padding:12px;border-radius:9px}
+#guideSlides .iec-cards{gap:6px;margin:7px 0 10px}
+#guideSlides .iec-cards>div{min-height:44px;font-size:13px}
+#guideSlides .iec-caption{font-size:10px;margin:0 0 5px}
+#guideSlides .iec-chart{max-height:110px;overflow:hidden}
+#guideSlides .iec-chart svg{height:110px;object-fit:contain}
+#guideSlides .iec-mailrow{font-size:13px;padding:9px;line-height:1.5;margin:10px 0}
+#guideSlides .iec-note{font-size:12px;margin:7px 0}
+#guideSlides .iec-footer{margin:10px -13px -13px;padding:8px}
+#guideSlides .iec-soft{padding:6px;margin:5px 0}#guideSlides .iec-soft b{font-size:18px}
+#guideSlides .iec-pills span{font-size:12px;padding:2px 9px}
+#guideSlides .mail-preview h3{font-size:15px;line-height:1.4}
+#guideSlides .mail-preview p{font-size:13px}
+#guide .guide-foot{margin-top:10px;padding-top:10px}
+#guide .guide-foot small{font-size:11px}
+#guide .guide-help{margin-top:9px}
+#guide .guide-help summary{font-size:13px}
+#usagePanel{background:transparent;border:0;padding:0}
+#usagePanel>.section-title{margin-bottom:12px}
+.analysis-intro{display:flex;flex-wrap:wrap;gap:8px 20px;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:0 0 10px;margin:0 0 13px}
+.analysis-intro a{font-size:13px;color:var(--accent);text-decoration:none;padding:5px 0;min-height:32px}
+.analysis-intro a:hover{text-decoration:underline}
+#usageDailyPattern,#usageMonthlyPattern,#usageTrends,#usageSimulation{scroll-margin-top:16px}
+.usage-metrics{margin:0 0 16px}
+.chart-section{margin:12px 0;padding:18px 20px}
+.chart-pair{gap:12px}
+.chart-section .profile-grid{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0 0 15px}
+.chart-section .advanced-usage{background:none;padding:8px 0;border-radius:0}
+.insight-heading{font-size:23px;margin:24px 0 9px}
+#compare,#retentionPanel{padding:20px}
+#customOfferDetails:not([open]){display:none}
+#customOfferDetails[open]>summary{font-weight:700}
+.plans-table .plan-source-link{font-size:12px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+#reportSettings .summary-chevron{transform:rotate(45deg)}
+#reportSettings[open] .summary-chevron{transform:rotate(225deg)}
+#settingsSummary{line-height:1.4}
+@media(max-width:780px){
+ #guide .guide-steps button{font-size:11px;min-height:44px}
+ #guideSlides>.gslide:not([hidden]){grid-template-columns:minmax(0,1fr);gap:13px;padding-top:13px}
+ .guide-instruction h3{font-size:20px}
+ .guide-visual{max-width:350px;justify-self:start}
+ #guide .guide-action .button{width:auto}
+ #guide .guide-foot{align-items:flex-start}
+ .analysis-intro{gap:4px 13px}
+ .analysis-intro a{font-size:12px}
+ .chart-section{padding:13px 12px}
+ #compare,#retentionPanel{padding:12px}
+ .headnav{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:420px){.headnav{gap:4px 9px;max-width:205px}.headnav a{font-size:11px}.settings-action{white-space:normal}.guide-visual{max-width:100%}}
