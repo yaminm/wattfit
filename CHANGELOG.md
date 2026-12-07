@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 — catalog metadata and household utilities
+- Canonical versioned tariff records, source review and stable IDs. Correct Pazgas fixed-plan savings to deduct the documented monthly fee.
+- Manual bill-discount reconciliation, appliance cost tool and seasonal next-month baseline from complete matching historical months.
+- Five new synthetic tests. No invented hourly profiles or undocumented integration.
+
 ## 0.9.0 — holiday scenarios, tiered offers and report export
 - Civil-date holiday/eve approximation 2024–2026 for documented Bezeq day/night exclusions and optional personal offers. Exact supplier night-boundary conventions remain unverified.
 - Introductory months and subsequent rate for personal offers.

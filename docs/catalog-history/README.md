@@ -1,0 +1,3 @@
+# Catalog snapshots
+
+Runtime canonical records are `tariffCatalog` in `public/assets/core.js`. Preserve a dated JSON snapshot for each approved change and explain the diff in the changelog. Review source and effective dates are distinct; unknown effective dates stay null. Unverified offers remain opt-in. Zero fees for suppliers without verified extra fees are an assumption, not proof. Do not silently publish web-derived rates. The first snapshot corrects the Pazgas fee for all plans based on section 3 of its published terms, updated 2025-09-01. HOT has conflicting public material and remains review-only.

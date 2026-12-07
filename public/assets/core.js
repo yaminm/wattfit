@@ -1,12 +1,382 @@
 
 const $=x=>document.getElementById(x), fmt=x=>Math.round(x).toLocaleString('he-IL'), money=x=>fmt(x)+' ₪';
-const plans=[
-['סופר פאוור','POWER',6.5,'all','https://super-power.co.il/'],['סופר פאוור','יום פלוס',21,'day','https://super-power.co.il/'],['סופר פאוור','לילה פלוס',21,'night','https://super-power.co.il/'],['סופר פאוור','10X10',10,'ten','https://super-power.co.il/'],
-['בזק','קבוע',6,'all','https://www.bezeq.co.il/benergy/'],['בזק','יום',15,'day','https://www.bezeq.co.il/benergy/'],['בזק','לילה',20,'night','https://www.bezeq.co.il/benergy/'],['בזק','סוף שבוע',25,'weekend','https://www.bezeq.co.il/benergy/'],
-['אמישראגז','קבוע',6,'all','https://www.amisragas.co.il/amisragas-energy-electricity/'],['אמישראגז','לקוחות גז',7,'all','https://www.amisragas.co.il/amisragas-energy-electricity/','gas'],
-['פרטנר','קבוע – שנה ראשונה',5,'all','https://www.partner.co.il/'],['פרטנר','עובדים מהבית',15,'day','https://www.partner.co.il/'],['פרטנר','חיות לילה',20,'night','https://www.partner.co.il/'],
-['הוט','יום',15,'day','https://www.hot.net.il/heb/hotenergy/'],['הוט','לילה',20,'night','https://www.hot.net.il/heb/hotenergy/'],['הוט','לקוחות HOT/NEXT',6,'all','https://www.hot.net.il/heb/hotenergy/','hot'],
-['סלקום','24/5',7.5,'weekday','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','יום',20,'day','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','לילה',15,'nightAll','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','משפחה',18,'family','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','משפחה פלוס',18,'familyPlus','https://cellcom.co.il/production/Private/1/energy3/'],['פזגז','קבוע',5,'all','https://www.pazgas.co.il/he/electricity/']];
+// Canonical catalog. Stable IDs; changes tracked in Git and catalog snapshots.
+const tariffCatalog={
+  "version": "2026-12-07.1",
+  "reviewedAt": "2026-12-07",
+  "plans": [
+    {
+      "id": "plan-01",
+      "provider": "סופר פאוור",
+      "name": "POWER",
+      "percent": 6.5,
+      "window": "all",
+      "source": "https://super-power.co.il/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-02",
+      "provider": "סופר פאוור",
+      "name": "יום פלוס",
+      "percent": 21,
+      "window": "day",
+      "source": "https://super-power.co.il/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-03",
+      "provider": "סופר פאוור",
+      "name": "לילה פלוס",
+      "percent": 21,
+      "window": "night",
+      "source": "https://super-power.co.il/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-04",
+      "provider": "סופר פאוור",
+      "name": "10X10",
+      "percent": 10,
+      "window": "ten",
+      "source": "https://super-power.co.il/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-05",
+      "provider": "בזק",
+      "name": "קבוע",
+      "percent": 6,
+      "window": "all",
+      "source": "https://www.bezeq.co.il/benergy/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-06",
+      "provider": "בזק",
+      "name": "יום",
+      "percent": 15,
+      "window": "day",
+      "source": "https://www.bezeq.co.il/benergy/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "exclude-civil-date",
+      "notes": null
+    },
+    {
+      "id": "plan-07",
+      "provider": "בזק",
+      "name": "לילה",
+      "percent": 20,
+      "window": "night",
+      "source": "https://www.bezeq.co.il/benergy/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "exclude-civil-date",
+      "notes": null
+    },
+    {
+      "id": "plan-08",
+      "provider": "בזק",
+      "name": "סוף שבוע",
+      "percent": 25,
+      "window": "weekend",
+      "source": "https://www.bezeq.co.il/benergy/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-09",
+      "provider": "אמישראגז",
+      "name": "קבוע",
+      "percent": 6,
+      "window": "all",
+      "source": "https://www.amisragas.co.il/amisragas-energy-electricity/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-10",
+      "provider": "אמישראגז",
+      "name": "לקוחות גז",
+      "percent": 7,
+      "window": "all",
+      "source": "https://www.amisragas.co.il/amisragas-energy-electricity/",
+      "eligibility": "gas",
+      "evidence": "conditional",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-11",
+      "provider": "פרטנר",
+      "name": "קבוע – שנה ראשונה",
+      "percent": 5,
+      "window": "all",
+      "source": "https://www.partner.co.il/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-12",
+      "provider": "פרטנר",
+      "name": "עובדים מהבית",
+      "percent": 15,
+      "window": "day",
+      "source": "https://www.partner.co.il/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-13",
+      "provider": "פרטנר",
+      "name": "חיות לילה",
+      "percent": 20,
+      "window": "night",
+      "source": "https://www.partner.co.il/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-14",
+      "provider": "הוט",
+      "name": "יום",
+      "percent": 15,
+      "window": "day",
+      "source": "https://www.hot.net.il/heb/hotenergy/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": "נמצא תקנון רשמי ישן; תנאי הצטרפות נוכחיים דורשים אימות."
+    },
+    {
+      "id": "plan-15",
+      "provider": "הוט",
+      "name": "לילה",
+      "percent": 20,
+      "window": "night",
+      "source": "https://www.hot.net.il/heb/hotenergy/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": "נמצא תקנון רשמי ישן; תנאי הצטרפות נוכחיים דורשים אימות."
+    },
+    {
+      "id": "plan-16",
+      "provider": "הוט",
+      "name": "לקוחות HOT/NEXT",
+      "percent": 6,
+      "window": "all",
+      "source": "https://www.hot.net.il/heb/hotenergy/",
+      "eligibility": "hot",
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": "תקנון ישן מציג 7% עד 100 ₪ לחודש, אך דף שיווקי אחר מציג 6%; נדרש אימות הצעה בפועל. הערך 6% נשמר כאומדן בלבד."
+    },
+    {
+      "id": "plan-17",
+      "provider": "סלקום",
+      "name": "24/5",
+      "percent": 7.5,
+      "window": "weekday",
+      "source": "https://cellcom.co.il/production/Private/1/energy3/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-18",
+      "provider": "סלקום",
+      "name": "יום",
+      "percent": 20,
+      "window": "day",
+      "source": "https://cellcom.co.il/production/Private/1/energy3/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-19",
+      "provider": "סלקום",
+      "name": "לילה",
+      "percent": 15,
+      "window": "nightAll",
+      "source": "https://cellcom.co.il/production/Private/1/energy3/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-20",
+      "provider": "סלקום",
+      "name": "משפחה",
+      "percent": 18,
+      "window": "family",
+      "source": "https://cellcom.co.il/production/Private/1/energy3/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-21",
+      "provider": "סלקום",
+      "name": "משפחה פלוס",
+      "percent": 18,
+      "window": "familyPlus",
+      "source": "https://cellcom.co.il/production/Private/1/energy3/",
+      "eligibility": null,
+      "evidence": "review",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 0,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": null
+    },
+    {
+      "id": "plan-22",
+      "provider": "פזגז",
+      "name": "קבוע",
+      "percent": 5,
+      "window": "all",
+      "source": "https://www.pazgas.co.il/he/פירוט-תנאי-החבילות-פזגז-חשמל/",
+      "eligibility": null,
+      "evidence": "published",
+      "reviewedAt": "2026-12-07",
+      "effectiveFrom": null,
+      "monthlyFee": 2.9,
+      "monthlyCap": null,
+      "holidayPolicy": "unspecified",
+      "notes": "תנאי החבילות סעיף 3: דמי תפעול 2.90 ₪ בכל המסלולים; עדכון מסמך 01/09/2025"
+    }
+  ],
+  "points": {
+    "id": "paz-yellow",
+    "provider": "פזגז",
+    "name": "Yellow – צבירה משוערת",
+    "percent": 10,
+    "window": "all",
+    "source": "https://www.pazgas.co.il/he/פירוט-תנאי-החבילות-פזגז-חשמל/",
+    "eligibility": "yellow",
+    "evidence": "conditional",
+    "reviewedAt": "2026-12-07",
+    "effectiveFrom": null,
+    "monthlyFee": 2.9,
+    "monthlyCap": 50,
+    "holidayPolicy": "unspecified",
+    "notes": "עד 10% צבירה, בכפוף לחברות במועדון ומימוש; לא הנחה כספית."
+  }
+};
+const plans=tariffCatalog.plans.map(p=>[p.provider,p.name,p.percent,p.window,p.source,...(p.eligibility?[p.eligibility]:[])]);
+function catalogRecord(p){return [...tariffCatalog.plans,tariffCatalog.points].find(x=>x.provider===p[0]&&x.name===p[1])}
 const desc={all:'כל השבוע · כל השעות',day:'א׳–ה׳ 07:00–17:00',night:'א׳–ה׳ 23:00–07:00 למחרת',ten:'א׳–ה׳ 10:00–22:00',weekend:'שישי 12:00 עד שבת 18:00',weekday:'א׳–ה׳ כל היממה',nightAll:'כל השבוע 23:00–07:00',family:'א׳–ה׳ 14:00–20:00',familyPlus:'א׳–ה׳ 20:00–02:00 למחרת'};
 function qualifies(d,kind){let h=d.getUTCHours()+d.getUTCMinutes()/60,w=d.getUTCDay(),wd=w<=4,prev=(w+6)%7<=4;switch(kind){case 'day':return wd&&h>=7&&h<17;case 'night':return wd&&h>=23||prev&&h<7;case 'ten':return wd&&h>=10&&h<22;case 'weekend':return w===5&&h>=12||w===6&&h<18;case 'weekday':return wd;case 'nightAll':return h>=23||h<7;case 'family':return wd&&h>=14&&h<20;case 'familyPlus':return wd&&h>=20||prev&&h<2;case 'all':return true;default:return false}}
 function norm(s){return String(s||'').replace(/[\uFEFF\u200e\u200f\u202a-\u202e]/g,'').trim()}
@@ -78,16 +448,15 @@ function customDescription(o){
  if(o.cap!==null)label+=' · תקרה '+o.cap+' ₪ לחודש';if(o.fee)label+=' · עלות '+o.fee+' ₪ לחודש';return label;
 }
 
-const catalogReviewDate='2026-12-07';
-const providerSources={"סופר פאוור":"https://super-power.co.il/","בזק":"https://www.bezeq.co.il/benergy/","אמישראגז":"https://www.amisragas.co.il/amisragas-energy-electricity/","פזגז":"https://www.pazgas.co.il/he/electricity/","סלקום":"https://cellcom.co.il/production/Private/1/energy3/","הוט":"https://www.hot.net.il/heb/hotenergy/","פרטנר":"https://www.partner.co.il/"};
-const catalogEvidence={'סופר פאוור|POWER':'published','סופר פאוור|יום פלוס':'published','סופר פאוור|לילה פלוס':'published','סופר פאוור|10X10':'published','בזק|קבוע':'published','בזק|יום':'published','בזק|לילה':'published','אמישראגז|לקוחות גז':'conditional','סלקום|24/5':'published','סלקום|לילה':'published','סלקום|משפחה':'published','פזגז|קבוע':'published','פזגז|Yellow – צבירה משוערת':'conditional'};
-function planEvidence(p){return catalogEvidence[p[0]+'|'+p[1]]||'review'}
+const catalogReviewDate=tariffCatalog.reviewedAt;
+const providerSources=Object.fromEntries(tariffCatalog.plans.map(p=>[p.provider,p.source]));
+function planEvidence(p){return catalogRecord(p)?.evidence||'review'}
 function evidenceText(p){return {published:'תעריף/חלון פורסם אצל הספק',conditional:'תנאים וזכאות לבדיקה',review:'טרם אומת מול הספק'}[planEvidence(p)]}
 function availablePlan(p,gas,hot,includeReview){return (!p[5]||p[5]==='gas'&&gas||p[5]==='hot'&&hot)&&(planEvidence(p)==='published'||planEvidence(p)==='conditional'&&p[5]==='gas'&&gas||includeReview)}
 function manualComparison(kwh,months,rate,current,gas,hot,includeReview,custom){
  if(!Number.isFinite(kwh)||kwh<=0||![1,2,3,6,12].includes(months)||!Number.isFinite(rate)||rate<=0)throw Error('יש להזין צריכה, תקופה ותעריף תקינים.');
  const yearly=kwh/months*12,base=yearly*rate,discount=validPercent(current),cp=validPercent(custom);
- let rows=plans.filter(p=>p[3]==='all'&&availablePlan(p,gas,hot,includeReview)).map(p=>({p,s:base*p[2]/100,status:planEvidence(p),url:providerSources[p[0]]}));
+ let rows=plans.filter(p=>p[3]==='all'&&availablePlan(p,gas,hot,includeReview)).map(p=>({p,s:fixedAnnualSavings(p,base),status:planEvidence(p),url:catalogRecord(p)?.source||providerSources[p[0]]}));
  if(cp!==null)rows.push({p:['הצעה אישית','הנחה קבועה',cp,'all'],s:base*cp/100,status:'personal',url:null});
  rows.sort((a,b)=>b.s-a.s);return {yearly,base,rows,current:discount===null?null:base*discount/100};
 }
@@ -134,11 +503,38 @@ const holidayDates=new Set(Object.entries({
 }).flatMap(([y,days])=>days.split(' ').map(d=>y+'-'+d)));
 function holidayCoverage(records){return records.every(x=>holidayYears.has(x.d.getUTCFullYear()))}
 function isHolidayDate(d){return holidayDates.has(dateStr(d))}
-function planHolidayPolicy(p){return p[0]==='בזק'&&['day','night'].includes(p[3])?'exclude-civil-date':'unspecified'}
+function planHolidayPolicy(p){return catalogRecord(p)?.holidayPolicy||'unspecified'}
 function planEligible(d,p){return qualifies(d,p[3])&&!(planHolidayPolicy(p)==='exclude-civil-date'&&isHolidayDate(d))}
 function reportCSV(data,rate,isDemo){
  const safe=v=>{if(v===null||v===undefined)return '""';if(typeof v==='number')return String(v);let s=String(v);if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
  const lines=[['WattFit — אומדן השוואת מסלולים',isDemo?'נתוני דוגמה':'נתוני מונה'],['תחילת תקופה',dateStr(data.r[0].d),'סוף תקופה',dateStr(data.r.at(-1).d)],['צריכה בקוט״ש',data.total,'תעריף כולל מע״מ',rate],['עלות צריכה לפני הנחה',data.base,'חיסכון במסלול קיים',data.known?data.current:null],['סקירת מקורות',catalogReviewDate],['הערות','אומדן לפי מדידות היסטוריות ותעריף אחיד; לא חשבונית. יש לאמת תנאי ספק.'],[],['ספק','מסלול','הנחה מפורסמת / התחלתית','חיסכון נטו משוער בש״ח','הנחה אפקטיבית באחוזים','הפרש מול קיים','תנאים','מקור']];
  for(const x of data.results)lines.push([x.p[0],x.p[1],x.p[2],Math.round(x.s*100)/100,Math.round(x.s/data.base*10000)/100,data.known?Math.round((x.s-data.current)*100)/100:null,x.custom?customDescription(x.custom):x.y?'צבירה משוערת':desc[x.p[3]]+(planHolidayPolicy(x.p)==='exclude-civil-date'?' · חגים לפי מודל 2024–2026':''),x.custom?'הצעה אישית':x.p[4]]);
  return '\uFEFF'+lines.map(row=>row.map(safe).join(',')).join('\r\n');
+}
+
+function fixedAnnualSavings(p,base){return base*p[2]/100-12*(catalogRecord(p)?.monthlyFee||0)}
+function catalogSavings(records,rate,p){
+ const record=catalogRecord(p),fee=record?.monthlyFee||0,cap=record?.monthlyCap??null,months=new Map();let eligible=0;
+ for(const x of records){const key=monthKey(x.d);if(!months.has(key))months.set(key,0);if(planEligible(x.d,p)){eligible+=x.k;months.set(key,months.get(key)+x.k*rate*p[2]/100)}}
+ let gross=0;for(const x of months.values())gross+=cap===null?x:Math.min(cap,x);
+ return {s:gross-fee*months.size,gross,fee:fee*months.size,eligible};
+}
+function billCheck({consumptionCharge,actualDiscount,expectedPercent,eligibleCharge,monthlyFee=0}){
+ if(![consumptionCharge,actualDiscount,expectedPercent,eligibleCharge,monthlyFee].every(Number.isFinite)||consumptionCharge<=0||actualDiscount<0||expectedPercent<0||expectedPercent>100||eligibleCharge<0||eligibleCharge>consumptionCharge||monthlyFee<0)throw Error('בדקו שהסכומים תקינים ובאותו בסיס מע״מ.');
+ const expected=eligibleCharge*expectedPercent/100;
+ return {expected,actualDiscount,effective:actualDiscount/consumptionCharge*100,difference:expected-actualDiscount,net:actualDiscount-monthlyFee};
+}
+function applianceCost({watts,hours,days,rate,discount=0}){
+ if(![watts,hours,days,rate,discount].every(Number.isFinite)||watts<=0||hours<0||hours>24||days<1||days>366||rate<=0||discount<0||discount>100)throw Error('ערכי הספק, שעות, ימים ותעריף אינם תקינים.');
+ const kwh=watts/1000*hours*days,base=kwh*rate;return {kwh,base,cost:base*(1-discount/100),saving:base*discount/100};
+}
+function monthlyForecast(records,target,rate){
+ const [y,m]=String(target).split('-').map(Number);if(!/^\d{4}-\d{2}$/.test(target)||m<1||m>12||!Number.isFinite(rate)||rate<=0)throw Error('חודש או תעריף לא תקין.');
+ const last=records.length?records.reduce((a,x)=>x.d>a?x.d:a,records[0].d):null;
+ if(!last||target<=monthKey(last))return null;
+ const groups=new Map();for(const r of records){const k=monthKey(r.d);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)}
+ const matching=[...groups].filter(([k])=>+k.slice(5)===m).filter(([k,r])=>{const u=detailedUsage(r),[yy,mm]=k.split('-').map(Number);return u.fullDays===new Date(Date.UTC(yy,mm,0)).getUTCDate()});
+ if(!matching.length)return null;
+ const values=matching.map(([k,r])=>({month:k,kwh:sum(r)})),avg=values.reduce((s,x)=>s+x.kwh,0)/values.length;
+ return {kwh:avg,cost:avg*rate,source:values,min:Math.min(...values.map(x=>x.kwh)),max:Math.max(...values.map(x=>x.kwh))};
 }
