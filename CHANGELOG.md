@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.2 — stable guide carousel
+- Overlay all slides on one auto-sized grid track, so slide changes do not move the rest of the document.
+- Keep navigation above the slide, sticky while scrolling; fixed-width navigation columns.
+- Hide inactive slides visually and from focus/accessibility via inert and aria-hidden.
+
 ## 0.5.1 — guide action placement
 - Place login and direct consumption links alongside their respective instructions, before the illustration.
 - Move email search next to the download instruction; remove duplicate top-level direct link.

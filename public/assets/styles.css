@@ -18,3 +18,14 @@
 .guide-mail-action{display:flex;align-items:center;gap:10px;margin:10px 0 16px}
 .guide-slides .iec-screen{max-width:480px;margin:8px auto 12px}
 @media(max-width:600px){.guide-action{align-items:flex-start;flex-direction:column;gap:9px}.guide-action .button{min-width:0;width:100%}.guide-mail-action{flex-wrap:wrap}.guide-slides .iec-screen{max-width:100%}}
+
+/* Keep the guide geometry identical for every step. Inactive slides
+   still contribute to the shared grid track, but are invisible and inert. */
+#guide.guidefold{overflow:visible}
+#guideSlides{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;overflow-anchor:none}
+#guideSlides>.gslide{grid-area:1/1;min-width:0}
+#guideSlides>.gslide[aria-hidden="true"]{visibility:hidden;pointer-events:none}
+#guide .guide-nav{position:sticky;top:0;z-index:3;background:#fff;margin:0 0 16px;padding:8px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center}
+#guidePrev{justify-self:start}
+#guideNext{justify-self:end;min-width:112px}
+@media(max-width:420px){#guide .guide-nav{gap:6px}#guideNext{min-width:90px}#guide .guide-nav>button{padding:8px 9px;font-size:12px}}
