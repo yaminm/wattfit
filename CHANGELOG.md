@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.1 — Full personal report layout
+- Replace the narrow settings/sidebar workspace with a full-width personal report and grouped settings.
+- Larger savings centerpiece with original illustration, before/after net cost and clear points disclaimer.
+- Bigger chart and ranked comparison panels, three destination-style navigation controls and consistent content sections.
+- Keep existing calculations and import flows. Add responsive browser regression coverage.
+
 ## 0.14.0 — Sunlight throughout the product
 - Shared tokens and components for data entry, settings, guide, comparison, offers, retention, catalog and household tools.
 - Group analytics into readable chart sections, place graphs before advanced insights, align heatmap and chart colors and add a legend.
