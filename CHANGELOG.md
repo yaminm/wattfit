@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — decision-first UX
+- Compact responsive onboarding, collapsed guide and direct IEC link.
+- Visible eligibility, clearer data warnings, and input validation.
+- Explain effective savings and when staying is preferable; compare alternatives and a custom retention offer.
+- Consumption profile, plan counts and accessible controls.
+- Synthetic decision and coverage regression tests; no tariff changes.
+
 ## 0.3.0 — initial Git import
 - Preserve the existing live version: compact upload flow, optional guide carousel, personalized results, filters, graphs, and reset.
 - Extract CSS, core parsing/tariff functions, UI logic and guide navigation into separate files.

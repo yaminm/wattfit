@@ -1,0 +1,5 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+const core=readFileSync(new URL('../public/assets/core.js',import.meta.url),'utf8');
+new Function('assert','test',core+'\n'+"\ntest('offer percentage and zero are validated',()=>{assert.equal(validPercent(''),null);assert.equal(validPercent('-1'),null);assert.equal(validPercent('101'),null);assert.equal(validPercent('0'),0);assert.equal(retentionOffer(6000,'8'),480);assert.equal(retentionOffer(6000,''),null)});\ntest('decision identifies retention, existing plan and ties',()=>{assert.deepEqual(compareOptions(400,420,480).winner,['offer']);assert.deepEqual(compareOptions(500,420,null).winner,['current']);assert.deepEqual(compareOptions(420,420,null).winner,['alternative','current']);assert.equal(compareOptions(null,420,null).gap,null)});\ntest('coverage warns for completely absent dates',()=>{const r=[{d:new Date(Date.UTC(2026,0,1,7)),k:1},{d:new Date(Date.UTC(2026,0,3,7)),k:2}];assert.deepEqual(consumptionCoverage(r),{days:2,span:3,missing:1})});\n")(assert,test);
