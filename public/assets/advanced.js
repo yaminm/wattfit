@@ -16,7 +16,7 @@ function drawAdvanced(){
  const candidates=d.results.filter(x=>!x.custom&&!x.y&&x.p[3]!=='all'&&x.p[2]>0);
  candidates.forEach(x=>list.add(new Option(x.p[0]+' · '+x.p[1],planKey(x))));
  if(candidates.some(x=>planKey(x)===prior))list.value=prior;else if(candidates.length)list.value=planKey(candidates[0]);
- drawShift();
+ drawShift();drawForecast();
 }
 function drawShift(){
  const d=window.wattResults,root=$('shiftResult');root.replaceChildren();if(!d)return;
