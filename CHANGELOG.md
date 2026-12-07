@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.1 — Hebrew PDF candidates and launch hygiene
+- Improve split RTL labels and adjacent numbers in bill extraction; add synthetic Hebrew regression.
+- Same-origin CSP and security headers, exercised by local browser tests. Add metadata, canonical, robots and sitemap, and privacy explanation.
+- No OCR, external analytics or personal data collection.
+
 ## 0.11.0 — private PDF text intake
 - Bundle pinned PDF.js locally. Read text from bills in the browser with no external upload.
 - Suggest only unambiguous candidates, require explicit user verification, route to manual fixed-plan estimate or bill reconciliation.
