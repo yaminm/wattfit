@@ -6,3 +6,15 @@
 @media(max-width:780px){main{padding:0 16px 20px}.site-header{height:58px}.headnav{gap:13px;font-size:12px}.introduction{padding:24px 0 17px}.workspace{grid-template-columns:1fr;gap:20px}#prefs{border-inline-end:0;padding-inline-end:0;border-bottom:1px solid var(--line);padding-bottom:16px}#prefs .controls{grid-template-columns:repeat(2,minmax(0,1fr))}.recommend{grid-template-columns:1fr;gap:13px}.rec-side{border-inline-start:0;border-top:1px solid var(--line);padding:12px 0 0;display:grid;grid-template-columns:1fr 1fr;align-items:center}.rec-side hr{display:none}.rec-side small{font-size:12px}.rec-side .number{font-size:27px}.rec-side .metric{font-size:18px}.result-tabs{gap:20px}.plans-table td,.plans-table th{padding:10px 6px}.plans-table td:first-child{min-width:145px}.plans-table td strong{font-size:13px}.plans-table td small{font-size:11px}.plans-table .numeric{font-size:12px}.plans-table .delta{font-size:12px}.upload-section{padding:12px}.file-actions .button{font-size:13px;padding:9px 12px}.file-info strong{font-size:14px}.uploadlinks{align-items:flex-start}.compare-grid{grid-template-columns:1fr}.option-card{border-inline-end:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto}.option-card:last-child{border-bottom:0}.option-card small:last-child{grid-column:1/-1}.profile-grid>div{padding:8px}.profile-grid strong{font-size:20px}}
 @media(max-width:420px){.headnav a:first-child{display:none}.upload{align-items:flex-start}.file-actions{justify-content:flex-end}.file-info small{font-size:12px}.uploadlinks{flex-direction:column;gap:0}.result-tabs{gap:15px}.result-tabs button{font-size:13px}.plans-table th{font-size:11px}.plans-table td:first-child{min-width:125px}.plans-table td,.plans-table th{padding:9px 4px}.plans-table .numeric{font-size:11px}.plans-table td small{font-size:10px}.plans-table a{min-width:22px}.heatrow{gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Guide: pair every external action with its instruction. */
+.guide-actions{margin:12px 0 18px;border-block:1px solid var(--line)}
+.guide-action{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}
+.guide-action+.guide-action{border-top:1px solid var(--line)}
+.guide-action strong{display:block;font-size:15px;font-weight:600}
+.guide-action p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.guide-action .button{flex-shrink:0;font-size:13px;min-width:185px}
+.guide-preview-label{font-size:12px;color:var(--muted);margin:8px 0}
+.guide-mail-action{display:flex;align-items:center;gap:10px;margin:10px 0 16px}
+.guide-slides .iec-screen{max-width:480px;margin:8px auto 12px}
+@media(max-width:600px){.guide-action{align-items:flex-start;flex-direction:column;gap:9px}.guide-action .button{min-width:0;width:100%}.guide-mail-action{flex-wrap:wrap}.guide-slides .iec-screen{max-width:100%}}
