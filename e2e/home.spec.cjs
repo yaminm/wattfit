@@ -173,3 +173,21 @@ test('editorial review: tutorial shows one compact step, consumption navigation 
  await expect(page.locator('#householdTools')).toHaveAttribute('open','');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('meter file acquisition is adjacent to upload and supports no-file paths',async({page})=>{
+ await page.goto('/#upload');
+ const shortcut=page.locator('#getMeterFile');
+ await expect(shortcut).toBeVisible();
+ await expect(page.locator('#quickIEC')).toHaveAttribute('href','https://www.iec.co.il/consumption-info-menu/remote-reading-info');
+ await expect(page.locator('#quickIEC')).toHaveAttribute('target','_blank');
+ const upload=await page.locator('#dropzone').boundingBox(), help=await shortcut.boundingBox();
+ expect(help.y-(upload.y+upload.height)).toBeLessThan(60);
+ await page.locator('#quickGuide').click();
+ await expect(page.locator('#guide')).toHaveAttribute('open','');
+ await expect(page.locator('.gslide:visible')).toHaveCount(1);
+ await page.locator('.meter-fallback').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
+ await expect(shortcut).toBeHidden();
+ await expect(page.locator('#guide')).not.toHaveAttribute('open','');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
