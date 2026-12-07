@@ -14,10 +14,27 @@
  }
  slider.addEventListener('input',update);update();
  for(const name of new Set(plans.map(p=>p[0]))){const el=document.createElement('span');el.textContent=name;by('homeProviders').append(el)}
- document.querySelectorAll('[data-open-details]').forEach(a=>a.addEventListener('click',()=>{by(a.dataset.openDetails).open=true}));
+ 
+ const routes=['upload','pdfEntry','manualEntry'];
+ function selectIntake(id,scroll=false){
+  if(!routes.includes(id))return;
+  for(const route of routes){const panel=by(route);panel.hidden=route!==id;if(panel.tagName==='DETAILS')panel.open=route===id}
+  document.querySelectorAll('[data-intake]').forEach(a=>{if(a.dataset.intake===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-help]').forEach(x=>x.hidden=x.dataset.help!==id);
+  if(scroll)by(id).scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
+ window.selectIntake=selectIntake;
+ document.querySelectorAll('[data-intake],[data-intake-link]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();selectIntake(a.dataset.intake||a.dataset.intakeLink,true)}));
+ const fromHash=()=>{const id=location.hash.slice(1);if(routes.includes(id))selectIntake(id);else if(id==='guide')selectIntake('upload')};
+ window.addEventListener('hashchange',fromHash);selectIntake('upload');fromHash();
+ document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>selectIntake('upload')));
+ for(const id of ['guideNext','skipGuide'])by(id).addEventListener('click',()=>{if(!by('guide').open)selectIntake('upload')});
+ for(const id of ['demo','homeDemo'])by(id).addEventListener('click',()=>selectIntake('upload'),true);
+ by('newCheck').addEventListener('click',()=>{selectIntake('upload');by('reset').click()});
+
  by('homeDemo').addEventListener('click',()=>by('demo').click());
  if(location.hash==='#demo-report')by('demo').click();
- by('homeUseEstimate').addEventListener('click',()=>{by('manualEntry').open=true;by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
+ by('homeUseEstimate').addEventListener('click',()=>{selectIntake('manualEntry');by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
  by('openRanking').addEventListener('click',()=>{document.querySelector('[data-panel="compare"]').click();document.querySelector('.result-tabs').scrollIntoView({block:'start',behavior:'smooth'})});
 })();
 
