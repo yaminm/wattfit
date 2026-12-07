@@ -14,16 +14,39 @@
  }
  slider.addEventListener('input',update);update();
  for(const name of new Set(plans.map(p=>p[0]))){const el=document.createElement('span');el.textContent=name;by('homeProviders').append(el)}
- document.querySelectorAll('[data-open-details]').forEach(a=>a.addEventListener('click',()=>{by(a.dataset.openDetails).open=true}));
+ 
+ const routes=['upload','pdfEntry','manualEntry'];
+ function selectIntake(id,scroll=false){
+  if(!routes.includes(id))return;
+  for(const route of routes){const panel=by(route);panel.hidden=route!==id;if(panel.tagName==='DETAILS')panel.open=route===id}
+  document.querySelectorAll('[data-intake]').forEach(a=>{if(a.dataset.intake===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('[data-help]').forEach(x=>x.hidden=x.dataset.help!==id);
+  if(scroll)by(id).scrollIntoView({block:'nearest',behavior:'smooth'});
+ }
+ window.selectIntake=selectIntake;
+ document.querySelectorAll('[data-intake],[data-intake-link]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();selectIntake(a.dataset.intake||a.dataset.intakeLink,true)}));
+ const fromHash=()=>{const id=location.hash.slice(1);if(routes.includes(id))selectIntake(id);else if(id==='guide')selectIntake('upload')};
+ window.addEventListener('hashchange',fromHash);selectIntake('upload');fromHash();
+ document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>selectIntake('upload')));
+ for(const id of ['guideNext','skipGuide'])by(id).addEventListener('click',()=>{if(!by('guide').open)selectIntake('upload')});
+ for(const id of ['demo','homeDemo'])by(id).addEventListener('click',()=>selectIntake('upload'),true);
+ by('newCheck').addEventListener('click',()=>{selectIntake('upload');by('reset').click()});
+
  by('homeDemo').addEventListener('click',()=>by('demo').click());
- by('homeUseEstimate').addEventListener('click',()=>{by('manualEntry').open=true;by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
+ if(location.hash==='#demo-report')by('demo').click();
+ by('homeUseEstimate').addEventListener('click',()=>{selectIntake('manualEntry');by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
  by('openRanking').addEventListener('click',()=>{document.querySelector('[data-panel="compare"]').click();document.querySelector('.result-tabs').scrollIntoView({block:'start',behavior:'smooth'})});
 })();
 
 function drawOverview(u,d){
  const root=$('overviewChart'),rank=$('overviewRank');root.replaceChildren();rank.replaceChildren();
+ $('reportMode').textContent=window.wattDemo?'נתוני דוגמה':'נתוני המונה';
+ $('reportBefore').textContent=money(d.base);
+ $('reportAfter').textContent=money(d.base-d.best.s);
+ // Yellow rewards are not an invoice reduction. The figure is a net equivalent.
+ document.querySelector('.report-equation-label').textContent=d.best.y?'עלות צריכה לאחר שווי הצבירה המשוער, לא סכום חשבונית':'עלות רכיב הצריכה לפני ואחרי ההטבה, כולל דמי תפעול שנוכו מהחיסכון';
  const peak=Math.max(0,...u.hourAverage.filter(x=>x!==null));
- u.hourAverage.forEach((v,h)=>{const col=document.createElement('div'),bar=document.createElement('i');col.className='overview-column';bar.style.height=(v!==null&&peak?Math.max(1,v/peak*100):0)+'%';if(h===u.peakHour)col.classList.add('peak');col.title=String(h).padStart(2,'0')+':00 · '+(v===null?'אין נתונים':v.toFixed(2)+' קוט״ש בממוצע');col.setAttribute('aria-label',col.title);col.append(bar);root.append(col)});
+ u.hourAverage.forEach((v,h)=>{const col=document.createElement('div'),bar=document.createElement('i');col.className='overview-column';bar.style.height=(v!==null&&peak?v/peak*100:0)+'%';if(h===u.peakHour)col.classList.add('peak');if(v===null)col.classList.add('missing-hour');col.title=String(h).padStart(2,'0')+':00 · '+(v===null?'אין נתונים':v.toFixed(2)+' קוט״ש בממוצע');col.setAttribute('aria-label',col.title);col.append(bar);root.append(col)});
  $('overviewInsight').textContent=u.peakHour===null?'אין מספיק נתונים לפי שעה.':'שעת הצריכה הממוצעת הגבוהה ביותר: '+String(u.peakHour).padStart(2,'0')+':00 · '+u.hourAverage[u.peakHour].toFixed(2)+' קוט״ש.';
  const top=d.results.slice(0,3),max=Math.max(1,...top.map(x=>x.s));
  top.forEach((x,index)=>{const item=document.createElement('div'),line=document.createElement('div'),name=document.createElement('span'),value=document.createElement('strong'),track=document.createElement('div'),fill=document.createElement('i');item.className='snapshot-plan';line.className='snapshot-plan-label';name.textContent=x.p[0]+' · '+x.p[1];value.textContent=money(x.s);line.append(name,value);track.className='snapshot-plan-track';fill.style.width=Math.max(0,x.s/max*100)+'%';if(index===0)track.classList.add('first');track.append(fill);item.append(line,track);rank.append(item)});

@@ -1,7 +1,7 @@
 
 /* WattFit / Sunlight identity. Small set of colors, no external assets at runtime. */
-:root{--bg:#fbf8f0;--paper:#fffdf8;--ink:#202d47;--muted:#5f6877;--line:#dddccf;--accent:#2449ad;--accent-pale:#e8eefc;--sun:#ffd05c;--warn:#815b1d;--radius:10px}
-body{font-family:Heebo,Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
+
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6}
 main{max-width:1230px;padding-inline:36px}
 h1,h2,h3{font-weight:700;letter-spacing:-.035em}
 small,.muted{color:var(--muted)}

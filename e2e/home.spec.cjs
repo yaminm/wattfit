@@ -10,7 +10,7 @@ test('home estimator changes with consumption and demo opens workspace',async({p
  await page.locator('#homeDemo').click();
  await expect(page.locator('#output')).toBeVisible();
  await expect(page.locator('#intro')).toBeHidden();
- await page.locator('#reset').click();
+ await page.locator('#newCheck').click();
  await expect(page.locator('#intro')).toBeVisible();
 });
 
@@ -42,4 +42,63 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
  await page.locator('#homeDemo').click();
  await expect(page.locator('#overviewChart .overview-column')).toHaveCount(24);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('Sunlight shared components cover input, guide, workspace and analytics',async({page})=>{
+ await page.goto('/');
+ await page.locator('[data-intake="pdfEntry"]').click();
+ await expect(page.locator('#pdfPick')).toBeVisible();
+ await page.locator('[data-intake="upload"]').click();
+ await page.locator('#guide>summary').click();
+ await expect(page.locator('#guideNext')).toBeVisible();
+ const height=(await page.locator('#guideSlides').boundingBox()).height;
+ await page.locator('#guideNext').click();
+ expect(Math.abs((await page.locator('#guideSlides').boundingBox()).height-height)).toBeLessThan(2);
+ await page.locator('#guide>summary').click();
+ await page.locator('#homeDemo').click();
+ await expect(page.locator('#prefs')).toBeVisible();
+ await expect(page.locator('#output .recommend')).toHaveCSS('background-color','rgb(255, 250, 233)');
+ await page.locator('#openUsage').click();
+ await expect(page.locator('#usagePanel .chart-section')).toHaveCount(10);
+ await expect(page.locator('#heat .heatrow span')).toHaveCount(168);
+ await expect(page.locator('.heat-legend')).toBeVisible();
+ await page.locator('#openRanking').click();
+ await page.locator('#openOffer').click();
+ await expect(page.locator('#offerName')).toBeVisible();
+ await page.locator('[data-panel="retentionPanel"]').click();
+ await expect(page.locator('#retention')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('expanded report layout shows original illustration, real net figures and large navigation',async({page})=>{
+ await page.goto('/');
+ await page.locator('#homeDemo').click();
+ await expect(page.locator('#reportMode')).toHaveText('נתוני דוגמה');
+ await expect(page.locator('#reportBefore')).toContainText('₪');
+ await expect(page.locator('#reportAfter')).toContainText('₪');
+ await expect(page.locator('.report-drawing svg')).toBeVisible();
+ await expect(page.locator('.workspace')).toHaveCSS('display','flex');
+ await expect(page.locator('.result-tabs button')).toHaveCount(3);
+ await page.locator('[data-panel="usagePanel"]').click();
+ await expect(page.locator('.analysis-intro')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('intake is one aligned surface with exclusive routes and Hebrew PDF action',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('#upload')).toBeVisible();
+ await expect(page.locator('#manualEntry')).toBeHidden();
+ await page.locator('[data-intake="manualEntry"]').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
+ await expect(page.locator('#upload')).toBeHidden();
+ await expect(page.locator('[data-help="manualEntry"]')).toBeVisible();
+ const form=await page.locator('#manualForm').boundingBox(),panel=await page.locator('.intake-main').boundingBox();
+ expect(Math.abs(form.width-panel.width)).toBeLessThan(3);
+ await page.locator('[data-intake="pdfEntry"]').click();
+ await expect(page.locator('#pdfPick')).toHaveText('בחירת חשבונית');
+ await expect(page.locator('#manualEntry')).toBeHidden();
+ await expect(page.locator('[data-help="pdfEntry"]')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.goto('/#manualEntry');
+ await expect(page.locator('#manualForm')).toBeVisible();
 });

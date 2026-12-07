@@ -11,7 +11,7 @@ test('guide does not shift and manual comparison works',async({page})=>{
   expect(Math.abs(next.x-nav.x)).toBeLessThan(2);
  }
  await page.locator('#guide>summary').click();
- await page.locator('#manualEntry>summary').click();
+ await page.locator('[data-intake="manualEntry"]').click();
  await page.locator('#manualKwh').fill('900');
  await page.locator('#manualCustom').fill('8');
  await page.locator('#manualForm button[type=submit]').click();
@@ -37,7 +37,7 @@ test('synthetic meter CSV, usage and personal offer lifecycle',async({page})=>{
  await expect(page.locator('#bestName')).toContainText('Synthetic special');
  await page.locator('#customOfferList').getByRole('button',{name:'הסרה'}).click();
  await expect(page.locator('#bestName')).not.toContainText('Synthetic special');
- await page.locator('#reset').click();
+ await page.locator('#newCheck').click();
  await expect(page.locator('#output')).toBeHidden();
  expect(errors).toEqual([]);
 });
