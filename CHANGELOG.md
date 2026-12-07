@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 — editorial utility interface
+- Remove marketing hero and repeated card styling; compact file import and workspace layout.
+- Semantic plan ranking table with explicit effective discount, savings and current-plan delta.
+- Separate plan, retention and usage views; no tariff or parser changes.
+- Replace stacked style overrides with a consistent restrained layout.
+
 ## 0.4.0 — decision-first UX
 - Compact responsive onboarding, collapsed guide and direct IEC link.
 - Visible eligibility, clearer data warnings, and input validation.
