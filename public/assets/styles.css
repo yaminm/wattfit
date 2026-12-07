@@ -106,3 +106,23 @@ main:has(#output:not([hidden])) .product-home,main:has(#output:not([hidden])) .p
 main:has(#output:not([hidden])) #upload{margin-top:20px}
 @media(max-width:780px){.product-home{grid-template-columns:1fr;gap:22px;padding:26px 22px;margin-top:16px}.product-home h1{font-size:48px;letter-spacing:-1.4px}.home-lead{font-size:16px}.home-estimate{padding:18px}.provider-line{gap:10px}.provider-line>div{flex-basis:100%;gap:8px 14px}.entry-choices{grid-template-columns:1fr}.entry-choices a{border-inline-end:0;border-bottom:1px solid var(--line)}.entry-choices a:last-child{border-bottom:0}.home-benefits{grid-template-columns:1fr;gap:12px}.home-cta{gap:12px}.home-cta .button{font-size:14px}.home-demo{font-size:13px}}
 @media(max-width:380px){.product-home{padding:22px 15px}.product-home h1{font-size:42px}.home-estimate{padding:14px}.estimate-heading h2{font-size:17px}}
+
+/* Results are an editorial dashboard, not a collection of marketing cards. */
+.estimate-action{display:block;background:none;border:0;color:#285a42;text-align:right;font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:10px 0 0;min-height:34px}
+.result-snapshot{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-bottom:1px solid var(--line);padding:20px 0;gap:22px}
+.snapshot-block{min-width:0}.snapshot-rank{border-inline-start:1px solid var(--line);padding-inline-start:20px}
+.snapshot-heading{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px;margin-bottom:10px}.snapshot-heading h3{font-size:16px}.snapshot-heading .linkbutton{font-size:12px;min-height:28px}
+.overview-chart{display:flex;gap:3px;align-items:stretch;height:85px;direction:ltr;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent 27px,#dce0d8 28px,#dce0d8 29px)}
+.overview-column{display:flex;align-items:flex-end;flex:1;min-width:0}.overview-column i{width:100%;display:block;background:#8da996}.overview-column.peak i{background:#285a42}
+.overview-axis{display:flex;justify-content:space-between;direction:ltr;color:var(--muted);font-size:10px;margin-top:4px}.snapshot-insight{font-size:12px;color:var(--muted);margin:7px 0 11px}.result-snapshot .usage-summary{gap:6px}.result-snapshot .usage-summary small{font-size:11px}.result-snapshot .usage-summary strong{font-size:13px}
+.snapshot-plan{margin-bottom:14px}.snapshot-plan-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px}.snapshot-plan-label span{overflow-wrap:anywhere}.snapshot-plan-label strong{white-space:nowrap;font-variant-numeric:tabular-nums}.snapshot-plan-track{height:7px;background:#e1e6df;margin-top:6px}.snapshot-plan-track i{display:block;height:100%;background:#a2b6a8}.snapshot-plan-track.first i{background:#285a42}.snapshot-rank>p{font-size:11px}
+main:has(#output:not([hidden])){display:flex;flex-direction:column}
+main:has(#output:not([hidden])) .site-header{order:0}
+main:has(#output:not([hidden])) #upload{order:1;margin-bottom:24px}
+main:has(#output:not([hidden])) .workspace{order:2}
+main:has(#output:not([hidden])) #pdfEntry,main:has(#output:not([hidden])) #manualEntry,main:has(#output:not([hidden])) #guide{order:3}
+main:has(#output:not([hidden])) #catalog,main:has(#output:not([hidden])) #householdTools,main:has(#output:not([hidden])) #method{order:4}
+main:has(#output:not([hidden])) footer{order:5}
+main:has(#output:not([hidden])) .recommend{background:#eaf0e9;padding:20px 18px;border:1px solid #cbd9cd}
+main:has(#output:not([hidden])) .rec-main .number{font-size:clamp(37px,4.2vw,52px)}
+@media(max-width:780px){.result-snapshot{grid-template-columns:1fr;gap:18px}.snapshot-rank{border-inline-start:0;padding-inline-start:0;border-top:1px solid var(--line);padding-top:14px}.result-snapshot .usage-summary{grid-template-columns:repeat(3,minmax(0,1fr))}.overview-chart{height:100px}.snapshot-heading{margin-bottom:6px}}
