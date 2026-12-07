@@ -1,1 +1,20 @@
-(()=>{const g=document.getElementById('guide'),slides=[...document.querySelectorAll('.gslide')],prev=document.getElementById('guidePrev'),next=document.getElementById('guideNext'),dots=document.getElementById('guideDots');let step=0;const show=(n)=>{step=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>{const inactive=i!==step;s.inert=inactive;s.setAttribute("aria-hidden",String(inactive))});[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',String(i===step)));document.getElementById('stepCount').textContent='שלב '+(step+1)+' מתוך '+slides.length;document.getElementById('guideProgress').style.width=(step+1)/slides.length*100+'%';prev.disabled=step===0;next.textContent=step===slides.length-1?'למחשבון ←':'הבא ←'};slides.forEach((s,i)=>{let b=document.createElement('button');b.type='button';b.setAttribute('aria-label','שלב '+(i+1));b.onclick=()=>show(i);dots.append(b)});const finish=()=>{g.open=false;document.getElementById('upload').scrollIntoView({behavior:'smooth'});document.getElementById('file').focus({preventScroll:true})};prev.onclick=()=>show(step-1);next.onclick=()=>step===slides.length-1?finish():show(step+1);document.getElementById('skipGuide').onclick=finish;document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>{g.open=true}));if(location.hash==='#guide')g.open=true;window.addEventListener('hashchange',()=>{if(location.hash==='#guide')g.open=true});g.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.key==='ArrowLeft'&&step<slides.length-1){e.preventDefault();show(step+1)}else if(e.key==='ArrowRight'&&step>0){e.preventDefault();show(step-1)}});show(0)})();
+// Compact, accessible tutorial. Only the active step contributes to height.
+(()=>{
+ const get=id=>document.getElementById(id),g=get('guide'),slides=[...document.querySelectorAll('.gslide')],prev=get('guidePrev'),next=get('guideNext'),steps=get('guideDots');
+ const names=['התחברות','בחירת תקופה','בקשת קובץ','שליחה למייל','הורדה'];
+ let step=0;
+ const show=n=>{
+  step=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,i)=>{const inactive=i!==step;s.hidden=inactive;s.inert=inactive;s.setAttribute('aria-hidden',String(inactive))});
+  [...steps.children].forEach((d,i)=>{if(i===step)d.setAttribute('aria-current','step');else d.removeAttribute('aria-current')});
+  get('stepCount').textContent='שלב '+(step+1)+' מתוך '+slides.length;
+  prev.disabled=step===0;next.textContent=step===slides.length-1?'להעלאת הקובץ ←':'הבא ←';
+ };
+ names.forEach((name,i)=>{const b=document.createElement('button');b.type='button';b.textContent=(i+1)+'. '+name;b.setAttribute('aria-label','שלב '+(i+1)+': '+name);b.onclick=()=>show(i);steps.append(b)});
+ const finish=()=>{g.open=false;if(window.selectIntake)window.selectIntake('upload');get('upload').scrollIntoView({behavior:'instant',block:'start'});document.querySelector('.file-button')?.focus({preventScroll:true})};
+ prev.onclick=()=>show(step-1);next.onclick=()=>step===slides.length-1?finish():show(step+1);get('skipGuide').onclick=finish;
+ document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>{g.open=true}));
+ if(location.hash==='#guide')g.open=true;window.addEventListener('hashchange',()=>{if(location.hash==='#guide')g.open=true});
+ steps.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&step<slides.length-1){e.preventDefault();show(step+1);steps.children[step].focus()}else if(e.key==='ArrowRight'&&step>0){e.preventDefault();show(step-1);steps.children[step].focus()}});
+ show(0);
+})();
