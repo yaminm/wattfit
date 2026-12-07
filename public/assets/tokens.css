@@ -1,0 +1,13 @@
+/* Sunlight / shared foundations. No third-party runtime assets. */
+:root{
+ --bg:#fbf8f0;--paper:#fffdf8;--ink:#202d47;--muted:#5f6877;--line:#dddccf;
+ --accent:#2449ad;--accent-pale:#e8eefc;--accent-border:#cbd8f5;
+ --sun:#ffd05c;--sun-pale:#fffae9;--sun-border:#e0d6b9;
+ --success:#245a51;--success-pale:#eaf3ed;--warn:#815b1d;--warn-pale:#fff4d9;
+ --danger:#963d30;--danger-pale:#fff4f1;
+ --input-border:#cdd1d9;--track:#e1e5ed;--chart:#9bb1e2;--chart-strong:#2449ad;
+ --font:Heebo,Arial,Helvetica,sans-serif;
+ --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;
+ --radius:10px;--radius-control:7px;--radius-panel:14px;
+ --control-height:44px;
+}
