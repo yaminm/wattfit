@@ -21,6 +21,7 @@
   for(const route of routes){const panel=by(route);panel.hidden=route!==id;if(panel.tagName==='DETAILS')panel.open=route===id}
   document.querySelectorAll('[data-intake]').forEach(a=>{if(a.dataset.intake===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   document.querySelectorAll('[data-help]').forEach(x=>x.hidden=x.dataset.help!==id);
+  if(id!=='upload')by('guide').open=false;
   if(scroll)by(id).scrollIntoView({block:'nearest',behavior:'smooth'});
  }
  window.selectIntake=selectIntake;
