@@ -4,6 +4,7 @@
  function select(id,mode='none'){
   if(!tabs.some(t=>t.dataset.panel===id))return;
   const before=nav.getBoundingClientRect().top;
+  if(mode!=='none')window.scrollTo({top:window.scrollY,behavior:'instant'});
   const visible=nav.getClientRects().length>0;
   for(const t of tabs){
    const active=t.dataset.panel===id;
@@ -31,5 +32,7 @@
   settings.open=false;settings.querySelector('summary').focus({preventScroll:true});
   settings.scrollIntoView({block:'nearest',behavior:'instant'});
  });
+ document.querySelectorAll('a[href="#householdTools"],a[href="#method"]').forEach(a=>a.addEventListener('click',()=>{document.querySelector(a.getAttribute('href')).open=true}));
+ if(['#householdTools','#method'].includes(location.hash))document.querySelector(location.hash).open=true;
  select('compare');
 })();
