@@ -69,3 +69,17 @@ test('Sunlight shared components cover input, guide, workspace and analytics',as
  await expect(page.locator('#retention')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('expanded report layout shows original illustration, real net figures and large navigation',async({page})=>{
+ await page.goto('/');
+ await page.locator('#homeDemo').click();
+ await expect(page.locator('#reportMode')).toHaveText('נתוני דוגמה');
+ await expect(page.locator('#reportBefore')).toContainText('₪');
+ await expect(page.locator('#reportAfter')).toContainText('₪');
+ await expect(page.locator('.report-drawing svg')).toBeVisible();
+ await expect(page.locator('.workspace')).toHaveCSS('display','flex');
+ await expect(page.locator('.result-tabs button')).toHaveCount(3);
+ await page.locator('[data-panel="usagePanel"]').click();
+ await expect(page.locator('.analysis-intro')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
