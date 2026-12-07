@@ -19,7 +19,8 @@ Open http://localhost:3000. Deployment serves the `public/` directory.
 
 - `public/index.html`: Hebrew RTL interface and onboarding guide.
 - `public/assets/styles.css`: responsive styling.
-- `public/assets/engine.js`: consumption parser, tariff catalog, eligibility and savings calculation, and results UI.
+- `public/assets/core.js`: pure parsing, tariff eligibility and time-window functions.
+- `public/assets/engine.js`: results and interaction UI.
 - `public/assets/guide.js`: step-by-step IEC download guide.
 - `tests/`: synthetic regression tests; never commit real household data.
 - `docs/`: product and technical notes.

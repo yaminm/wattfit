@@ -1,0 +1,8 @@
+node_modules/
+.vercel/
+.env*
+*.csv
+*.xlsx
+*.pdf
+.DS_Store
+coverage/
