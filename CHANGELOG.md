@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.3 — Stable report navigation
+- Preserve viewport position when switching report panels; unify overview shortcut navigation and prevent browser scroll anchoring while viewing the report.
+- Add desktop/mobile tests for actual scroll position across all three tabs and both shortcuts.
+
+
 ## 0.14.2 — Unified data entry
 - One aligned input surface with mutually exclusive source choices, contextual guidance and responsive layout.
 - Hebrew PDF picker and filename, grouped manual fields and full-width form.
