@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.4 — Result-first report
+- Move comparison settings below the recommendation, collapsed by default, with a concise current selection summary and direct current-plan edit action.
+- Preserve editable controls when validation fails while hiding stale calculations.
+- Add responsive browser coverage for ordering, editing and recovery.
+
 ## 0.14.3 — Stable report navigation
 - Preserve viewport position when switching report panels; unify overview shortcut navigation and prevent browser scroll anchoring while viewing the report.
 - Add desktop/mobile tests for actual scroll position across all three tabs and both shortcuts.
