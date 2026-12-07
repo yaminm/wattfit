@@ -319,3 +319,7 @@ main:has(#output:not([hidden])) #intakeStudio #upload{margin:0;padding:0!importa
  .intake-studio #guide.guidefold{margin-top:17px}
 }
 @media(max-width:420px){.intake-studio{padding:12px}.intake-studio .controls{grid-template-columns:1fr}.intake-studio .upload,.pdf-picker{flex-wrap:wrap}.intake-studio .file-actions,.pdf-picker button{width:100%}.intake-studio .file-actions>.button{flex:1}.intake-submit>button{width:100%}.intake-submit small{min-width:0}}
+
+/* Scroll ownership belongs to view.js when the report is visible. Browser scroll anchoring can otherwise follow content far below a newly expanded panel. */
+html:has(#output:not([hidden])){overflow-anchor:none;scroll-behavior:auto}
+.result-tabs{scroll-margin-top:16px}
