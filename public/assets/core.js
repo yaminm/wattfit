@@ -546,7 +546,7 @@ function pdfTextLines(items){
   const y=x.transform[5],left=x.transform[4];if(!Number.isFinite(y)||!Number.isFinite(left))continue;
   let r=rows.find(r=>Math.abs(r.y-y)<=2.5);if(!r){r={y,items:[]};rows.push(r)}r.items.push({text:x.str.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim(),x:left});
  }
- return rows.sort((a,b)=>b.y-a.y).map(r=>({y:r.y,items:r.items.sort((a,b)=>a.x-b.x),text:r.items.map(i=>i.text).join(' ')}));
+ return rows.sort((a,b)=>b.y-a.y).map(r=>({y:r.y,items:r.items.sort((a,b)=>a.x-b.x),text:r.items.map(i=>i.text).join(' '),rtl:[...r.items].reverse().map(i=>i.text).join(' ')}));
 }
 function pdfNumericToken(s){
  s=String(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069₪$]/g,'').trim().replace(/\s/g,'');
@@ -558,20 +558,47 @@ function pdfBillHints(pages){
  const candidates={kwh:[],charge:[],discount:[],days:[]};
  const add=(key,value,page,reason)=>{if(Number.isFinite(value)&&value>=0&&!candidates[key].some(v=>v.value===value))candidates[key].push({value,page,reason})};
  const patterns={kwh:/(?:צריכה\s+בקוט[״"”']?ש|consumption\s*\(?kwh\)?)/i,charge:/(?:חיוב\s+בגין\s+צריכת\s+חשמל|usage\s+charge|consumption\s+charge)/i,discount:/(?:^|\s)(?:הנחה|discount)(?:\s|$)/i,days:/(?:חשבון\s+לתקופה|billing\s+days)/i};
+ // Bidi PDF text can split words or join numbers to a label. Test both directions
+ // and accept a Hebrew fallback only when all label words appear in the same local region.
+ const label=(key,t)=>{
+  const clean=t.replace(/[-\d,.₪$]+/g,' ').replace(/\s+/g,' ').trim();
+  if(patterns[key].test(clean))return true;
+  if(key==='charge')return ['חיוב','בגין','צריכת','חשמל'].every(w=>clean.includes(w));
+  if(key==='days')return ['חשבון','לתקופה','ימים'].every(w=>clean.includes(w));
+  if(key==='kwh')return /צריכה/.test(clean)&&/בקוט[״"”']?ש/.test(clean);
+  return false;
+ };
+ const amounts=items=>{
+  const values=[];for(const i of items){const exact=pdfNumericToken(i.text);if(exact!==null){values.push(exact);continue}
+   if(!/[\u0590-\u05ff]/.test(i.text)||/[\/:%]/.test(i.text))continue;
+   const parts=i.text.match(/-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?-?/g)||[];
+   if(parts.length===1){const n=pdfNumericToken(parts[0]);if(n!==null)values.push(n)}
+  }return values;
+ };
  for(let p=0;p<pages.length;p++){
   const lines=pages[p];
   for(let j=0;j<lines.length;j++){
-   const line=lines[j],tokens=line.items.map(x=>pdfNumericToken(x.text)).filter(x=>x!==null);
-   for(const [key,rx] of Object.entries(patterns)){
-    if(!rx.test(line.text)||tokens.length!==1)continue;
-    if(key==='discount'&&/(?:לפני|אחרי|סה[״"”']?כ|שיעור|percent|before|after|total)/i.test(line.text))continue;
-    const n=key==='discount'?Math.abs(tokens[0]):tokens[0];if(key==='days'&&(!Number.isInteger(n)||n<1||n>366))continue;
-    if((key==='kwh'||key==='charge')&&n<=0)continue;add(key,n,p+1,'כותרת וסכום באותה שורה');
+   const line=lines[j],both=line.text+' '+(line.rtl||'');
+   // Whole rows with multiple amounts are ambiguous. A recognizable right-side
+   // billing summary may be separated from unrelated left-side account metadata.
+   let groups=[line.items];
+   if(line.items.some(i=>Number.isFinite(i.x)&&i.x>=280)&&line.items.some(i=>Number.isFinite(i.x)&&i.x<280))groups.push(line.items.filter(i=>i.x>=280));
+   for(const items of groups){
+    const text=items.map(i=>i.text).join(' '),rtl=[...items].reverse().map(i=>i.text).join(' '),values=amounts(items);
+    if(values.length!==1)continue;
+    for(const key of Object.keys(patterns)){
+     if(!label(key,text)&&!label(key,rtl))continue;
+     if(key==='discount'&&/(?:לפני|אחרי|סה[״"”']?כ|שיעור|percent|before|after|total)/i.test(text))continue;
+     // Never use a one-number split right-hand region for a consumption table or days.
+     if(items!==line.items&&key!=='charge'&&key!=='discount')continue;
+     const n=key==='discount'?Math.abs(values[0]):values[0];if(key==='days'&&(!Number.isInteger(n)||n<1||n>366))continue;
+     if((key==='kwh'||key==='charge')&&n<=0)continue;add(key,n,p+1,'כותרת וסכום באותה שורה');
+    }
    }
-   // A meter-reading table contains a consumption column and current/previous readings.
-   // Choose the numeric token aligned beneath the consumption header, not the meter number.
-   if(patterns.kwh.test(line.text)&&/(?:קריאה\s+נוכחית|current\s+reading)/i.test(line.text)&&/(?:קריאה\s+קודמת|previous\s+reading)/i.test(line.text)){
-    const header=line.items.find(i=>patterns.kwh.test(i.text));
+   const meterHeader=label('kwh',both)&&(/נוכחית/.test(both)&&/קודמת/.test(both)||/current\s+reading/i.test(both)&&/previous\s+reading/i.test(both));
+   if(meterHeader){
+    let header=line.items.find(i=>patterns.kwh.test(i.text));
+    if(!header){const a=line.items.find(i=>/צריכה/.test(i.text)),b=line.items.find(i=>/בקוט[״"”']?ש/.test(i.text));if(a&&b&&Math.abs(a.x-b.x)<65)header={x:(a.x+b.x)/2}}
     if(!header)continue;
     for(const next of lines.slice(j+1,j+4)){
      const near=next.items.map(i=>({value:pdfNumericToken(i.text),distance:Math.abs(i.x-header.x)})).filter(i=>i.value!==null&&i.value>0&&i.distance<=45).sort((a,b)=>a.distance-b.distance);
