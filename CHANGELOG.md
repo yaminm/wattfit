@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0 — holiday scenarios, tiered offers and report export
+- Civil-date holiday/eve approximation 2024–2026 for documented Bezeq day/night exclusions and optional personal offers. Exact supplier night-boundary conventions remain unverified.
+- Introductory months and subsequent rate for personal offers.
+- Local comparison CSV export; escape spreadsheet formulas.
+- Four synthetic regression tests.
+
 ## 0.8.0 — deeper consumption analysis
 - Compare complete calendar months year-over-year, identify high-usage days using weekday baselines, estimate typical overnight demand and compare seasons.
 - Add energy-conserving time-shift simulation. No new tariff assumptions; holiday exclusions remain unresolved.

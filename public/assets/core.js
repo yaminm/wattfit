@@ -8,7 +8,7 @@ const plans=[
 ['הוט','יום',15,'day','https://www.hot.net.il/heb/hotenergy/'],['הוט','לילה',20,'night','https://www.hot.net.il/heb/hotenergy/'],['הוט','לקוחות HOT/NEXT',6,'all','https://www.hot.net.il/heb/hotenergy/','hot'],
 ['סלקום','24/5',7.5,'weekday','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','יום',20,'day','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','לילה',15,'nightAll','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','משפחה',18,'family','https://cellcom.co.il/production/Private/1/energy3/'],['סלקום','משפחה פלוס',18,'familyPlus','https://cellcom.co.il/production/Private/1/energy3/'],['פזגז','קבוע',5,'all','https://www.pazgas.co.il/he/electricity/']];
 const desc={all:'כל השבוע · כל השעות',day:'א׳–ה׳ 07:00–17:00',night:'א׳–ה׳ 23:00–07:00 למחרת',ten:'א׳–ה׳ 10:00–22:00',weekend:'שישי 12:00 עד שבת 18:00',weekday:'א׳–ה׳ כל היממה',nightAll:'כל השבוע 23:00–07:00',family:'א׳–ה׳ 14:00–20:00',familyPlus:'א׳–ה׳ 20:00–02:00 למחרת'};
-function qualifies(d,kind){let h=d.getUTCHours()+d.getUTCMinutes()/60,w=d.getUTCDay(),wd=w<=4,prev=(w+6)%7<=4;switch(kind){case 'day':return wd&&h>=7&&h<17;case 'night':return wd&&h>=23||prev&&h<7;case 'ten':return wd&&h>=10&&h<22;case 'weekend':return w===5&&h>=12||w===6&&h<18;case 'weekday':return wd;case 'nightAll':return h>=23||h<7;case 'family':return wd&&h>=14&&h<20;case 'familyPlus':return wd&&h>=20||prev&&h<2;default:return true}}
+function qualifies(d,kind){let h=d.getUTCHours()+d.getUTCMinutes()/60,w=d.getUTCDay(),wd=w<=4,prev=(w+6)%7<=4;switch(kind){case 'day':return wd&&h>=7&&h<17;case 'night':return wd&&h>=23||prev&&h<7;case 'ten':return wd&&h>=10&&h<22;case 'weekend':return w===5&&h>=12||w===6&&h<18;case 'weekday':return wd;case 'nightAll':return h>=23||h<7;case 'family':return wd&&h>=14&&h<20;case 'familyPlus':return wd&&h>=20||prev&&h<2;case 'all':return true;default:return false}}
 function norm(s){return String(s||'').replace(/[\uFEFF\u200e\u200f\u202a-\u202e]/g,'').trim()}
 function csv(s,delim){let out=[],r=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(!q&&c===delim){r.push(norm(v));v=''}else if(!q&&(c==='\n'||c==='\r')){if(c==='\r'&&s[i+1]==='\n')i++;r.push(norm(v));if(r.some(Boolean))out.push(r);r=[];v=''}else v+=c}r.push(norm(v));if(r.some(Boolean))out.push(r);if(q)throw Error('מירכאות לא סגורות בקובץ');return out}
 function findHeader(raw){let rxD=/^(תאריך|date|timestamp|datetime|תאריך ושעה)$/i,rxE=/^(צריכה\/ייצור|צריכה|consumption|energy|kwh)(?:\b|[ /]|$)/i,rxT=/^(מועד תחילת הפעימה|שעת תחילת הפעימה|שעת התחלה|שעה|time|start time|interval start)$/i;for(let i=0;i<Math.min(raw.length,100);i++){let r=raw[i],d=r.findIndex(v=>rxD.test(v)),e=r.findIndex(v=>rxE.test(v)||v.includes('צריכה/ייצור')),t=r.findIndex(v=>rxT.test(v));if(d>=0&&e>=0)return {header:i,d,e,t,iec:r.includes('מועד תחילת הפעימה')&&r.some(v=>v.includes('צריכה/ייצור'))}}return null}
@@ -51,19 +51,22 @@ function validateCustomOffer(input){
  const start=mode==='timed'?timeMinutes(input.start):0,end=mode==='timed'?timeMinutes(input.end):1440;
  if(mode==='timed'&&(start===null||end===null||start===end||start%15||end%15))throw Error('בחרו שעות שונות בקפיצות של רבע שעה.');
  if(cap!==null&&(!Number.isFinite(cap)||cap<0)||!Number.isFinite(fee)||fee<0)throw Error('תקרה ודמי תפעול חייבים להיות סכומים חיוביים או אפס.');
- return {name,provider,percent,mode,days,start,end,cap,fee};
+ const introText=String(input.introMonths??'').trim(),laterText=String(input.laterPercent??'').trim(),introMonths=introText?Number(introText):null,laterPercent=validPercent(laterText);
+ if(introText||laterText){if(!Number.isInteger(introMonths)||introMonths<1||introMonths>120||laterPercent===null)throw Error('יש להזין מספר חודשי הטבה (1–120) ואחוז הנחה לאחריהם.')}
+ return {name,provider,percent,mode,days,start,end,cap,fee,excludeHolidays:!!input.excludeHolidays,introMonths,laterPercent};
 }
 function customEligible(d,o){
  const w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();
+ if(o.excludeHolidays&&isHolidayDate(d))return false;
  if(o.mode==='all')return true;
  if(o.mode==='days')return o.days.includes(w);
  if(o.start<o.end)return o.days.includes(w)&&m>=o.start&&m<o.end;
  return o.days.includes(w)&&m>=o.start||o.days.includes((w+6)%7)&&m<o.end;
 }
 function customSavings(rows,rate,o){
- const monthly=new Map();let eligible=0;
+ const monthly=new Map();let eligible=0;const origin=rows.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity);
  for(const x of rows){const key=monthKey(x.d);if(!monthly.has(key))monthly.set(key,0);
- if(customEligible(x.d,o)){eligible+=x.k;monthly.set(key,monthly.get(key)+x.k*rate*o.percent/100)}}
+ if(customEligible(x.d,o)){eligible+=x.k;const index=x.d.getUTCFullYear()*12+x.d.getUTCMonth()-origin,pct=o.introMonths!=null&&index>=o.introMonths?o.laterPercent:o.percent;monthly.set(key,monthly.get(key)+x.k*rate*pct/100)}}
  let gross=0;for(const amount of monthly.values())gross+=o.cap===null?amount:Math.min(amount,o.cap);
  const fee=o.fee*monthly.size;return {s:gross-fee,gross,fee,eligible};
 }
@@ -71,12 +74,13 @@ function customDescription(o){
  const dayNames=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
  const days=o.days.length===7?'כל השבוע':o.days.slice().sort((a,b)=>a-b).map(x=>dayNames[x]).join(', ');
  let label=o.mode==='all'?'כל השבוע · כל השעות':days+(o.mode==='days'?' · כל היממה':' · '+clock(o.start)+'–'+clock(o.end)+(o.start>o.end?' למחרת':''));
+ if(o.excludeHolidays)label+=' · ללא חגים/ערב חג במודל 2024–2026';if(o.introMonths!=null)label+=' · '+o.percent+'% ב־'+o.introMonths+' חודשים ראשונים, לאחר מכן '+o.laterPercent+'%';
  if(o.cap!==null)label+=' · תקרה '+o.cap+' ₪ לחודש';if(o.fee)label+=' · עלות '+o.fee+' ₪ לחודש';return label;
 }
 
 const catalogReviewDate='2026-12-07';
 const providerSources={"סופר פאוור":"https://super-power.co.il/","בזק":"https://www.bezeq.co.il/benergy/","אמישראגז":"https://www.amisragas.co.il/amisragas-energy-electricity/","פזגז":"https://www.pazgas.co.il/he/electricity/","סלקום":"https://cellcom.co.il/production/Private/1/energy3/","הוט":"https://www.hot.net.il/heb/hotenergy/","פרטנר":"https://www.partner.co.il/"};
-const catalogEvidence={'סופר פאוור|POWER':'published','סופר פאוור|יום פלוס':'published','סופר פאוור|לילה פלוס':'published','סופר פאוור|10X10':'published','בזק|קבוע':'published','אמישראגז|לקוחות גז':'conditional','סלקום|24/5':'published','סלקום|לילה':'published','סלקום|משפחה':'published','פזגז|קבוע':'published','פזגז|Yellow – צבירה משוערת':'conditional'};
+const catalogEvidence={'סופר פאוור|POWER':'published','סופר פאוור|יום פלוס':'published','סופר פאוור|לילה פלוס':'published','סופר פאוור|10X10':'published','בזק|קבוע':'published','בזק|יום':'published','בזק|לילה':'published','אמישראגז|לקוחות גז':'conditional','סלקום|24/5':'published','סלקום|לילה':'published','סלקום|משפחה':'published','פזגז|קבוע':'published','פזגז|Yellow – צבירה משוערת':'conditional'};
 function planEvidence(p){return catalogEvidence[p[0]+'|'+p[1]]||'review'}
 function evidenceText(p){return {published:'תעריף/חלון פורסם אצל הספק',conditional:'תנאים וזכאות לבדיקה',review:'טרם אומת מול הספק'}[planEvidence(p)]}
 function availablePlan(p,gas,hot,includeReview){return (!p[5]||p[5]==='gas'&&gas||p[5]==='hot'&&hot)&&(planEvidence(p)==='published'||planEvidence(p)==='conditional'&&p[5]==='gas'&&gas||includeReview)}
@@ -119,4 +123,22 @@ function shiftScenario({total,eligible,rate,percent,shift,bestFixed}){
  if(![total,eligible,rate,percent,shift,bestFixed].every(Number.isFinite)||total<=0||eligible<0||eligible>total||rate<=0||percent<=0||percent>100||shift<0||bestFixed<0)throw Error('Invalid scenario');
  const moved=Math.min(shift,total-eligible),before=eligible*rate*percent/100,after=(eligible+moved)*rate*percent/100;
  return {moved,before,after,additional:after-before,needed:Math.max(0,bestFixed/(rate*percent/100)-eligible),possible:bestFixed<=total*rate*percent/100};
+}
+
+/* Civil-date approximation; not a supplier settlement calendar. */
+const holidayYears=new Set([2024,2025,2026]);
+const holidayDates=new Set(Object.entries({
+ 2024:'04-22 04-23 04-28 04-29 05-13 05-14 06-11 06-12 10-02 10-03 10-04 10-11 10-12 10-16 10-17 10-23 10-24',
+ 2025:'04-12 04-13 04-18 04-19 04-30 05-01 06-01 06-02 09-22 09-23 09-24 10-01 10-02 10-06 10-07 10-13 10-14',
+ 2026:'04-01 04-02 04-07 04-08 04-21 04-22 05-21 05-22 09-11 09-12 09-13 09-20 09-21 09-25 09-26 10-02 10-03'
+}).flatMap(([y,days])=>days.split(' ').map(d=>y+'-'+d)));
+function holidayCoverage(records){return records.every(x=>holidayYears.has(x.d.getUTCFullYear()))}
+function isHolidayDate(d){return holidayDates.has(dateStr(d))}
+function planHolidayPolicy(p){return p[0]==='בזק'&&['day','night'].includes(p[3])?'exclude-civil-date':'unspecified'}
+function planEligible(d,p){return qualifies(d,p[3])&&!(planHolidayPolicy(p)==='exclude-civil-date'&&isHolidayDate(d))}
+function reportCSV(data,rate,isDemo){
+ const safe=v=>{if(v===null||v===undefined)return '""';if(typeof v==='number')return String(v);let s=String(v);if(/^[\s\uFEFF]*[=+\-@]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+ const lines=[['WattFit — אומדן השוואת מסלולים',isDemo?'נתוני דוגמה':'נתוני מונה'],['תחילת תקופה',dateStr(data.r[0].d),'סוף תקופה',dateStr(data.r.at(-1).d)],['צריכה בקוט״ש',data.total,'תעריף כולל מע״מ',rate],['עלות צריכה לפני הנחה',data.base,'חיסכון במסלול קיים',data.known?data.current:null],['סקירת מקורות',catalogReviewDate],['הערות','אומדן לפי מדידות היסטוריות ותעריף אחיד; לא חשבונית. יש לאמת תנאי ספק.'],[],['ספק','מסלול','הנחה מפורסמת / התחלתית','חיסכון נטו משוער בש״ח','הנחה אפקטיבית באחוזים','הפרש מול קיים','תנאים','מקור']];
+ for(const x of data.results)lines.push([x.p[0],x.p[1],x.p[2],Math.round(x.s*100)/100,Math.round(x.s/data.base*10000)/100,data.known?Math.round((x.s-data.current)*100)/100:null,x.custom?customDescription(x.custom):x.y?'צבירה משוערת':desc[x.p[3]]+(planHolidayPolicy(x.p)==='exclude-civil-date'?' · חגים לפי מודל 2024–2026':''),x.custom?'הצעה אישית':x.p[4]]);
+ return '\uFEFF'+lines.map(row=>row.map(safe).join(',')).join('\r\n');
 }
