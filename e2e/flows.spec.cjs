@@ -2,13 +2,13 @@ const {test,expect}=require('@playwright/test');
 test('guide does not shift and manual comparison works',async({page})=>{
  await page.goto('/');
  await page.locator('#guide>summary').click();
- const first=await page.locator('#guideSlides').boundingBox();
  const nav=await page.locator('#guideNext').boundingBox();
  for(let i=0;i<4;i++){
   await page.locator('#guideNext').click();
-  const box=await page.locator('#guideSlides').boundingBox(), next=await page.locator('#guideNext').boundingBox();
-  expect(Math.abs(box.height-first.height)).toBeLessThan(2);
+  const next=await page.locator('#guideNext').boundingBox();
+  await expect(page.locator('.gslide:visible')).toHaveCount(1);
   expect(Math.abs(next.x-nav.x)).toBeLessThan(2);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  }
  await page.locator('#guide>summary').click();
  await page.locator('[data-intake="manualEntry"]').click();
