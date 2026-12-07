@@ -31,3 +31,15 @@ test('home estimate transfers into manual comparison and result snapshot uses ac
  await expect(page.locator('#compare')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('local typography and illustrated entry fit the viewport',async({page})=>{
+ await page.goto('/');
+ await page.evaluate(()=>document.fonts.ready);
+ expect(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Heebo')&&f.status==='loaded'))).toBeTruthy();
+ await expect(page.locator('.home-art svg')).toBeVisible();
+ await expect(page.locator('.entry-choices .entry-icon')).toHaveCount(3);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.locator('#homeDemo').click();
+ await expect(page.locator('#overviewChart .overview-column')).toHaveCount(24);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});

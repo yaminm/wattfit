@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — Sunlight visual identity
+- Warm ivory and blue visual system with a single yellow accent, locally hosted Heebo typography, original inline SVG house/meter illustration, and custom entry icons.
+- Clearer home headline, calmer estimator, stronger visual hierarchy, consistent dashboard colors.
+- Retain all calculation logic, source catalog, privacy model and existing input flows.
+- Browser regression checks for local font loading and viewport overflow.
+
 ## 0.12.0 — product-first entry and dashboard
 - Live initial fixed-plan estimate using existing catalog; provider discovery, three input routes and demonstration entry.
 - Hide discovery content after interval results are available; retain existing workspace.
