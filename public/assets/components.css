@@ -146,3 +146,105 @@ footer{padding:18px 0;color:var(--muted)}
 }
 @media(max-width:420px){#prefs .controls{grid-template-columns:1fr}.file-info strong{font-size:14px}.file-info .section-icon{width:18px;height:18px}.result-tabs button{font-size:12px;padding-inline:6px}.plans-table td{padding:9px 5px}.chart-section .daily-title select{max-width:110px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Full report layout: a distinct destination, not the old admin page with new colors. */
+main:has(#output:not([hidden])){max-width:1320px}
+main:has(#output:not([hidden])) #upload{margin:14px 0 18px;padding:10px 15px;background:transparent;border-color:var(--line)}
+main:has(#output:not([hidden])) #upload .uploadlinks{margin-top:5px;padding-top:5px}
+main:has(#output:not([hidden])) .workspace{display:flex;flex-direction:column;gap:19px;width:100%}
+main:has(#output:not([hidden])) #prefs{width:100%;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,.65fr);gap:14px 22px;align-items:start;background:var(--paper)}
+main:has(#output:not([hidden])) #prefs>.section-title{grid-column:1/-1;margin:0;border-bottom:1px solid var(--line);padding-bottom:9px}
+main:has(#output:not([hidden])) #prefs>.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+main:has(#output:not([hidden])) #prefs>.eligibility,main:has(#output:not([hidden])) #prefs>.advanced{border:0;padding:0;margin:0}
+main:has(#output:not([hidden])) #prefs .eligibility .controls{grid-template-columns:1fr}
+main:has(#output:not([hidden])) #prefs>.advanced{align-self:center}
+main:has(#output:not([hidden])) #prefsError{grid-column:1/-1}
+#output{width:100%;min-width:0}
+.report-kicker{display:flex;gap:8px;align-items:center;color:var(--accent);font-weight:600;font-size:13px;margin:10px 0 7px}
+.report-sun{color:#d19318;font-size:23px;line-height:1}
+.report-mode{font-weight:400;color:var(--muted);margin-inline-start:5px}
+.results-heading h2{font-size:clamp(32px,4vw,48px);font-weight:800;line-height:1.05}
+.results-heading{align-items:end}
+main:has(#output:not([hidden])) .recommend{grid-template-columns:minmax(0,1.45fr) minmax(0,.8fr);padding:30px 34px;gap:30px;background:var(--sun-pale);border:1px solid var(--sun-border);box-shadow:5px 5px 0 #e9e0ca}
+.rec-main{position:relative}
+.report-drawing{float:left;width:120px;margin:0 0 8px 8px;line-height:0}
+.report-drawing svg{width:100%;height:auto}
+.rec-main h3{font-size:25px;margin:7px 0 5px}
+main:has(#output:not([hidden])) .rec-main .number{font-size:clamp(51px,7vw,86px);font-weight:800;line-height:1.08;letter-spacing:-.055em}
+.report-equation{display:flex;align-items:baseline;gap:9px;font-size:18px;flex-wrap:wrap;margin:9px 0 0;color:var(--muted);font-variant-numeric:tabular-nums}
+.report-equation>span:first-child{text-decoration:line-through}
+.report-equation strong{color:var(--accent);font-size:22px}
+.report-equation-label{display:block;font-size:11px;margin:3px 0 9px}
+.rec-side{padding-inline-start:26px;gap:9px}
+.rec-side .number{font-size:36px}.rec-side .metric{font-size:27px}
+.rec-side small{font-size:13px}
+.rec-main .why-best,.rec-main .decision-text{max-width:610px}
+.rec-actions .button{font-size:14px}
+.result-snapshot{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:14px;border:0;padding:24px 0 12px}
+.snapshot-block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-panel);padding:21px 23px;min-width:0}
+.snapshot-kicker{font-size:12px;color:var(--muted);margin:0 0 5px}
+.snapshot-heading h3{font-size:23px;font-weight:800;line-height:1.2}
+.snapshot-heading{margin-bottom:18px}
+.overview-chart{height:156px;gap:5px;background:repeating-linear-gradient(to top,transparent 0,transparent 38px,var(--line) 39px,var(--line) 40px)}
+.overview-column i{border-radius:3px 3px 0 0}
+.overview-column.missing-hour{background:repeating-linear-gradient(135deg,transparent 0,transparent 5px,var(--line) 6px,var(--line) 7px)}
+.overview-axis{font-size:11px}
+.snapshot-insight{font-size:13px;line-height:1.5;margin:10px 0 16px;color:var(--ink)}
+.result-snapshot .usage-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:14px;gap:10px}
+.result-snapshot .usage-summary>div{min-width:0}
+.result-snapshot .usage-summary strong{font-size:17px;font-weight:700}
+.result-snapshot .usage-summary small{font-size:11px}
+.snapshot-plan{margin:0 0 20px}
+.snapshot-plan-label{font-size:14px;gap:10px}
+.snapshot-plan-label strong{font-size:19px;color:var(--accent)}
+.snapshot-plan-track{height:13px;margin-top:8px;background:var(--track)}
+.snapshot-rank>p{font-size:12px;line-height:1.5}
+.report-nav-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 0 10px}
+.report-nav-title h2{font-size:25px}.report-nav-title span{font-size:12px;color:var(--muted)}
+.result-tabs{background:none;border:0;padding:0;gap:12px;overflow:visible;margin:0 0 23px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.result-tabs button{justify-content:flex-start;gap:13px;text-align:right;white-space:normal;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;min-height:79px;font-size:17px;line-height:1.4;color:var(--ink)}
+.result-tabs button[aria-pressed=true]{background:var(--accent-pale);border-color:var(--accent);color:var(--accent)}
+.result-tabs button small{display:block;font-size:12px;font-weight:400;margin-top:3px}
+.tab-symbol{width:30px;flex:none;font-size:27px;line-height:1;color:var(--accent);text-align:center}
+#compare,#retentionPanel,#usagePanel{background:var(--paper);padding:24px;border:1px solid var(--line);border-radius:var(--radius-panel)}
+#compare>.section-title h2,#retentionPanel>.section-title h2,#usagePanel>.section-title h2{font-size:28px}
+.analysis-intro{background:var(--accent-pale);padding:20px 22px;border-radius:var(--radius);margin:10px 0 17px}
+.analysis-intro strong{font-size:23px;color:var(--accent);font-weight:800}.analysis-intro p{font-size:14px;color:var(--ink);margin-top:4px}
+.chart-section{padding:23px 24px;margin:17px 0;border-radius:var(--radius)}
+.chart-section .hours{height:180px}
+.chart-section h3,.analytics-content .chart-section h3{font-size:21px}
+.chart-pair{gap:16px}
+#retentionPanel .compare-grid{margin:22px 0}
+#retentionPanel .option-card{padding:20px}
+#retentionPanel .option-card strong{font-size:32px}
+#retentionPanel .decision-text{background:var(--sun-pale);border:1px solid var(--sun-border);border-radius:var(--radius);padding:15px;font-size:16px}
+@media(max-width:780px){
+ main:has(#output:not([hidden])) #prefs{grid-template-columns:1fr;padding:13px;gap:10px}
+ main:has(#output:not([hidden])) #prefs>.section-title{padding-bottom:6px}
+ main:has(#output:not([hidden])) #prefs>.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main:has(#output:not([hidden])) #prefs>.eligibility .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main:has(#output:not([hidden])) #prefs>.advanced{border-top:1px solid var(--line);padding-top:8px}
+ .results-heading{align-items:flex-start}
+ .report-drawing{width:83px;margin:0 0 4px 6px}
+ main:has(#output:not([hidden])) .recommend{grid-template-columns:1fr;padding:19px;gap:12px;box-shadow:3px 3px 0 #e9e0ca}
+ .rec-main h3{font-size:21px}
+ .rec-side{padding:13px 0 0;gap:6px;display:flex;align-items:flex-start}
+ .rec-side .number{font-size:30px}.rec-side .metric{font-size:22px}
+ .result-snapshot{grid-template-columns:1fr;padding:17px 0 7px;gap:11px}
+ .snapshot-block{padding:17px 15px}
+ .snapshot-heading{margin-bottom:12px}.snapshot-heading h3{font-size:20px}
+ .overview-chart{height:132px;gap:3px}
+ .result-snapshot .usage-summary strong{font-size:15px}
+ .report-nav-title h2{font-size:22px}
+ .result-tabs{gap:6px}
+ .result-tabs button{min-height:76px;padding:9px 6px;gap:4px;flex-direction:column;align-items:center;text-align:center;font-size:12px}
+ .result-tabs button small{display:none}.tab-symbol{font-size:23px;width:24px}
+ #compare,#retentionPanel,#usagePanel{padding:13px}
+ #compare>.section-title h2,#retentionPanel>.section-title h2,#usagePanel>.section-title h2{font-size:23px}
+ .analysis-intro{padding:15px}.analysis-intro strong{font-size:20px}
+ .chart-section{padding:15px 12px}.chart-section .hours{height:135px}
+ .chart-section h3,.analytics-content .chart-section h3{font-size:18px}
+ #retentionPanel .option-card{padding:10px 8px}
+ #retentionPanel .option-card strong{font-size:20px}
+}
+@media(max-width:420px){main:has(#output:not([hidden])) #prefs>.controls,main:has(#output:not([hidden])) #prefs>.eligibility .controls{grid-template-columns:1fr}.report-equation{font-size:15px}.report-equation strong{font-size:19px}.report-nav-title span{display:none}.result-tabs button{font-size:11px}}
