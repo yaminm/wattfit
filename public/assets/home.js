@@ -16,6 +16,7 @@
  for(const name of new Set(plans.map(p=>p[0]))){const el=document.createElement('span');el.textContent=name;by('homeProviders').append(el)}
  document.querySelectorAll('[data-open-details]').forEach(a=>a.addEventListener('click',()=>{by(a.dataset.openDetails).open=true}));
  by('homeDemo').addEventListener('click',()=>by('demo').click());
+ if(location.hash==='#demo-report')by('demo').click();
  by('homeUseEstimate').addEventListener('click',()=>{by('manualEntry').open=true;by('manualKwh').value=slider.value;by('manualMonths').value='1';by('manualForm').requestSubmit();by('manualResult').scrollIntoView({block:'start',behavior:'smooth'})});
  by('openRanking').addEventListener('click',()=>{document.querySelector('[data-panel="compare"]').click();document.querySelector('.result-tabs').scrollIntoView({block:'start',behavior:'smooth'})});
 })();
