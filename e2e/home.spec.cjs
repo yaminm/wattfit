@@ -102,3 +102,25 @@ test('intake is one aligned surface with exclusive routes and Hebrew PDF action'
  await page.goto('/#manualEntry');
  await expect(page.locator('#manualForm')).toBeVisible();
 });
+
+test('report tab switches retain the navigation viewport position',async({page})=>{
+ await page.goto('/#demo-report');
+ await expect(page.locator('#output')).toBeVisible();
+ const nav=page.locator('.result-tabs');
+ for(const id of ['usagePanel','retentionPanel','compare','usagePanel','compare']){
+  await nav.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90,behavior:'instant'}));
+  const before=(await nav.boundingBox()).y;
+  await page.locator('[data-panel="'+id+'"]').click();
+  await expect(page.locator('#'+id)).toBeVisible();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const after=(await nav.boundingBox()).y;
+  expect(Math.abs(after-before)).toBeLessThan(3);
+  expect(after).toBeGreaterThanOrEqual(0);
+ }
+ for(const [button,panel] of [['#openUsage','usagePanel'],['#openRanking','compare']]){
+  await page.locator(button).click();
+  await expect(page.locator('#'+panel)).toBeVisible();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  expect(Math.abs((await nav.boundingBox()).y-16)).toBeLessThan(3);
+ }
+});
