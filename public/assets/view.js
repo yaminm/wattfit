@@ -21,5 +21,15 @@
  document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('guide').open=true}));
  document.getElementById('openUsage').addEventListener('click',()=>select('usagePanel','navigate'));
  document.getElementById('openRanking').addEventListener('click',()=>select('compare','navigate'));
+ const settings=document.getElementById('reportSettings');
+ document.getElementById('editCurrentPlan').addEventListener('click',()=>{
+  settings.open=true;settings.scrollIntoView({block:'start',behavior:'instant'});
+  document.getElementById('currentPlan').focus({preventScroll:true});
+ });
+ document.getElementById('closeSettings').addEventListener('click',()=>{
+  if(document.getElementById('output').dataset.invalid)return;
+  settings.open=false;settings.querySelector('summary').focus({preventScroll:true});
+  settings.scrollIntoView({block:'nearest',behavior:'instant'});
+ });
  select('compare');
 })();
