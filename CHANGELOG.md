@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.2 — Unified data entry
+- One aligned input surface with mutually exclusive source choices, contextual guidance and responsive layout.
+- Hebrew PDF picker and filename, grouped manual fields and full-width form.
+- Report-first ordering; new check action and preserved PDF-to-manual flow.
+- Browser regression for source selection, direct links and form alignment.
+
 ## 0.14.1 — Full personal report layout
 - Replace the narrow settings/sidebar workspace with a full-width personal report and grouped settings.
 - Larger savings centerpiece with original illustration, before/after net cost and clear points disclaimer.
