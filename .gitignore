@@ -6,3 +6,7 @@ node_modules/
 *.pdf
 .DS_Store
 coverage/
+
+public/assets/vendor/
+playwright-report/
+test-results/

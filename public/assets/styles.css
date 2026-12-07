@@ -58,3 +58,5 @@
 .export-actions{display:flex;flex-wrap:wrap;gap:6px}.export-actions button{font-size:12px}#holidayCoverageNote{margin:8px 0}@media(max-width:600px){.results-heading{flex-wrap:wrap}.export-actions{width:100%}}
 
 .utility-tools{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:16px 0}.utility-tools form{margin:10px 0}.utility-tools form button{margin-top:12px}.utility-tools p{margin:8px 0}.utility-tools section+section{border-inline-start:1px solid var(--line);padding-inline-start:20px}@media(max-width:740px){.utility-tools{grid-template-columns:1fr}.utility-tools section+section{border-inline-start:0;border-top:1px solid var(--line);padding:12px 0 0}}
+
+#pdfEntry input[type=file]{max-width:100%;font-size:14px}#pdfConfirm small{display:block;line-height:1.4;margin-top:3px}#pdfStatus{margin:8px 0}#pdfConfirm .offer-actions{flex-wrap:wrap}@media(max-width:600px){#pdfConfirm .controls{grid-template-columns:1fr}}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0 — private PDF text intake
+- Bundle pinned PDF.js locally. Read text from bills in the browser with no external upload.
+- Suggest only unambiguous candidates, require explicit user verification, route to manual fixed-plan estimate or bill reconciliation.
+- Reject oversized documents and do not OCR or infer missing hourly data. Two parser tests and a synthetic PDF browser scenario.
+
 ## 0.10.0 — catalog metadata and household utilities
 - Canonical versioned tariff records, source review and stable IDs. Correct Pazgas fixed-plan savings to deduct the documented monthly fee.
 - Manual bill-discount reconciliation, appliance cost tool and seasonal next-month baseline from complete matching historical months.
