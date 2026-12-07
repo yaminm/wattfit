@@ -10,7 +10,7 @@ test('home estimator changes with consumption and demo opens workspace',async({p
  await page.locator('#homeDemo').click();
  await expect(page.locator('#output')).toBeVisible();
  await expect(page.locator('#intro')).toBeHidden();
- await page.locator('#reset').click();
+ await page.locator('#newCheck').click();
  await expect(page.locator('#intro')).toBeVisible();
 });
 
@@ -46,9 +46,9 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
 
 test('Sunlight shared components cover input, guide, workspace and analytics',async({page})=>{
  await page.goto('/');
- await page.locator('#pdfEntry>summary').click();
- await expect(page.locator('#billPdf')).toBeVisible();
- await page.locator('#pdfEntry>summary').click();
+ await page.locator('[data-intake="pdfEntry"]').click();
+ await expect(page.locator('#pdfPick')).toBeVisible();
+ await page.locator('[data-intake="upload"]').click();
  await page.locator('#guide>summary').click();
  await expect(page.locator('#guideNext')).toBeVisible();
  const height=(await page.locator('#guideSlides').boundingBox()).height;
@@ -82,4 +82,23 @@ test('expanded report layout shows original illustration, real net figures and l
  await page.locator('[data-panel="usagePanel"]').click();
  await expect(page.locator('.analysis-intro')).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('intake is one aligned surface with exclusive routes and Hebrew PDF action',async({page})=>{
+ await page.goto('/');
+ await expect(page.locator('#upload')).toBeVisible();
+ await expect(page.locator('#manualEntry')).toBeHidden();
+ await page.locator('[data-intake="manualEntry"]').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
+ await expect(page.locator('#upload')).toBeHidden();
+ await expect(page.locator('[data-help="manualEntry"]')).toBeVisible();
+ const form=await page.locator('#manualForm').boundingBox(),panel=await page.locator('.intake-main').boundingBox();
+ expect(Math.abs(form.width-panel.width)).toBeLessThan(3);
+ await page.locator('[data-intake="pdfEntry"]').click();
+ await expect(page.locator('#pdfPick')).toHaveText('בחירת חשבונית');
+ await expect(page.locator('#manualEntry')).toBeHidden();
+ await expect(page.locator('[data-help="pdfEntry"]')).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.goto('/#manualEntry');
+ await expect(page.locator('#manualForm')).toBeVisible();
 });
