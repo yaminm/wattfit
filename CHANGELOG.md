@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0 — Sunlight throughout the product
+- Shared tokens and components for data entry, settings, guide, comparison, offers, retention, catalog and household tools.
+- Group analytics into readable chart sections, place graphs before advanced insights, align heatmap and chart colors and add a legend.
+- Keep approved homepage and external IEC illustrations. No tariff changes.
+- Browser regression for shared components.
+
 ## 0.13.0 — Sunlight visual identity
 - Warm ivory and blue visual system with a single yellow accent, locally hosted Heebo typography, original inline SVG house/meter illustration, and custom entry icons.
 - Clearer home headline, calmer estimator, stronger visual hierarchy, consistent dashboard colors.
