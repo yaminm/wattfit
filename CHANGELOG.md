@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — deeper consumption analysis
+- Compare complete calendar months year-over-year, identify high-usage days using weekday baselines, estimate typical overnight demand and compare seasons.
+- Add energy-conserving time-shift simulation. No new tariff assumptions; holiday exclusions remain unresolved.
+- Add four synthetic regression tests for data completeness and scenarios.
+
 ## 0.7.0 — manual comparison and catalog provenance
 - Add fixed-plan comparison from bill kWh, with explicit annual extrapolation.
 - Display source links and review status; unverified plans are opt-in.

@@ -1,0 +1,2 @@
+const {defineConfig}=require('@playwright/test');
+module.exports=defineConfig({testDir:'./e2e',timeout:30000,workers:1,use:{baseURL:'http://127.0.0.1:3000',browserName:'chromium'},projects:[{name:'desktop',use:{viewport:{width:1280,height:900}}},{name:'mobile',use:{viewport:{width:390,height:844},isMobile:true,hasTouch:true}}],webServer:{command:'npm run dev',url:'http://127.0.0.1:3000',reuseExistingServer:false,timeout:20000}});

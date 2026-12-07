@@ -87,3 +87,36 @@ function manualComparison(kwh,months,rate,current,gas,hot,includeReview,custom){
  if(cp!==null)rows.push({p:['הצעה אישית','הנחה קבועה',cp,'all'],s:base*cp/100,status:'personal',url:null});
  rows.sort((a,b)=>b.s-a.s);return {yearly,base,rows,current:discount===null?null:base*discount/100};
 }
+
+/* Complete calendar days only; infer nominal resolution from within-day
+   differences, never infer missing intervals as zero. */
+function detailedUsage(records){
+ const groups=new Map(),diffs=new Map();
+ for(const r of records){const key=dateStr(r.d);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r)}
+ for(const day of groups.values()){day.sort((a,b)=>a.d-b.d);for(let j=1;j<day.length;j++){const m=(day[j].d-day[j-1].d)/60000;if([15,30,60].includes(m))diffs.set(m,(diffs.get(m)||0)+1)}}
+ const step=[...diffs].sort((a,b)=>b[1]-a[1]||a[0]-b[0])[0]?.[0]??null;
+ const full=new Map(),monthly=new Map(),night=[];
+ for(const [key,day] of groups){if(!step)continue;const expected=1440/step;
+  if(day.length!==expected||day.some((r,j)=>r.d.getUTCHours()*60+r.d.getUTCMinutes()!==j*step))continue;
+  const value=sum(day);full.set(key,value);const m=key.slice(0,7);
+  if(!monthly.has(m))monthly.set(m,{total:0,days:0});const x=monthly.get(m);x.total+=value;x.days++;
+  for(const r of day){let hr=r.d.getUTCHours();if(hr>=2&&hr<5)night.push(r.k*60/step)}
+ }
+ const median=a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=Math.floor(b.length/2);return b.length%2?b[m]:(b[m-1]+b[m])/2};
+ const anomalies=[];
+ for(const [key,value] of full){const d=new Date(key+'T00:00:00Z'),peer=[];
+  for(let n=1;n<=8;n++){const prev=new Date(+d-n*7*864e5).toISOString().slice(0,10);if(full.has(prev))peer.push(full.get(prev))}
+  if(peer.length>=4){const baseline=median(peer);if(baseline>0&&value>=baseline*1.5&&value-baseline>=5)anomalies.push({date:key,value,baseline,pct:(value/baseline-1)*100})}
+ }
+ const yoy=[];
+ for(const [key,m] of monthly){const y=Number(key.slice(0,4)),prev=(y-1)+key.slice(4),p=monthly.get(prev),daysIn=k=>{const [yy,mm]=k.split('-').map(Number);return new Date(Date.UTC(yy,mm,0)).getUTCDate()};
+  if(m.days===daysIn(key)&&p&&p.days===daysIn(prev)&&p.total>0)yoy.push({month:key,total:m.total,previous:p.total,pct:(m.total/p.total-1)*100})
+ }
+ const seasons=new Map();for(const [key,value] of full){const month=+key.slice(5,7),s=[12,1,2].includes(month)?'winter':[3,4,5].includes(month)?'spring':[6,7,8].includes(month)?'summer':'autumn';const x=seasons.get(s)||{total:0,days:0};x.total+=value;x.days++;seasons.set(s,x)}
+ return {step,observedDays:groups.size,fullDays:full.size,anomalies:anomalies.sort((a,b)=>b.pct-a.pct).slice(0,10),yoy:yoy.sort((a,b)=>a.month.localeCompare(b.month)),nightKw:night.length?median(night):null,nightIntervals:night.length,seasons:[...seasons].map(([key,x])=>({key,days:x.days,average:x.total/x.days}))};
+}
+function shiftScenario({total,eligible,rate,percent,shift,bestFixed}){
+ if(![total,eligible,rate,percent,shift,bestFixed].every(Number.isFinite)||total<=0||eligible<0||eligible>total||rate<=0||percent<=0||percent>100||shift<0||bestFixed<0)throw Error('Invalid scenario');
+ const moved=Math.min(shift,total-eligible),before=eligible*rate*percent/100,after=(eligible+moved)*rate*percent/100;
+ return {moved,before,after,additional:after-before,needed:Math.max(0,bestFixed/(rate*percent/100)-eligible),possible:bestFixed<=total*rate*percent/100};
+}
