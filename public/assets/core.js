@@ -23,4 +23,53 @@ function validPercent(value){const s=String(value??'').trim(),n=Number(s);return
 function consumptionCoverage(r){if(!r.length)return {days:0,span:0,missing:0};const keys=new Set(r.map(x=>dateStr(x.d)));const first=new Date(dateStr(r[0].d)),last=new Date(dateStr(r.at(-1).d));const span=Math.round((+last-+first)/864e5)+1;return {days:keys.size,span,missing:Math.max(0,span-keys.size)}}
 function retentionOffer(base,percentage){const p=validPercent(percentage);return p===null?null:base*p/100}
 function compareOptions(current,alternative,offer){const items=[{name:'alternative',value:alternative}];if(current!==null)items.push({name:'current',value:current});if(offer!==null)items.push({name:'offer',value:offer});const max=Math.max(...items.map(x=>x.value));return {winner:items.filter(x=>Math.abs(x.value-max)<0.005).map(x=>x.name),gap:current===null?null:alternative-current}}
-function planKey(x){return x.p[0]+'|'+x.p[1]}
+function planKey(x){return x.custom?'custom:'+x.custom.id:x.p[0]+'|'+x.p[1]}
+
+/* Calendar-local meter timestamps are represented by UTC fields, as in the parser. */
+function usageStats(rows){
+ const days=new Map(),months=new Map(),weekday=Array(7).fill(0),weekdayDays=Array(7).fill(0),hourTotals=Array(24).fill(0),hourDays=Array.from({length:24},()=>new Set());
+ let total=0,weekend=0;
+ for(const {d,k} of rows){const day=dateStr(d),m=monthKey(d),w=d.getUTCDay(),h=d.getUTCHours();
+  days.set(day,(days.get(day)||0)+k);months.set(m,(months.get(m)||0)+k);total+=k;weekday[w]+=k;hourTotals[h]+=k;hourDays[h].add(day);if(w===5||w===6)weekend+=k;
+ }
+ for(const day of days.keys())weekdayDays[new Date(day+'T00:00:00Z').getUTCDay()]++;
+ const maxEntry=m=>[...m].reduce((best,v)=>!best||v[1]>best[1]?v:best,null);
+ const hourAverage=hourTotals.map((v,i)=>hourDays[i].size?v/hourDays[i].size:null);
+ const peakHour=hourAverage.reduce((best,v,i)=>v!==null&&(best===null||v>hourAverage[best])?i:best,null);
+ return {total,days,months,averageDay:days.size?total/days.size:0,averageMonth:months.size?total/months.size:0,peakDay:maxEntry(days),peakMonth:maxEntry(months),weekendShare:total?weekend/total:0,weekdayAverage:weekday.map((v,i)=>weekdayDays[i]?v/weekdayDays[i]:null),weekdayDays,hourAverage,peakHour};
+}
+function timeMinutes(s){if(!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(s))return null;const [h,m]=s.split(':').map(Number);return h*60+m}
+function validateCustomOffer(input){
+ const name=String(input.name??'').trim(),provider=String(input.provider??'').trim()||'הצעה אישית',percent=validPercent(input.percent),mode=input.mode;
+ const amount=(v)=>String(v??'').trim()===''?null:Number(v);
+ const cap=amount(input.cap),fee=amount(input.fee)??0;
+ if(!name||name.length>80||provider.length>80)throw Error('יש להזין שם מסלול תקין (עד 80 תווים).');
+ if(percent===null)throw Error('יש להזין אחוז הנחה בין 0 ל־100.');
+ if(!['all','days','timed'].includes(mode))throw Error('סוג הנחה לא תקין.');
+ const days=mode==='all'?[0,1,2,3,4,5,6]:[...new Set(input.days||[])];
+ if(!days.length||days.some(x=>!Number.isInteger(x)||x<0||x>6))throw Error('בחרו לפחות יום אחד.');
+ const start=mode==='timed'?timeMinutes(input.start):0,end=mode==='timed'?timeMinutes(input.end):1440;
+ if(mode==='timed'&&(start===null||end===null||start===end||start%15||end%15))throw Error('בחרו שעות שונות בקפיצות של רבע שעה.');
+ if(cap!==null&&(!Number.isFinite(cap)||cap<0)||!Number.isFinite(fee)||fee<0)throw Error('תקרה ודמי תפעול חייבים להיות סכומים חיוביים או אפס.');
+ return {name,provider,percent,mode,days,start,end,cap,fee};
+}
+function customEligible(d,o){
+ const w=d.getUTCDay(),m=d.getUTCHours()*60+d.getUTCMinutes();
+ if(o.mode==='all')return true;
+ if(o.mode==='days')return o.days.includes(w);
+ if(o.start<o.end)return o.days.includes(w)&&m>=o.start&&m<o.end;
+ return o.days.includes(w)&&m>=o.start||o.days.includes((w+6)%7)&&m<o.end;
+}
+function customSavings(rows,rate,o){
+ const monthly=new Map();let eligible=0;
+ for(const x of rows){const key=monthKey(x.d);if(!monthly.has(key))monthly.set(key,0);
+ if(customEligible(x.d,o)){eligible+=x.k;monthly.set(key,monthly.get(key)+x.k*rate*o.percent/100)}}
+ let gross=0;for(const amount of monthly.values())gross+=o.cap===null?amount:Math.min(amount,o.cap);
+ const fee=o.fee*monthly.size;return {s:gross-fee,gross,fee,eligible};
+}
+function customDescription(o){
+ const dayNames=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ const days=o.days.length===7?'כל השבוע':o.days.slice().sort((a,b)=>a-b).map(x=>dayNames[x]).join(', ');
+ let label=o.mode==='all'?'כל השבוע · כל השעות':days+(o.mode==='days'?' · כל היממה':' · '+clock(o.start)+'–'+clock(o.end)+(o.start>o.end?' למחרת':''));
+ if(o.cap!==null)label+=' · תקרה '+o.cap+' ₪ לחודש';if(o.fee)label+=' · עלות '+o.fee+' ₪ לחודש';return label;
+}

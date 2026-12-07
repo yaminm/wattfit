@@ -29,3 +29,24 @@
 #guidePrev{justify-self:start}
 #guideNext{justify-self:end;min-width:112px}
 @media(max-width:420px){#guide .guide-nav{gap:6px}#guideNext{min-width:90px}#guide .guide-nav>button{padding:8px 9px;font-size:12px}}
+
+/* Compact analytics overview and a personal-offer editor. */
+.usage-overview{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}
+.usage-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:12px}
+.usage-summary>div,.usage-metrics>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.usage-summary strong{font-size:15px;font-variant-numeric:tabular-nums}.usage-summary small{font-size:12px}
+.usage-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid var(--line);margin:14px 0}
+.usage-metrics>div{padding:13px 10px;border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line)}
+.usage-metrics>div:nth-child(3n){border-inline-end:0}.usage-metrics>div:nth-last-child(-n+3){border-bottom:0}
+.usage-metrics strong{font-size:21px;font-variant-numeric:tabular-nums}.usage-metrics small{font-size:12px}
+.weekday-chart>div{display:grid;grid-template-columns:62px 1fr 54px;align-items:center;gap:10px;margin:7px 0;font-size:13px}
+.weekday-chart strong{font-variant-numeric:tabular-nums;text-align:left}
+.daily-title{align-items:end;margin-top:20px}.daily-title h3{margin:0 0 5px}.daily-title select{max-width:140px}
+.daily-chart{display:flex;direction:ltr;gap:3px;height:150px;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:8px}
+.daily-column{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.daily-column span{background:#649b7c;display:block;min-height:0;flex-shrink:0}.daily-column small{font-size:10px;text-align:center;height:15px;flex-shrink:0}.daily-column.missing-day small{color:#a7ada7}
+.offer-details{border:1px solid var(--line);background:var(--paper);padding:12px;margin:10px 0 14px;border-radius:var(--radius)}
+.offer-details>p{margin:7px 0 10px}.offer-details input[type=text],.offer-details input[type=time]{width:100%;min-width:0;padding:9px 8px;border:1px solid #cbd1c9;border-radius:var(--radius);background:#fff;color:var(--ink);min-height:42px}
+.offer-details fieldset{padding:8px 10px;border:1px solid var(--line);margin:12px 0}.offer-details legend{font-size:13px;font-weight:600}.day-select{display:flex;gap:12px;flex-wrap:wrap}.day-select label{display:flex;align-items:center;gap:3px;margin:2px 0}.offer-actions{display:flex;gap:8px;margin-top:14px}.offer-advanced{margin-top:14px}
+.custom-offer-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.custom-offer-row strong,.custom-offer-row small{display:block;overflow-wrap:anywhere}.custom-offer-row>div:first-child{min-width:0}.custom-offer-row>div:last-child{display:flex;gap:12px;flex-shrink:0}.custom-offer-row strong{font-size:14px}.custom-offer-list:empty{display:none}
+@media(max-width:600px){.usage-overview{flex-wrap:wrap}.usage-summary{flex-basis:100%;gap:8px}.usage-summary strong{font-size:14px}.usage-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.usage-metrics>div:nth-child(n){border-inline-end:1px solid var(--line);border-bottom:1px solid var(--line)}.usage-metrics>div:nth-child(2n){border-inline-end:0}.usage-metrics>div:nth-last-child(-n+2){border-bottom:0}.usage-metrics strong{font-size:18px}.daily-chart{gap:2px;height:125px}.daily-column small{font-size:8px}.offer-details .controls{grid-template-columns:1fr}.day-select{gap:7px}}

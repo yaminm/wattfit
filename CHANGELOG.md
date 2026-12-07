@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 — consumption insights and personal offers
+- Surface consumption metrics alongside comparison; add daily and weekday charts and per-observed-day/hour averages.
+- Add editable personal offers (fixed, days, or time windows), monthly caps and fees; rank in the same comparison and retention views.
+- Personal offers stay in memory and are removed on reset. No tariff catalog updates.
+
 ## 0.5.2 — stable guide carousel
 - Overlay all slides on one auto-sized grid track, so slide changes do not move the rest of the document.
 - Keep navigation above the slide, sticky while scrolling; fixed-width navigation columns.
