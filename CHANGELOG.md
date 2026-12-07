@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.6 — Direct meter-file acquisition
+- Provide an explicit no-file path directly below the CSV input, with the existing IEC consumption deep link, guide, concise email instructions and manual fallback.
+- Remove the duplicate acquisition CTA from the explanatory sidebar. Close the guide when switching to manual or PDF intake.
+- Browser regression checks for link placement, guide opening and fallback.
+
 ## 0.14.5 — Editorial usability pass
 - Compact tutorial with named steps, one active slide, aligned instructions and illustration, stable navigation above changing content.
 - Results-first settings and controlled scroll navigation, flatter consumption layout with contextual section links, clearer provider conditions links and direct access to calculators.
