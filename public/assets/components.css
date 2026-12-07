@@ -323,3 +323,19 @@ main:has(#output:not([hidden])) #intakeStudio #upload{margin:0;padding:0!importa
 /* Scroll ownership belongs to view.js when the report is visible. Browser scroll anchoring can otherwise follow content far below a newly expanded panel. */
 html:has(#output:not([hidden])){overflow-anchor:none;scroll-behavior:auto}
 .result-tabs{scroll-margin-top:16px}
+
+/* Show the result before the optional settings. Retain controls on invalid input. */
+.report-settings{margin:18px 0 0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);scroll-margin-top:16px}
+.report-settings>summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:14px 18px;list-style:none}
+.report-settings>summary::-webkit-details-marker{display:none}
+.report-settings>summary::marker{content:''}
+.settings-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.settings-copy strong{font-size:15px}.settings-copy small{font-size:12px;overflow-wrap:anywhere}
+.settings-action{color:var(--accent);font-size:13px;font-weight:600;white-space:nowrap}
+.report-settings[open]>summary{border-bottom:1px solid var(--line)}
+main:has(#output:not([hidden])) #reportSettings #prefs{border:0;border-radius:0;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:18px;gap:18px 24px}
+main:has(#output:not([hidden])) #reportSettings #prefs>.advanced{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.settings-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px 16px;color:var(--muted);font-size:12px}
+#editCurrentPlan{padding:5px 0;font-size:13px;min-height:30px;text-align:right}
+#output[data-invalid=true]>.recommend,#output[data-invalid=true]>.result-snapshot,#output[data-invalid=true]>.report-nav-title,#output[data-invalid=true]>.result-tabs,#output[data-invalid=true]>#compare,#output[data-invalid=true]>#retentionPanel,#output[data-invalid=true]>#usagePanel,#output[data-invalid=true]>#qualityDetails,#output[data-invalid=true]>#coverageNote,#output[data-invalid=true] #range,#output[data-invalid=true] #copyResults,#output[data-invalid=true] #downloadReport{display:none!important}
+@media(max-width:780px){main:has(#output:not([hidden])) #reportSettings #prefs{grid-template-columns:1fr;padding:14px;gap:12px}.report-settings>summary{padding:13px 12px;gap:8px}.settings-footer{padding:10px 12px 13px}.settings-action{font-size:12px}.settings-copy small{font-size:11px}}
