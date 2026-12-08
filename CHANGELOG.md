@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.8 — Fix mobile homepage grid
+- Fix a later brand CSS rule that overrides the single-column responsive homepage grid. Stack hero and estimator at widths up to 900px.
+- Keep the savings amount and currency together, preserve useful slider width, and reduce mobile spacing.
+- Add actual geometry regression checks at phone, tablet and desktop widths.
+
 ## 0.14.7 — Compact mobile intake
 - Three compact touch-friendly source choices on narrow screens, stable selection navigation, larger input typography and upload/help targets.
 - Browser regression at 320px and 390px. No tariff or privacy changes.

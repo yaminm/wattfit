@@ -217,3 +217,30 @@ test('compact mobile intake keeps source choices reachable and fields comfortabl
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  }
 });
+
+test('homepage hero is single-column on phones and tablets, two columns on desktop',async({page},testInfo)=>{
+ const widths=testInfo.project.name==='mobile'?[320,360,390,430,600,780,900]:[901,1280];
+ for(const width of widths){
+  await page.setViewportSize({width,height:850});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  const hero=page.locator('.product-home'),copy=page.locator('.home-copy'),estimate=page.locator('.home-estimate');
+  const h=await hero.boundingBox(),c=await copy.boundingBox(),e=await estimate.boundingBox();
+  expect(h.width).toBeGreaterThan(0);
+  if(width<=900){
+   expect(e.y,c.width+'px content at '+width).toBeGreaterThanOrEqual(c.y+c.height);
+   expect(Math.abs(e.width-h.width)).toBeLessThan(2);
+   expect(Math.abs(c.width-e.width)).toBeLessThan(2);
+  }else{
+   expect(Math.abs(c.x-e.x)).toBeGreaterThan(100);
+   expect(e.width).toBeGreaterThan(250);
+  }
+  const slider=await page.locator('#homeConsumption').boundingBox();
+  expect(slider.width).toBeGreaterThan(80);
+  await expect(page.locator('#homeSaving')).toHaveCSS('white-space','nowrap');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  const before=await page.locator('#homeSaving').textContent();
+  await page.locator('#homeConsumption').fill('1200');
+  await expect(page.locator('#homeSaving')).not.toHaveText(before);
+ }
+});
