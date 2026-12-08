@@ -22,10 +22,18 @@
   document.querySelectorAll('[data-intake]').forEach(a=>{if(a.dataset.intake===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   document.querySelectorAll('[data-help]').forEach(x=>x.hidden=x.dataset.help!==id);
   if(id!=='upload')by('guide').open=false;
-  if(scroll)by(id).scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(scroll){
+   const compact=window.matchMedia('(max-width:600px)').matches;
+   // A source change should not jump past the source choices on a phone.
+   const target=compact&&scroll==='choice'?by('startCheck'):by(id);
+   if(compact&&scroll==='choice'){
+    const rect=target.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>window.innerHeight)target.scrollIntoView({block:'start',behavior:'instant'});
+   }else target.scrollIntoView({block:compact?'start':'nearest',behavior:compact?'instant':'smooth'});
+  }
  }
  window.selectIntake=selectIntake;
- document.querySelectorAll('[data-intake],[data-intake-link]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();selectIntake(a.dataset.intake||a.dataset.intakeLink,true)}));
+ document.querySelectorAll('[data-intake],[data-intake-link]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();selectIntake(a.dataset.intake||a.dataset.intakeLink,a.dataset.intake?'choice':true)}));
  const fromHash=()=>{const id=location.hash.slice(1);if(routes.includes(id))selectIntake(id);else if(id==='guide')selectIntake('upload')};
  window.addEventListener('hashchange',fromHash);selectIntake('upload');fromHash();
  document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>selectIntake('upload')));

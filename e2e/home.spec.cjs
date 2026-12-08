@@ -191,3 +191,29 @@ test('meter file acquisition is adjacent to upload and supports no-file paths',a
  await expect(page.locator('#guide')).not.toHaveAttribute('open','');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
+
+test('compact mobile intake keeps source choices reachable and fields comfortable',async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=='mobile','mobile-specific layout');
+ for(const width of [320,390]){
+  await page.setViewportSize({width,height:800});
+  await page.goto('/#upload');
+  await page.evaluate(()=>document.fonts.ready);
+  const nav=page.locator('.entry-choices');
+  await nav.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+  const first=await page.locator('[data-intake="upload"]').boundingBox(),last=await page.locator('[data-intake="manualEntry"]').boundingBox();
+  expect(Math.abs(first.y-last.y)).toBeLessThan(2);
+  expect(first.height).toBeGreaterThanOrEqual(44);
+  await page.locator('[data-intake="manualEntry"]').click();
+  await expect(page.locator('#manualForm')).toBeVisible();
+  await expect(page.locator('#manualKwh')).toHaveCSS('font-size','16px');
+  expect((await nav.boundingBox()).y).toBeGreaterThanOrEqual(-2);
+  await page.locator('#manualKwh').fill('900');
+  await page.locator('[data-intake="pdfEntry"]').click();
+  await expect(page.locator('#pdfPick')).toBeVisible();
+  expect((await page.locator('#pdfPick').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await page.locator('[data-intake="upload"]').click();
+  await expect(page.locator('#quickIEC')).toBeVisible();
+  expect((await page.locator('#quickIEC').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+});

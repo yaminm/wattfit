@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.7 — Compact mobile intake
+- Three compact touch-friendly source choices on narrow screens, stable selection navigation, larger input typography and upload/help targets.
+- Browser regression at 320px and 390px. No tariff or privacy changes.
+
 ## 0.14.6 — Direct meter-file acquisition
 - Provide an explicit no-file path directly below the CSV input, with the existing IEC consumption deep link, guide, concise email instructions and manual fallback.
 - Remove the duplicate acquisition CTA from the explanatory sidebar. Close the guide when switching to manual or PDF intake.

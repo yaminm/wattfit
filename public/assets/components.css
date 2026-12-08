@@ -423,3 +423,38 @@ main:has(#output:not([hidden])) #reportSettings #prefs>.advanced{grid-column:1/-
 .intake-studio .uploadlinks{border-top:1px solid var(--line);margin-top:16px}
 @media(max-width:780px){.get-meter-file{margin-top:14px;padding-top:13px}.get-meter-actions{gap:9px 12px}.get-meter-file h4{font-size:17px}}
 @media(max-width:420px){.get-meter-actions .button{width:100%;min-height:44px;padding-inline:8px}.get-meter-actions>a:not(.button){min-height:36px;display:inline-flex;align-items:center}}
+
+/* Compact touch-first entry; keep every route reachable at narrow widths. */
+@media(max-width:600px){
+ .intake-studio .entry-choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .intake-studio .entry-choices a{flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px 3px;min-height:78px;text-align:center}
+ .intake-studio .entry-choices .entry-icon{width:26px;height:26px}
+ .intake-studio .entry-choices a>span:nth-child(2){flex:none;width:100%}
+ .intake-studio .entry-choices a strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+ .intake-studio .entry-choices a small,.intake-studio .entry-choices a>span:last-child{display:none}
+ .intake-studio .start-check>div>p{display:none}
+ .intake-studio .entry-choices a[aria-current=true]{box-shadow:inset 0 -3px 0 var(--accent)}
+ .intake-studio .intake-title h3{font-size:20px}
+ .get-meter-actions .button{min-height:48px;white-space:normal}
+ .get-meter-actions>a:not(.button),.meter-fallback{display:inline-flex;align-items:center;min-height:44px;line-height:1.45}
+ .intake-studio .file-actions .button,.intake-studio #pdfPick{min-height:48px}
+ .intake-studio .uploadlinks .linkbutton,.intake-help .linkbutton{min-height:44px}
+ input[type=number],input[type=text],input[type=time],select,textarea{font-size:16px;min-height:44px}
+ .result-tabs button{min-height:76px}
+ #guide .guide-steps button{min-height:48px}
+ #guide .guide-nav>button{min-height:44px}
+ .intake-studio .guide-body{padding-inline:0}
+ .intake-studio .guide-visual{min-width:0}
+ .intake-studio .pdf-picker-copy{width:100%}
+ .report-settings>summary{min-height:64px}
+}
+@media(max-width:360px){
+ main{padding-inline:10px}
+ .intake-studio{padding:10px}
+ .intake-studio .entry-choices a{min-height:76px;padding-inline:2px}
+ .intake-studio .entry-choices a strong{font-size:11px}
+ .get-meter-actions .button{font-size:12px}
+ .intake-studio .start-check h2{font-size:21px}
+ .site-header .brand{font-size:22px}
+ .headnav{max-width:160px;gap:4px 7px}
+}
