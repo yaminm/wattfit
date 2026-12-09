@@ -37,7 +37,7 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
  await page.evaluate(()=>document.fonts.ready);
  expect(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Heebo')&&f.status==='loaded'))).toBeTruthy();
  await expect(page.locator('.home-art svg')).toBeVisible();
- await expect(page.locator('.entry-choices .entry-icon')).toHaveCount(3);
+ await expect(page.locator('.entry-choices .entry-icon:visible')).toHaveCount(2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.locator('#homeDemo').click();
  await expect(page.locator('#overviewChart .overview-column')).toHaveCount(24);
@@ -46,9 +46,8 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
 
 test('Sunlight shared components cover input, guide, workspace and analytics',async({page})=>{
  await page.goto('/');
- await page.locator('[data-intake="pdfEntry"]').click();
- await expect(page.locator('#pdfPick')).toBeVisible();
- await page.locator('[data-intake="upload"]').click();
+ await expect(page.locator('[data-intake="pdfEntry"]')).toBeHidden();
+ await expect(page.locator('#upload')).toBeVisible();
  await page.locator('#guide>summary').click();
  await expect(page.locator('#guideNext')).toBeVisible();
  await page.locator('#guideNext').click();
@@ -62,7 +61,7 @@ test('Sunlight shared components cover input, guide, workspace and analytics',as
  await page.locator('#closeSettings').click();
  await expect(page.locator('#output .recommend')).toHaveCSS('background-color','rgb(255, 250, 233)');
  await page.locator('#openUsage').click();
- await expect(page.locator('#usagePanel .chart-section')).toHaveCount(10);
+ await expect(page.locator('#usagePanel .chart-section')).toHaveCount(11);
  await expect(page.locator('#heat .heatrow span')).toHaveCount(168);
  await expect(page.locator('.heat-legend')).toBeVisible();
  await page.locator('#openRanking').click();
@@ -87,7 +86,7 @@ test('expanded report layout shows original illustration, real net figures and l
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
 
-test('intake is one aligned surface with exclusive routes and Hebrew PDF action',async({page})=>{
+test('public intake is one aligned surface with two exclusive routes',async({page})=>{
  await page.goto('/');
  await expect(page.locator('#upload')).toBeVisible();
  await expect(page.locator('#manualEntry')).toBeHidden();
@@ -97,10 +96,10 @@ test('intake is one aligned surface with exclusive routes and Hebrew PDF action'
  await expect(page.locator('[data-help="manualEntry"]')).toBeVisible();
  const form=await page.locator('#manualForm').boundingBox(),panel=await page.locator('.intake-main').boundingBox();
  expect(Math.abs(form.width-panel.width)).toBeLessThan(3);
- await page.locator('[data-intake="pdfEntry"]').click();
- await expect(page.locator('#pdfPick')).toHaveText('בחירת חשבונית');
+ await page.locator('[data-intake="upload"]').click();
+ await expect(page.locator('#upload')).toBeVisible();
  await expect(page.locator('#manualEntry')).toBeHidden();
- await expect(page.locator('[data-help="pdfEntry"]')).toBeVisible();
+ await expect(page.locator('[data-help="pdfEntry"]')).toBeHidden();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.goto('/#manualEntry');
  await expect(page.locator('#manualForm')).toBeVisible();
@@ -166,7 +165,7 @@ test('editorial review: tutorial shows one compact step, consumption navigation 
  await expect(page.locator('#guide')).not.toHaveAttribute('open','');
  await page.locator('#homeDemo').click();
  await page.locator('#openUsage').click();
- await expect(page.locator('.analysis-intro a')).toHaveCount(4);
+ await expect(page.locator('.analysis-intro a')).toHaveCount(5);
  await page.locator('.analysis-intro a[href="#usageSimulation"]').click();
  await expect(page.locator('#usageSimulation')).toBeInViewport();
  await page.locator('.headnav a[href="#householdTools"]').click();
@@ -181,7 +180,18 @@ test('meter file acquisition is adjacent to upload and supports no-file paths',a
  await expect(page.locator('#quickIEC')).toHaveAttribute('href','https://www.iec.co.il/consumption-info-menu/remote-reading-info');
  await expect(page.locator('#quickIEC')).toHaveAttribute('target','_blank');
  const upload=await page.locator('#dropzone').boundingBox(), help=await shortcut.boundingBox();
- expect(help.y-(upload.y+upload.height)).toBeLessThan(60);
+ expect(help.y+help.height).toBeLessThan(upload.y);
+ const explanation=page.locator('#meterExplanation');
+ await expect(explanation).toBeVisible();
+ await expect(explanation).toContainText('מתי צרכתם');
+ await expect(explanation).toContainText('רבע שעה');
+ await expect(explanation).toContainText('הקובץ נשאר במכשיר שלכם');
+ expect(await page.evaluate(()=>document.querySelector('#meterExplanation').getBoundingClientRect().bottom<=document.querySelector('#getMeterFile').getBoundingClientRect().top)).toBeTruthy();
+ await expect(shortcut.locator('ol li')).toHaveCount(3);
+ await expect(shortcut).toContainText('קובץ אקסל');
+ await expect(shortcut).toContainText('למייל שלך');
+ await page.locator('#alreadyHaveMeter').click();
+ await expect(page.locator('#dropzone')).toBeInViewport();
  await page.locator('#quickGuide').click();
  await expect(page.locator('#guide')).toHaveAttribute('open','');
  await expect(page.locator('.gslide:visible')).toHaveCount(1);
@@ -200,17 +210,16 @@ test('compact mobile intake keeps source choices reachable and fields comfortabl
   await page.evaluate(()=>document.fonts.ready);
   const nav=page.locator('.entry-choices');
   await nav.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
-  const first=await page.locator('[data-intake="upload"]').boundingBox(),last=await page.locator('[data-intake="manualEntry"]').boundingBox();
-  expect(Math.abs(first.y-last.y)).toBeLessThan(2);
-  expect(first.height).toBeGreaterThanOrEqual(44);
+  const geometry=await nav.evaluate(el=>{const a=el.querySelector('[data-intake="upload"]').getBoundingClientRect(),b=el.querySelector('[data-intake="manualEntry"]').getBoundingClientRect();return {difference:Math.abs(a.top-b.top),height:a.height,columns:getComputedStyle(el).gridTemplateColumns.split(' ').length}});
+  expect(geometry.columns).toBe(2);
+  expect(geometry.difference).toBeLessThan(2);
+  expect(geometry.height).toBeGreaterThanOrEqual(44);
   await page.locator('[data-intake="manualEntry"]').click();
   await expect(page.locator('#manualForm')).toBeVisible();
   await expect(page.locator('#manualKwh')).toHaveCSS('font-size','16px');
   expect((await nav.boundingBox()).y).toBeGreaterThanOrEqual(-2);
   await page.locator('#manualKwh').fill('900');
-  await page.locator('[data-intake="pdfEntry"]').click();
-  await expect(page.locator('#pdfPick')).toBeVisible();
-  expect((await page.locator('#pdfPick').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('#pdfPick')).toBeHidden();
   await page.locator('[data-intake="upload"]').click();
   await expect(page.locator('#quickIEC')).toBeVisible();
   expect((await page.locator('#quickIEC').boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -243,4 +252,62 @@ test('homepage hero is single-column on phones and tablets, two columns on deskt
   await page.locator('#homeConsumption').fill('1200');
   await expect(page.locator('#homeSaving')).not.toHaveText(before);
  }
+});
+
+test('public PDF route is unavailable even via direct hash or route selection',async({page})=>{
+ await page.goto('/#pdfEntry');
+ await expect(page.locator('#upload')).toBeVisible();
+ await expect(page.locator('#pdfEntry')).toBeHidden();
+ await expect(page.locator('.entry-choices a:visible')).toHaveCount(2);
+ await page.evaluate(()=>window.selectIntake('pdfEntry'));
+ await expect(page.locator('#pdfEntry')).toBeHidden();
+ await page.locator('[data-intake="manualEntry"]').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
+});
+
+test('seasonal comparison distinguishes complete data from partial data',async({page})=>{
+ await page.goto('/#demo-report');
+ await page.locator('#openUsage').click();
+ await page.locator('.analysis-intro a[href="#usageSeasons"]').click();
+ await expect(page.locator('#usageSeasons')).toBeInViewport();
+ await expect(page.locator('#seasonRows tr')).toHaveCount(4);
+ await expect(page.locator('#seasonSummary')).toContainText(/ארבע העונות|4 עונות/);
+ await expect(page.locator('#seasonOverall')).toContainText(await page.locator('#bestName').textContent());
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.locator('#newCheck').click();
+ let csv='קוד ומספר מונה,סוג מונה,תאריך,מועד תחילת הפעימה,צריכה/ייצור בקוט״ש\n';
+ for(let h=0;h<24;h++)for(let m=0;m<60;m+=15)csv+='DEMO,צריכה,01/12/2026,'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+',0.25\n';
+ await page.locator('#file').setInputFiles({name:'one-day.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+ await expect(page.locator('#output')).toBeVisible();
+ await page.locator('#openUsage').click();
+ await expect(page.locator('#seasonSummary')).toContainText('אין כיסוי מלא');
+ await expect(page.locator('[data-season="winter"]')).toContainText('נתונים חלקיים');
+ await expect(page.locator('[data-season="summer"]')).toContainText('אין בסיס להשוואה');
+});
+
+test('guide names exact actions and distinguishes the meter export from a bill',async({page})=>{
+ await page.goto('/#guide');
+ const titles=['פתחו את ״מצב צריכה עדכני״','לחצו על ״לפי תקופה״','לחצו על ״למייל שלך״','הזינו מייל ולחצו על ״שלחו לי״','הורידו מהמייל את קובץ ה־CSV'];
+ for(let i=0;i<titles.length;i++){
+  await page.locator('#guideDots button').nth(i).click();
+  await expect(page.locator('.gslide:visible h3').first()).toHaveText(titles[i]);
+  if(i===2){await expect(page.locator('.gslide:visible .guide-target')).toContainText('שליחת קובץ אקסל עם נתוני צריכה מהשנתיים האחרונות');await expect(page.locator('.gslide:visible .guide-instruction')).toContainText('לא לחשבון החשמל');}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+ await page.locator('#guideNext').click();await expect(page.locator('#guide')).not.toHaveAttribute('open','');await expect(page.locator('#dropzone')).toBeInViewport();
+});
+
+test('delivery delay is visible before users leave and at the send step',async({page})=>{
+ await page.goto('/#upload');
+ await expect(page.locator('#getMeterFile .meter-wait')).toBeVisible();
+ await expect(page.locator('#getMeterFile .meter-wait')).toContainText('עכשיו הזמן לכוס קפה!');
+ await expect(page.locator('#getMeterFile .meter-wait')).toContainText('לא מגיע מיד');
+ await expect(page.locator('#getMeterFile .meter-wait')).toContainText('מספר שעות');
+ await page.locator('#quickGuide').click();
+ await page.locator('#guideDots button').nth(3).click();
+ await expect(page.locator('.gslide:visible .meter-wait')).toBeVisible();
+ await expect(page.locator('.gslide:visible .meter-wait')).toContainText('אין צורך להישאר באתר');
+ await page.locator('#guideNext').click();
+ await expect(page.locator('.gslide:visible .guide-instruction')).toContainText('ספאם');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });

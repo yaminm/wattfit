@@ -1,0 +1,5 @@
+import { readFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+const core=readFileSync(new URL('../public/assets/core.js',import.meta.url),'utf8');
+new Function('assert','test',core+'\n'+"\ntest('Hebrew split labels and adjacent values are recognized without choosing other table columns',()=>{\n const it=(str,x,y)=>({str,transform:[1,0,0,1,x,y]});\n const first=pdfTextLines([it('399.10חיוב',299,700),it('בגין',518,700),it('צריכת',498,700),it('חשמל',464,700),it('-15.07הנחה',299,680),it('ימים30',142,660),it(':חשבון',163,660),it('לתקופה',199,660)]);\n const table=pdfTextLines([it('צריכה',125,500),it('בקוט”ש',92,500),it('קריאה',235,500),it('נוכחית',204,500),it('קריאה',346,500),it('קודמת',312,500),it('777.184',90,480),it('41,000.01',220,480),it('40,222.82',320,480),it('1',450,480)]);\n const x=pdfBillHints([first,table]);assert.equal(x.charge.value,399.10);assert.equal(x.discount.value,15.07);assert.equal(x.days.value,30);assert.equal(x.kwh.value,777.184);\n});")(assert,test);

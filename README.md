@@ -15,6 +15,8 @@ npm run dev
 
 Open http://localhost:3000. Deployment serves the `public/` directory.
 
+PDF intake is deferred and hidden on public deployments. For local development only, open http://localhost:3000/?devPdf=1 to exercise the retained PDF implementation.
+
 ## Architecture
 
 - `public/index.html`: Hebrew RTL interface and onboarding guide.

@@ -1,5 +1,47 @@
 # Changelog
 
+## 0.16.6 — Friendlier waiting message
+- Use a short coffee-break message at both meter-request handoffs; suggest checking email in about an hour without promising delivery.
+
+## 0.16.5 — Set email delivery expectations
+- Clarify that meter export email is not instant; suggest checking in 30–60 minutes and note it may take several hours.
+- Show waiting and recovery guidance at the request step and in the tutorial, with browser regression coverage.
+
+## 0.16.4 — Exact-action guide
+- Name each guide step after the actual screen, tab or button; quote the full Excel-export line and clarify the expected result after clicking.
+- Clarify the email attachment and return to upload. Retain illustrated screens and test all five headings.
+
+## 0.16.3 — Wrong-file recovery
+- Explain that a bill, screenshot and meter CSV are different inputs; provide manual alternative before selection.
+- Validate filename/type and common binary signatures before parsing; give actionable messages instead of parser errors, preserve retry and reset behavior.
+- Add browser regression for JPG, PDF, renamed PDF, malformed CSV and valid retry.
+
+## 0.16.2 — Explain the meter file before requesting it
+- Explain the difference between monthly billing totals and time-stamped meter data, with a day/evening example and local privacy reassurance.
+- Place the explanation before acquisition steps; remove redundant sidebar wording and test content/order.
+
+## 0.16.1 — Acquisition-first onboarding
+- Real pilot feedback: a first-time user could not understand how to obtain the meter file. Put the acquisition steps before upload; explain the IEC Excel wording, email and return path in plain language.
+- Preserve a direct upload shortcut and illustrated guide; no external login automation or data collection.
+- Add onboarding navigation and screenshot coverage. Re-test with first-time users without assistance.
+
+## 0.16.0 — Seasonal plan comparison
+- Compare selected eligible plans across calendar seasons using the same fee/cap/holiday/offer calculations as the total report.
+- Explicit coverage, missing seasons and ties; no annualization or seasonal switching recommendation.
+- Reconcile season totals to overall totals, including Yellow valuation and introductory offer age.
+
+## 0.15.1 — Focused pilot intake
+- Hide deferred PDF intake on public deployments; preserve implementation and loopback-only developer opt-in.
+- Two balanced intake choices on desktop and mobile, public-route regression and retained PDF tests.
+- Remove PDF real-bill validation from core pilot release gate.
+
+## 0.15.0 — Pilot hardening
+- Reconcile security headers and Hebrew PDF extraction with current UI; reject ambiguous PDF amounts, require confirmation.
+- Local development uses production security headers for browser regression.
+- Add canonical metadata, robots, sitemap, favicon and privacy disclosure.
+- Add pilot checklist and browser tests.
+- Review official supplier offers; enable published Cellcom day plan and document Pazgas fee discrepancy and Super Power promotion limitations.
+
 ## 0.14.8 — Fix mobile homepage grid
 - Fix a later brand CSS rule that overrides the single-column responsive homepage grid. Stack hero and estimator at widths up to 900px.
 - Keep the savings amount and currency together, preserve useful slider width, and reduce mobile spacing.

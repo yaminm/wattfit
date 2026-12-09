@@ -2,8 +2,8 @@
 const $=x=>document.getElementById(x), fmt=x=>Math.round(x).toLocaleString('he-IL'), money=x=>fmt(x)+' ₪';
 // Canonical catalog. Stable IDs; changes tracked in Git and catalog snapshots.
 const tariffCatalog={
-  "version": "2026-12-07.1",
-  "reviewedAt": "2026-12-07",
+  "version": "2026-12-09.1",
+  "reviewedAt": "2026-12-09",
   "plans": [
     {
       "id": "plan-01",
@@ -14,7 +14,7 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -30,7 +30,7 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -46,7 +46,7 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -62,12 +62,12 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": null
+      "notes": "מבצע הצטרפות דיגיטלית לזמן מוגבל לפי הפרסום; מועד סיום לא אומת."
     },
     {
       "id": "plan-05",
@@ -78,7 +78,7 @@ const tariffCatalog={
       "source": "https://www.bezeq.co.il/benergy/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -94,7 +94,7 @@ const tariffCatalog={
       "source": "https://www.bezeq.co.il/benergy/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -110,7 +110,7 @@ const tariffCatalog={
       "source": "https://www.bezeq.co.il/benergy/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -158,12 +158,12 @@ const tariffCatalog={
       "source": "https://www.amisragas.co.il/amisragas-energy-electricity/",
       "eligibility": "gas",
       "evidence": "conditional",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": null
+      "notes": "7% ללקוחות גז פרטיים במרכזיית גז או שהזמינו מיכלי גז בשנה וחצי האחרונות, לפי אתר הספק."
     },
     {
       "id": "plan-11",
@@ -270,7 +270,7 @@ const tariffCatalog={
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -285,13 +285,13 @@ const tariffCatalog={
       "window": "day",
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
-      "evidence": "review",
-      "reviewedAt": "2026-12-07",
+      "evidence": "published",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": null
+      "notes": "20% א׳–ה׳ 07:00–17:00 פורסם בדף הרשמי; הסכם מלא עדיין דורש בדיקה."
     },
     {
       "id": "plan-19",
@@ -302,7 +302,7 @@ const tariffCatalog={
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -318,7 +318,7 @@ const tariffCatalog={
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -350,12 +350,12 @@ const tariffCatalog={
       "source": "https://www.pazgas.co.il/he/פירוט-תנאי-החבילות-פזגז-חשמל/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 2.9,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": "תנאי החבילות סעיף 3: דמי תפעול 2.90 ₪ בכל המסלולים; עדכון מסמך 01/09/2025"
+      "notes": "תנאי החבילות מציינים 2.90 ₪ לחודש; תנאי התקשרות כלליים מאונדקסים מציינים 2.93 ₪. האומדן משתמש ב־2.90 ₪; יש לאמת את דמי התפעול בהצעה."
     }
   ],
   "points": {
@@ -367,12 +367,12 @@ const tariffCatalog={
     "source": "https://www.pazgas.co.il/he/פירוט-תנאי-החבילות-פזגז-חשמל/",
     "eligibility": "yellow",
     "evidence": "conditional",
-    "reviewedAt": "2026-12-07",
+    "reviewedAt": "2026-12-09",
     "effectiveFrom": null,
     "monthlyFee": 2.9,
     "monthlyCap": 50,
     "holidayPolicy": "unspecified",
-    "notes": "עד 10% צבירה, בכפוף לחברות במועדון ומימוש; לא הנחה כספית."
+    "notes": "עד 10% צבירה, תקרה 50 ₪ לחודש; נדרש מימוש. דמי תפעול לפי תנאי החבילות 2.90 ₪, במסמך כללי מאונדקס 2.93 ₪; יש לאמת."
   }
 };
 const plans=tariffCatalog.plans.map(p=>[p.provider,p.name,p.percent,p.window,p.source,...(p.eligibility?[p.eligibility]:[])]);
@@ -433,8 +433,8 @@ function customEligible(d,o){
  if(o.start<o.end)return o.days.includes(w)&&m>=o.start&&m<o.end;
  return o.days.includes(w)&&m>=o.start||o.days.includes((w+6)%7)&&m<o.end;
 }
-function customSavings(rows,rate,o){
- const monthly=new Map();let eligible=0;const origin=rows.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity);
+function customSavings(rows,rate,o,origin=rows.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity)){
+ const monthly=new Map();let eligible=0;
  for(const x of rows){const key=monthKey(x.d);if(!monthly.has(key))monthly.set(key,0);
  if(customEligible(x.d,o)){eligible+=x.k;const index=x.d.getUTCFullYear()*12+x.d.getUTCMonth()-origin,pct=o.introMonths!=null&&index>=o.introMonths?o.laterPercent:o.percent;monthly.set(key,monthly.get(key)+x.k*rate*pct/100)}}
  let gross=0;for(const amount of monthly.values())gross+=o.cap===null?amount:Math.min(amount,o.cap);
@@ -539,6 +539,43 @@ function monthlyForecast(records,target,rate){
  return {kwh:avg,cost:avg*rate,source:values,min:Math.min(...values.map(x=>x.kwh)),max:Math.max(...values.map(x=>x.kwh))};
 }
 
+
+/* Calendar-month grouping is additive: keep monthly caps, fees and introductory
+   offer age intact. Coverage describes observed data, not future confidence. */
+const SEASONS=[
+ {key:'winter',months:[12,1,2]},
+ {key:'spring',months:[3,4,5]},
+ {key:'summer',months:[6,7,8]},
+ {key:'autumn',months:[9,10,11]}
+];
+function seasonKey(d){return SEASONS.find(s=>s.months.includes(d.getUTCMonth()+1)).key}
+function yellowSavings(records,rate,value){
+ const months=new Map();
+ for(const x of records){const k=monthKey(x.d);months.set(k,(months.get(k)||0)+x.k)}
+ return [...months.values()].reduce((s,k)=>s+Math.min(tariffCatalog.points.monthlyCap,k*rate*tariffCatalog.points.percent/100)*value,0)-months.size*tariffCatalog.points.monthlyFee;
+}
+function seasonalComparison(records,rate,candidates,overallKey,yellowValue=0,bounds=null){
+ if(!records.length)return [];
+ const origin=records.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity);
+ const last=records.reduce((max,x)=>Math.max(max,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),-Infinity);
+ const firstMonth=bounds?.first??origin,lastMonth=bounds?.last??last;
+ const buckets=new Map(SEASONS.map(s=>[s.key,{key:s.key,records:[],expectedDays:0,monthTypes:new Set()}]));
+ for(let m=firstMonth;m<=lastMonth;m++){
+  const date=new Date(Date.UTC(Math.floor(m/12),m%12,1)),bucket=buckets.get(seasonKey(date));
+  bucket.expectedDays+=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();
+  bucket.monthTypes.add(date.getUTCMonth()+1);
+ }
+ for(const r of records)buckets.get(seasonKey(r.d)).records.push(r);
+ return [...buckets.values()].map(b=>{
+  const r=b.records,usage=detailedUsage(r),total=sum(r);
+  const covered=usage.fullDays,complete=b.monthTypes.size===3&&b.expectedDays>0&&covered===b.expectedDays;
+  const ranked=r.length?candidates.map(x=>({key:planKey(x),p:x.p,s:x.custom?customSavings(r,rate,x.custom,origin).s:x.y?yellowSavings(r,rate,yellowValue):catalogSavings(r,rate,x.p).s})).sort((a,b)=>b.s-a.s):[];
+  const best=total>0?(ranked[0]||null):null,overall=ranked.find(x=>x.key===overallKey)||null;
+  const winners=best?ranked.filter(x=>Math.abs(x.s-best.s)<0.005):[];
+  return {key:b.key,expectedDays:b.expectedDays,covered,observedDays:usage.observedDays,months:b.monthTypes.size,complete,total,average:usage.seasons[0]?.average??null,ranked,best,overall,winners,gap:best&&overall?Math.max(0,best.s-overall.s):null};
+ });
+}
+
 /* Position-aware PDF text candidates, never infer amounts from account IDs or totals. */
 function pdfTextLines(items){
  const rows=[];
@@ -546,7 +583,7 @@ function pdfTextLines(items){
   const y=x.transform[5],left=x.transform[4];if(!Number.isFinite(y)||!Number.isFinite(left))continue;
   let r=rows.find(r=>Math.abs(r.y-y)<=2.5);if(!r){r={y,items:[]};rows.push(r)}r.items.push({text:x.str.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'').trim(),x:left});
  }
- return rows.sort((a,b)=>b.y-a.y).map(r=>({y:r.y,items:r.items.sort((a,b)=>a.x-b.x),text:r.items.map(i=>i.text).join(' ')}));
+ return rows.sort((a,b)=>b.y-a.y).map(r=>({y:r.y,items:r.items.sort((a,b)=>a.x-b.x),text:r.items.map(i=>i.text).join(' '),rtl:[...r.items].reverse().map(i=>i.text).join(' ')}));
 }
 function pdfNumericToken(s){
  s=String(s).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069₪$]/g,'').trim().replace(/\s/g,'');
@@ -558,20 +595,46 @@ function pdfBillHints(pages){
  const candidates={kwh:[],charge:[],discount:[],days:[]};
  const add=(key,value,page,reason)=>{if(Number.isFinite(value)&&value>=0&&!candidates[key].some(v=>v.value===value))candidates[key].push({value,page,reason})};
  const patterns={kwh:/(?:צריכה\s+בקוט[״"”']?ש|consumption\s*\(?kwh\)?)/i,charge:/(?:חיוב\s+בגין\s+צריכת\s+חשמל|usage\s+charge|consumption\s+charge)/i,discount:/(?:^|\s)(?:הנחה|discount)(?:\s|$)/i,days:/(?:חשבון\s+לתקופה|billing\s+days)/i};
+ // Bidi PDF text can split words or join numbers to a label. Test both directions
+ // and accept a Hebrew fallback only when all label words appear in the same local region.
+ const label=(key,t)=>{
+  const clean=t.replace(/[-\d,.₪$]+/g,' ').replace(/\s+/g,' ').trim();
+  if(patterns[key].test(clean))return true;
+  if(key==='charge')return ['חיוב','בגין','צריכת','חשמל'].every(w=>clean.includes(w));
+  if(key==='days')return ['חשבון','לתקופה','ימים'].every(w=>clean.includes(w));
+  if(key==='kwh')return /צריכה/.test(clean)&&/בקוט[״"”']?ש/.test(clean);
+  return false;
+ };
+ const amounts=items=>{
+  const values=[];for(const i of items){const exact=pdfNumericToken(i.text);if(exact!==null){values.push(exact);continue}
+   if(!/[\u0590-\u05ff]/.test(i.text)||/[\/:%]/.test(i.text))continue;
+   const parts=i.text.match(/-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?-?/g)||[];
+   if(parts.length===1){const n=pdfNumericToken(parts[0]);if(n!==null)values.push(n)}
+  }return values;
+ };
  for(let p=0;p<pages.length;p++){
   const lines=pages[p];
   for(let j=0;j<lines.length;j++){
-   const line=lines[j],tokens=line.items.map(x=>pdfNumericToken(x.text)).filter(x=>x!==null);
-   for(const [key,rx] of Object.entries(patterns)){
-    if(!rx.test(line.text)||tokens.length!==1)continue;
-    if(key==='discount'&&/(?:לפני|אחרי|סה[״"”']?כ|שיעור|percent|before|after|total)/i.test(line.text))continue;
-    const n=key==='discount'?Math.abs(tokens[0]):tokens[0];if(key==='days'&&(!Number.isInteger(n)||n<1||n>366))continue;
-    if((key==='kwh'||key==='charge')&&n<=0)continue;add(key,n,p+1,'כותרת וסכום באותה שורה');
+   const line=lines[j],both=line.text+' '+(line.rtl||'');
+   // Whole rows with multiple amounts are ambiguous. A recognizable right-side
+   // billing summary may be separated from unrelated left-side account metadata.
+   const groups=[line.items];
+   for(const items of groups){
+    const text=items.map(i=>i.text).join(' '),rtl=[...items].reverse().map(i=>i.text).join(' '),values=amounts(items);
+    if(values.length!==1)continue;
+    for(const key of Object.keys(patterns)){
+     if(!label(key,text)&&!label(key,rtl))continue;
+     if(key==='discount'&&/(?:לפני|אחרי|סה[״"”']?כ|שיעור|percent|before|after|total)/i.test(text))continue;
+     // Never use a one-number split right-hand region for a consumption table or days.
+     if(items!==line.items&&key!=='charge'&&key!=='discount')continue;
+     const n=key==='discount'?Math.abs(values[0]):values[0];if(key==='days'&&(!Number.isInteger(n)||n<1||n>366))continue;
+     if((key==='kwh'||key==='charge')&&n<=0)continue;add(key,n,p+1,'כותרת וסכום באותה שורה');
+    }
    }
-   // A meter-reading table contains a consumption column and current/previous readings.
-   // Choose the numeric token aligned beneath the consumption header, not the meter number.
-   if(patterns.kwh.test(line.text)&&/(?:קריאה\s+נוכחית|current\s+reading)/i.test(line.text)&&/(?:קריאה\s+קודמת|previous\s+reading)/i.test(line.text)){
-    const header=line.items.find(i=>patterns.kwh.test(i.text));
+   const meterHeader=label('kwh',both)&&(/נוכחית/.test(both)&&/קודמת/.test(both)||/current\s+reading/i.test(both)&&/previous\s+reading/i.test(both));
+   if(meterHeader){
+    let header=line.items.find(i=>patterns.kwh.test(i.text));
+    if(!header){const a=line.items.find(i=>/צריכה/.test(i.text)),b=line.items.find(i=>/בקוט[״"”']?ש/.test(i.text));if(a&&b&&Math.abs(a.x-b.x)<65)header={x:(a.x+b.x)/2}}
     if(!header)continue;
     for(const next of lines.slice(j+1,j+4)){
      const near=next.items.map(i=>({value:pdfNumericToken(i.text),distance:Math.abs(i.x-header.x)})).filter(i=>i.value!==null&&i.value>0&&i.distance<=45).sort((a,b)=>a.distance-b.distance);

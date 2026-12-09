@@ -5,8 +5,7 @@ function drawAdvanced(){
  currentAdvanced={selected,history};const root=$('advancedUsage');root.replaceChildren();
  $('coverageAdvanced').textContent=selected.fullDays+' מתוך '+selected.observedDays+' ימים עם מדידות הם ימים מלאים לפי מרווח '+(selected.step??'לא מזוהה')+' דקות. נתונים חלקיים לא נכללים במדדי התובנות.';
  usageMetric(root,'צריכת לילה טיפוסית',selected.nightKw===null?'—':oneDecimal(selected.nightKw)+' קילוואט','חציון הספק נמדד ב־02:00–05:00; לא זיהוי מכשירים');
- const names={winter:'חורף',spring:'אביב',summer:'קיץ',autumn:'סתיו'};
- for(const s of selected.seasons)usageMetric(root,names[s.key],oneDecimal(s.average)+' קוט״ש ליום',s.days+' ימים מלאים');
+ drawSeasons(d);
  const table=(id,headers,entries,empty)=>{const root=$(id);root.replaceChildren();if(!entries.length){const p=document.createElement('p');p.className='muted';p.textContent=empty;root.append(p);return}const t=document.createElement('table');t.className='plans-table';const head=document.createElement('thead'),tr=document.createElement('tr');for(const v of headers){const th=document.createElement('th');th.textContent=v;tr.append(th)}head.append(tr);t.append(head);const body=document.createElement('tbody');for(const values of entries){const row=document.createElement('tr');for(const v of values){const td=document.createElement('td');td.textContent=v;row.append(td)}body.append(row)}t.append(body);root.append(t)};
  const selectedMonths=new Set(d.r.map(x=>monthKey(x.d)));
  table('yoyUsage',['חודש','קוט״ש השנה','אשתקד','שינוי'],history.yoy.filter(x=>selectedMonths.has(x.month)).map(x=>[x.month,fmt(x.total),fmt(x.previous),(x.pct>=0?'+':'')+oneDecimal(x.pct)+'%']),'נדרשים שני חודשים קלנדריים מלאים מקבילים בקובץ.');
@@ -28,3 +27,35 @@ function drawShift(){
  $('shiftNote').textContent='הועברו '+oneDecimal(a.moved)+' קוט״ש מתוך הצריכה מחוץ לחלון. '+(a.possible?'כדי להשתוות למסלול הקבוע המוביל נדרשת העברה של כ־'+oneDecimal(a.needed)+' קוט״ש.':'גם העברת כל הצריכה לא תשתווה למסלול הקבוע המוביל.')+' החישוב משתמש במודל ההנחה של המסלול. הוא אינו כולל תקרות, ואינו מבטיח שניתן להעביר את הצריכה בפועל.';
 }
 $('shiftPlan').onchange=drawShift;$('shiftKwh').oninput=drawShift;
+
+function drawSeasons(d){
+ const names={winter:'חורף · דצמבר–פברואר',spring:'אביב · מרץ–מאי',summer:'קיץ · יוני–אוגוסט',autumn:'סתיו · ספטמבר–נובמבר'};
+ const last=rows.at(-1).d,month=last.getUTCFullYear()*12+last.getUTCMonth();
+ const bounds=d.period==='year'?{first:month-12,last:month-1}:null;
+ const seasons=seasonalComparison(d.r,d.base/d.total,d.results,planKey(d.best),d.yellowValue,bounds);
+ const root=$('seasonRows');root.replaceChildren();
+ const label=x=>x.p[0]+' · '+x.p[1];
+ for(const s of seasons){
+  const tr=document.createElement('tr');tr.dataset.season=s.key;
+  const cell=t=>{const td=document.createElement('td');td.textContent=t;tr.append(td);return td};
+  const heading=cell(names[s.key]),coverage=document.createElement('small');
+  coverage.textContent=s.expectedDays?s.covered+' מתוך '+s.expectedDays+' ימים מלאים · '+s.months+' מתוך 3 סוגי חודשים':'אין נתונים בתקופה';
+  heading.append(coverage);
+  cell(s.average===null?'—':oneDecimal(s.average)+' קוט״ש');
+  if(!s.best){cell(s.observedDays&&s.total===0?'לא נמדדה צריכה חיובית':'אין בסיס להשוואה');cell('—');cell(s.overall?money(s.overall.s):'—')}
+  else{
+   const winner=cell(s.winners.length>1?'מסלולים בתיקו':label(s.best)),detail=document.createElement('small');
+   detail.textContent=s.complete?'כיסוי מלא לפי מרווח המדידה':'נתונים חלקיים — לא המלצה לעונה שלמה';
+   if(s.winners.length>1)detail.textContent+=' · '+s.winners.map(label).join(', ');
+   winner.append(detail);
+   cell(money(s.best.s));cell(s.overall?money(s.overall.s):'—');
+  }
+  root.append(tr);
+ }
+ const complete=seasons.filter(s=>s.complete&&s.best),different=complete.filter(s=>s.gap>=.005);
+ const summary=$('seasonSummary');
+ if(complete.length!==4)summary.textContent='אין כיסוי מלא של כל ארבע העונות; לא ניתן לקבוע אם ההמלצה יציבה לאורך השנה.';
+ else if(different.length)summary.textContent='המסלול המוביל לכל התקופה אינו המוביל ב־'+different.length+' מתוך 4 עונות. ההמלצה הכוללת מבוססת על סכום החיסכון בכל התקופה, לא על מספר העונות שבהן מסלול מנצח.';
+ else summary.textContent='המסלול המוביל לכל התקופה מוביל או נמצא בתיקו בכל ארבע העונות שנמדדו.';
+ $('seasonOverall').textContent='מסלול מוביל לכל התקופה: '+label(d.best);
+}
