@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 — Seasonal plan comparison
+- Compare selected eligible plans across calendar seasons using the same fee/cap/holiday/offer calculations as the total report.
+- Explicit coverage, missing seasons and ties; no annualization or seasonal switching recommendation.
+- Reconcile season totals to overall totals, including Yellow valuation and introductory offer age.
+
 ## 0.15.1 — Focused pilot intake
 - Hide deferred PDF intake on public deployments; preserve implementation and loopback-only developer opt-in.
 - Two balanced intake choices on desktop and mobile, public-route regression and retained PDF tests.

@@ -61,7 +61,7 @@ test('Sunlight shared components cover input, guide, workspace and analytics',as
  await page.locator('#closeSettings').click();
  await expect(page.locator('#output .recommend')).toHaveCSS('background-color','rgb(255, 250, 233)');
  await page.locator('#openUsage').click();
- await expect(page.locator('#usagePanel .chart-section')).toHaveCount(10);
+ await expect(page.locator('#usagePanel .chart-section')).toHaveCount(11);
  await expect(page.locator('#heat .heatrow span')).toHaveCount(168);
  await expect(page.locator('.heat-legend')).toBeVisible();
  await page.locator('#openRanking').click();
@@ -165,7 +165,7 @@ test('editorial review: tutorial shows one compact step, consumption navigation 
  await expect(page.locator('#guide')).not.toHaveAttribute('open','');
  await page.locator('#homeDemo').click();
  await page.locator('#openUsage').click();
- await expect(page.locator('.analysis-intro a')).toHaveCount(4);
+ await expect(page.locator('.analysis-intro a')).toHaveCount(5);
  await page.locator('.analysis-intro a[href="#usageSimulation"]').click();
  await expect(page.locator('#usageSimulation')).toBeInViewport();
  await page.locator('.headnav a[href="#householdTools"]').click();
@@ -252,4 +252,24 @@ test('public PDF route is unavailable even via direct hash or route selection',a
  await expect(page.locator('#pdfEntry')).toBeHidden();
  await page.locator('[data-intake="manualEntry"]').click();
  await expect(page.locator('#manualForm')).toBeVisible();
+});
+
+test('seasonal comparison distinguishes complete data from partial data',async({page})=>{
+ await page.goto('/#demo-report');
+ await page.locator('#openUsage').click();
+ await page.locator('.analysis-intro a[href="#usageSeasons"]').click();
+ await expect(page.locator('#usageSeasons')).toBeInViewport();
+ await expect(page.locator('#seasonRows tr')).toHaveCount(4);
+ await expect(page.locator('#seasonSummary')).toContainText(/ארבע העונות|4 עונות/);
+ await expect(page.locator('#seasonOverall')).toContainText(await page.locator('#bestName').textContent());
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ await page.locator('#newCheck').click();
+ let csv='קוד ומספר מונה,סוג מונה,תאריך,מועד תחילת הפעימה,צריכה/ייצור בקוט״ש\n';
+ for(let h=0;h<24;h++)for(let m=0;m<60;m+=15)csv+='DEMO,צריכה,01/12/2026,'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+',0.25\n';
+ await page.locator('#file').setInputFiles({name:'one-day.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+ await expect(page.locator('#output')).toBeVisible();
+ await page.locator('#openUsage').click();
+ await expect(page.locator('#seasonSummary')).toContainText('אין כיסוי מלא');
+ await expect(page.locator('[data-season="winter"]')).toContainText('נתונים חלקיים');
+ await expect(page.locator('[data-season="summer"]')).toContainText('אין בסיס להשוואה');
 });

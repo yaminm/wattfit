@@ -470,3 +470,21 @@ html{scroll-behavior:auto}
 .intake-studio .entry-choices[data-columns="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
 .intake-studio .entry-choices>[hidden],.intake-studio #pdfEntry[hidden],.intake-studio [data-help][hidden]{display:none!important}
 @media(max-width:600px){.intake-studio .entry-choices a strong{font-size:13px}.intake-studio .entry-choices a{min-height:72px}}
+
+#usageSeasons{scroll-margin-top:16px}
+.season-overall{font-weight:700;margin:9px 0 5px}
+.season-table{margin-block:10px}
+.season-table td small{display:block;max-width:30ch;line-height:1.5;margin-top:4px}
+.season-table td:nth-last-child(-n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .season-table{display:block}
+ .season-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .season-table tbody{display:block}
+ .season-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 10px;border-bottom:1px solid var(--line);padding:11px 0}
+ .season-table td{display:block;border:0;padding:0;min-width:0!important;white-space:normal!important;font-size:13px}
+ .season-table td:first-child{grid-column:1/-1;font-weight:700}
+ .season-table td:nth-child(3){grid-column:1/-1}
+ .season-table td:nth-child(2):before{content:'צריכה ביום מלא';display:block;font-size:11px;color:var(--muted)}
+ .season-table td:nth-child(4):before{content:'חיסכון במוביל';display:block;font-size:11px;color:var(--muted)}
+ .season-table td:nth-child(5):before{content:'חיסכון במסלול הכולל';display:block;font-size:11px;color:var(--muted)}
+}

@@ -20,5 +20,9 @@
 - No hourly-plan recommendation from aggregate bill data alone. Treat annual extrapolation as an estimate.
 - Resume when real sample bills are available and the core journey has been validated with users.
 
+## Seasonal comparison follow-up
+- 0.16.0: calendar-season breakdown, historical coverage and overall-plan comparison; validate with real representative CSV data and review actual rendered mobile/desktop views before declaring mature.
+- Future: sensitivity to changed seasonal hourly profiles, seasonal switch constraints, DST-aware completeness and change-point detection. No unverified switching advice.
+
 ## Architecture
 Core functions are separated from DOM interaction, but the static browser scripts still share globals. Keep the no-server-data-processing design until a separately reviewed product need requires a backend.

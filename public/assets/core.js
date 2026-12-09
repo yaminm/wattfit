@@ -433,8 +433,8 @@ function customEligible(d,o){
  if(o.start<o.end)return o.days.includes(w)&&m>=o.start&&m<o.end;
  return o.days.includes(w)&&m>=o.start||o.days.includes((w+6)%7)&&m<o.end;
 }
-function customSavings(rows,rate,o){
- const monthly=new Map();let eligible=0;const origin=rows.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity);
+function customSavings(rows,rate,o,origin=rows.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity)){
+ const monthly=new Map();let eligible=0;
  for(const x of rows){const key=monthKey(x.d);if(!monthly.has(key))monthly.set(key,0);
  if(customEligible(x.d,o)){eligible+=x.k;const index=x.d.getUTCFullYear()*12+x.d.getUTCMonth()-origin,pct=o.introMonths!=null&&index>=o.introMonths?o.laterPercent:o.percent;monthly.set(key,monthly.get(key)+x.k*rate*pct/100)}}
  let gross=0;for(const amount of monthly.values())gross+=o.cap===null?amount:Math.min(amount,o.cap);
@@ -537,6 +537,43 @@ function monthlyForecast(records,target,rate){
  if(!matching.length)return null;
  const values=matching.map(([k,r])=>({month:k,kwh:sum(r)})),avg=values.reduce((s,x)=>s+x.kwh,0)/values.length;
  return {kwh:avg,cost:avg*rate,source:values,min:Math.min(...values.map(x=>x.kwh)),max:Math.max(...values.map(x=>x.kwh))};
+}
+
+
+/* Calendar-month grouping is additive: keep monthly caps, fees and introductory
+   offer age intact. Coverage describes observed data, not future confidence. */
+const SEASONS=[
+ {key:'winter',months:[12,1,2]},
+ {key:'spring',months:[3,4,5]},
+ {key:'summer',months:[6,7,8]},
+ {key:'autumn',months:[9,10,11]}
+];
+function seasonKey(d){return SEASONS.find(s=>s.months.includes(d.getUTCMonth()+1)).key}
+function yellowSavings(records,rate,value){
+ const months=new Map();
+ for(const x of records){const k=monthKey(x.d);months.set(k,(months.get(k)||0)+x.k)}
+ return [...months.values()].reduce((s,k)=>s+Math.min(tariffCatalog.points.monthlyCap,k*rate*tariffCatalog.points.percent/100)*value,0)-months.size*tariffCatalog.points.monthlyFee;
+}
+function seasonalComparison(records,rate,candidates,overallKey,yellowValue=0,bounds=null){
+ if(!records.length)return [];
+ const origin=records.reduce((min,x)=>Math.min(min,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),Infinity);
+ const last=records.reduce((max,x)=>Math.max(max,x.d.getUTCFullYear()*12+x.d.getUTCMonth()),-Infinity);
+ const firstMonth=bounds?.first??origin,lastMonth=bounds?.last??last;
+ const buckets=new Map(SEASONS.map(s=>[s.key,{key:s.key,records:[],expectedDays:0,monthTypes:new Set()}]));
+ for(let m=firstMonth;m<=lastMonth;m++){
+  const date=new Date(Date.UTC(Math.floor(m/12),m%12,1)),bucket=buckets.get(seasonKey(date));
+  bucket.expectedDays+=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,0)).getUTCDate();
+  bucket.monthTypes.add(date.getUTCMonth()+1);
+ }
+ for(const r of records)buckets.get(seasonKey(r.d)).records.push(r);
+ return [...buckets.values()].map(b=>{
+  const r=b.records,usage=detailedUsage(r),total=sum(r);
+  const covered=usage.fullDays,complete=b.monthTypes.size===3&&b.expectedDays>0&&covered===b.expectedDays;
+  const ranked=r.length&&total>0?candidates.map(x=>({key:planKey(x),p:x.p,s:x.custom?customSavings(r,rate,x.custom,origin).s:x.y?yellowSavings(r,rate,yellowValue):catalogSavings(r,rate,x.p).s})).sort((a,b)=>b.s-a.s):[];
+  const best=ranked[0]||null,overall=ranked.find(x=>x.key===overallKey)||null;
+  const winners=best?ranked.filter(x=>Math.abs(x.s-best.s)<0.005):[];
+  return {key:b.key,expectedDays:b.expectedDays,covered,observedDays:usage.observedDays,months:b.monthTypes.size,complete,total,average:usage.seasons[0]?.average??null,ranked,best,overall,winners,gap:best&&overall?Math.max(0,best.s-overall.s):null};
+ });
 }
 
 /* Position-aware PDF text candidates, never infer amounts from account IDs or totals. */
