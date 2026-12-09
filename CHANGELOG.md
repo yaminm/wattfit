@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1 — Focused pilot intake
+- Hide deferred PDF intake on public deployments; preserve implementation and loopback-only developer opt-in.
+- Two balanced intake choices on desktop and mobile, public-route regression and retained PDF tests.
+- Remove PDF real-bill validation from core pilot release gate.
+
 ## 0.15.0 — Pilot hardening
 - Reconcile security headers and Hebrew PDF extraction with current UI; reject ambiguous PDF amounts, require confirmation.
 - Local development uses production security headers for browser regression.

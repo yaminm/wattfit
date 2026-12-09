@@ -1,5 +1,8 @@
 
+// Deferred feature: only explicit loopback development sessions may enable PDF.
+const PDF_INTAKE_ENABLED=['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('devPdf')==='1';
 (function(){
+ if(!PDF_INTAKE_ENABLED)return;
  let generation=0;
  const keys=['Kwh','Days','Charge','Discount'];
  const clear=()=>{generation++;$('billPdf').value='';$('pdfFileName').textContent='PDF עם טקסט, עד 10MB';$('pdfStatus').textContent='';$('pdfConfirm').hidden=true;$('pdfConfirmed').checked=false;for(const k of keys){$('pdf'+k).value='';$('pdf'+k+'Hint').textContent=''}sync()};

@@ -37,7 +37,7 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
  await page.evaluate(()=>document.fonts.ready);
  expect(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Heebo')&&f.status==='loaded'))).toBeTruthy();
  await expect(page.locator('.home-art svg')).toBeVisible();
- await expect(page.locator('.entry-choices .entry-icon')).toHaveCount(3);
+ await expect(page.locator('.entry-choices .entry-icon:visible')).toHaveCount(2);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.locator('#homeDemo').click();
  await expect(page.locator('#overviewChart .overview-column')).toHaveCount(24);
@@ -46,9 +46,8 @@ test('local typography and illustrated entry fit the viewport',async({page})=>{
 
 test('Sunlight shared components cover input, guide, workspace and analytics',async({page})=>{
  await page.goto('/');
- await page.locator('[data-intake="pdfEntry"]').click();
- await expect(page.locator('#pdfPick')).toBeVisible();
- await page.locator('[data-intake="upload"]').click();
+ await expect(page.locator('[data-intake="pdfEntry"]')).toBeHidden();
+ await expect(page.locator('#upload')).toBeVisible();
  await page.locator('#guide>summary').click();
  await expect(page.locator('#guideNext')).toBeVisible();
  await page.locator('#guideNext').click();
@@ -87,7 +86,7 @@ test('expanded report layout shows original illustration, real net figures and l
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 });
 
-test('intake is one aligned surface with exclusive routes and Hebrew PDF action',async({page})=>{
+test('public intake is one aligned surface with two exclusive routes',async({page})=>{
  await page.goto('/');
  await expect(page.locator('#upload')).toBeVisible();
  await expect(page.locator('#manualEntry')).toBeHidden();
@@ -97,10 +96,10 @@ test('intake is one aligned surface with exclusive routes and Hebrew PDF action'
  await expect(page.locator('[data-help="manualEntry"]')).toBeVisible();
  const form=await page.locator('#manualForm').boundingBox(),panel=await page.locator('.intake-main').boundingBox();
  expect(Math.abs(form.width-panel.width)).toBeLessThan(3);
- await page.locator('[data-intake="pdfEntry"]').click();
- await expect(page.locator('#pdfPick')).toHaveText('בחירת חשבונית');
+ await page.locator('[data-intake="upload"]').click();
+ await expect(page.locator('#upload')).toBeVisible();
  await expect(page.locator('#manualEntry')).toBeHidden();
- await expect(page.locator('[data-help="pdfEntry"]')).toBeVisible();
+ await expect(page.locator('[data-help="pdfEntry"]')).toBeHidden();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.goto('/#manualEntry');
  await expect(page.locator('#manualForm')).toBeVisible();
@@ -201,7 +200,7 @@ test('compact mobile intake keeps source choices reachable and fields comfortabl
   const nav=page.locator('.entry-choices');
   await nav.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
   const geometry=await nav.evaluate(el=>{const a=el.querySelector('[data-intake="upload"]').getBoundingClientRect(),b=el.querySelector('[data-intake="manualEntry"]').getBoundingClientRect();return {difference:Math.abs(a.top-b.top),height:a.height,columns:getComputedStyle(el).gridTemplateColumns.split(' ').length}});
-  expect(geometry.columns).toBe(3);
+  expect(geometry.columns).toBe(2);
   expect(geometry.difference).toBeLessThan(2);
   expect(geometry.height).toBeGreaterThanOrEqual(44);
   await page.locator('[data-intake="manualEntry"]').click();
@@ -209,9 +208,7 @@ test('compact mobile intake keeps source choices reachable and fields comfortabl
   await expect(page.locator('#manualKwh')).toHaveCSS('font-size','16px');
   expect((await nav.boundingBox()).y).toBeGreaterThanOrEqual(-2);
   await page.locator('#manualKwh').fill('900');
-  await page.locator('[data-intake="pdfEntry"]').click();
-  await expect(page.locator('#pdfPick')).toBeVisible();
-  expect((await page.locator('#pdfPick').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await expect(page.locator('#pdfPick')).toBeHidden();
   await page.locator('[data-intake="upload"]').click();
   await expect(page.locator('#quickIEC')).toBeVisible();
   expect((await page.locator('#quickIEC').boundingBox()).height).toBeGreaterThanOrEqual(44);
@@ -244,4 +241,15 @@ test('homepage hero is single-column on phones and tablets, two columns on deskt
   await page.locator('#homeConsumption').fill('1200');
   await expect(page.locator('#homeSaving')).not.toHaveText(before);
  }
+});
+
+test('public PDF route is unavailable even via direct hash or route selection',async({page})=>{
+ await page.goto('/#pdfEntry');
+ await expect(page.locator('#upload')).toBeVisible();
+ await expect(page.locator('#pdfEntry')).toBeHidden();
+ await expect(page.locator('.entry-choices a:visible')).toHaveCount(2);
+ await page.evaluate(()=>window.selectIntake('pdfEntry'));
+ await expect(page.locator('#pdfEntry')).toBeHidden();
+ await page.locator('[data-intake="manualEntry"]').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
 });

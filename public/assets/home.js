@@ -15,7 +15,10 @@
  slider.addEventListener('input',update);update();
  for(const name of new Set(plans.map(p=>p[0]))){const el=document.createElement('span');el.textContent=name;by('homeProviders').append(el)}
  
- const routes=['upload','pdfEntry','manualEntry'];
+ const routes=PDF_INTAKE_ENABLED?['upload','pdfEntry','manualEntry']:['upload','manualEntry'];
+ const pdfChoice=document.querySelector('[data-intake="pdfEntry"]');
+ pdfChoice.hidden=!PDF_INTAKE_ENABLED;
+ document.querySelector('.entry-choices').dataset.columns=String(routes.length);
  function selectIntake(id,scroll=false){
   if(!routes.includes(id))return;
   for(const route of routes){const panel=by(route);panel.hidden=route!==id;if(panel.tagName==='DETAILS')panel.open=route===id}
@@ -34,7 +37,7 @@
  }
  window.selectIntake=selectIntake;
  document.querySelectorAll('[data-intake],[data-intake-link]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();selectIntake(a.dataset.intake||a.dataset.intakeLink,a.dataset.intake?'choice':true)}));
- const fromHash=()=>{const id=location.hash.slice(1);if(routes.includes(id))selectIntake(id);else if(id==='guide')selectIntake('upload')};
+ const fromHash=()=>{const id=location.hash.slice(1);if(routes.includes(id))selectIntake(id);else if(id==='guide'||id==='pdfEntry')selectIntake('upload')};
  window.addEventListener('hashchange',fromHash);selectIntake('upload');fromHash();
  document.querySelectorAll('a[href="#guide"]').forEach(a=>a.addEventListener('click',()=>selectIntake('upload')));
  for(const id of ['guideNext','skipGuide'])by(id).addEventListener('click',()=>{if(!by('guide').open)selectIntake('upload')});
