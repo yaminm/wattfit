@@ -458,3 +458,5 @@ main:has(#output:not([hidden])) #reportSettings #prefs>.advanced{grid-column:1/-
  .site-header .brand{font-size:22px}
  .headnav{max-width:160px;gap:4px 7px}
 }
+
+#method #privacy{margin:18px 0 5px;font-size:16px}#method p{max-width:85ch}

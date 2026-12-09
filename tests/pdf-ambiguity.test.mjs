@@ -1,0 +1,2 @@
+import {readFileSync} from 'node:fs';import assert from 'node:assert/strict';import {test} from 'node:test';const core=readFileSync(new URL('../public/assets/core.js',import.meta.url),'utf8');
+new Function('assert','test',core+`\ntest('ambiguous PDF amounts are not guessed',()=>{const items=[{text:'חיוב בגין צריכת חשמל',x:500},{text:'100',x:350},{text:'999',x:150}];assert.equal(pdfBillHints([[{items,text:items.map(i=>i.text).join(' ')}]]).charge,null)});`)(assert,test);

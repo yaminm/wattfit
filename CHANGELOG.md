@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 — Pilot hardening
+- Reconcile security headers and Hebrew PDF extraction with current UI; reject ambiguous PDF amounts, require confirmation.
+- Local development uses production security headers for browser regression.
+- Add canonical metadata, robots, sitemap, favicon and privacy disclosure.
+- Add pilot checklist and browser tests. No tariff changes.
+
 ## 0.14.8 — Fix mobile homepage grid
 - Fix a later brand CSS rule that overrides the single-column responsive homepage grid. Stack hero and estimator at widths up to 900px.
 - Keep the savings amount and currency together, preserve useful slider width, and reduce mobile spacing.
