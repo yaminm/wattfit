@@ -41,3 +41,30 @@ test('synthetic meter CSV, usage and personal offer lifecycle',async({page})=>{
  await expect(page.locator('#output')).toBeHidden();
  expect(errors).toEqual([]);
 });
+
+test('wrong file types show actionable recovery and a valid CSV can be retried',async({page})=>{
+ await page.goto('/#upload');
+ const input=page.locator('#file');
+ await input.setInputFiles({name:'bill.jpg',mimeType:'image/jpeg',buffer:Buffer.from([255,216,255,217])});
+ await expect(page.locator('#status')).toContainText('זה לא קובץ נתוני מונה');
+ await expect(page.locator('#importRecovery')).toBeVisible();
+ await expect(page.locator('#mapping')).toBeHidden();
+ await expect(page.locator('#output')).toBeHidden();
+ await page.locator('#importRecovery a[href="#manualEntry"]').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
+ await page.locator('[data-intake="upload"]').click();
+ await input.setInputFiles({name:'bill.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')});
+ await expect(page.locator('#status')).toContainText('זה לא קובץ נתוני מונה');
+ await input.setInputFiles({name:'renamed.csv',mimeType:'text/csv',buffer:Buffer.from('%PDF-1.4')});
+ await expect(page.locator('#status')).toContainText('אינו קובץ נתוני צריכה תקין');
+ await input.setInputFiles({name:'bad.csv',mimeType:'text/csv',buffer:Buffer.from('"unterminated')});
+ await expect(page.locator('#status')).toContainText('לא הצלחנו לקרוא');
+ let csv='קוד ומספר מונה,סוג מונה,תאריך,מועד תחילת הפעימה,צריכה/ייצור בקוט״ש\n';
+ for(let h=0;h<24;h++)for(let m=0;m<60;m+=15)csv+='DEMO,צריכה,01/12/2026,'+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+',0.25\n';
+ await input.setInputFiles({name:'meter.CSV',mimeType:'application/octet-stream',buffer:Buffer.from(csv)});
+ await expect(page.locator('#output')).toBeVisible();
+ await expect(page.locator('#importRecovery')).toBeHidden();
+ await expect(page.locator('#total')).toContainText('24');
+ await page.locator('#newCheck').click();
+ await expect(page.locator('#importRecovery')).toBeHidden();
+});

@@ -29,6 +29,7 @@
 - Response: acquisition-first steps in plain language, explicit IEC Excel/CSV terminology, official link, direct upload bypass and illustrated fallback.
 - Acceptance: observe at least 3 new users on their own devices requesting the file, finding the email and importing it without verbal instructions; record friction and waiting separately, no personal data. Authenticated IEC screens were not re-verified in this change.
 - Follow-up 0.16.2: explain what the file contains and why it matters before requesting it. Check whether first-time users can explain the difference between a bill and meter readings in their own words.
+- Follow-up 0.16.3: a pilot user selected a JPG screenshot of a bill in the meter upload. Explicitly distinguish bill from meter file before upload; reject unsupported file types before parsing, show actionable recovery and test retry. Record whether users choose the correct input without help.
 - Factory lesson: prerequisites are part of the product journey. A visible help link is not proof of task completion. Evaluate external-service handoffs with representative users.
 
 ## Architecture

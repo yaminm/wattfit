@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.3 — Wrong-file recovery
+- Explain that a bill, screenshot and meter CSV are different inputs; provide manual alternative before selection.
+- Validate filename/type and common binary signatures before parsing; give actionable messages instead of parser errors, preserve retry and reset behavior.
+- Add browser regression for JPG, PDF, renamed PDF, malformed CSV and valid retry.
+
 ## 0.16.2 — Explain the meter file before requesting it
 - Explain the difference between monthly billing totals and time-stamped meter data, with a day/evening example and local privacy reassurance.
 - Place the explanation before acquisition steps; remove redundant sidebar wording and test content/order.
