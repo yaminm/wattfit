@@ -20,7 +20,8 @@ test('visual review captures public synthetic screens and checks horizontal over
  await page.locator('[data-intake="manualEntry"]').click();
  await capture('manual','#intakeStudio');
  await page.locator('[data-intake="upload"]').click();
- await capture('csv','#intakeStudio');
+ await capture('csv','#getMeterFile');
+ await capture('upload','#dropzone');
  await page.locator('#guide>summary').click();
  await capture('guide','#guide');
  await page.locator('#guide>summary').click();

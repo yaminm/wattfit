@@ -488,3 +488,16 @@ html{scroll-behavior:auto}
  .season-table td:nth-child(4):before{content:'חיסכון במוביל';display:block;font-size:11px;color:var(--muted)}
  .season-table td:nth-child(5):before{content:'חיסכון במסלול הכולל';display:block;font-size:11px;color:var(--muted)}
 }
+
+/* Acquisition-first flow: exact labels, one external action, visible return path. */
+.intake-studio .get-meter-file{margin:0 0 18px;padding:0 0 16px;border-top:0;border-bottom:1px solid var(--line)}
+.meter-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.meter-heading a,.meter-return,#quickGuide{font-size:13px;color:var(--accent);text-underline-offset:3px}
+.meter-steps{list-style:none;counter-reset:meter-step;padding:0;margin:12px 0;display:grid;gap:13px}
+.meter-steps li{counter-increment:meter-step;display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:start}
+.meter-steps li::before{content:counter(meter-step);background:var(--accent-pale);color:var(--accent);border-radius:50%;display:grid;place-items:center;width:26px;height:26px;font-size:14px;font-weight:700}
+.meter-steps strong{font-size:15px;line-height:1.5}
+.meter-steps p{font-size:13px;line-height:1.65;margin:3px 0 6px;color:var(--muted)}
+.meter-steps .button{white-space:normal;text-align:center;min-height:44px;max-width:100%;font-size:13px}
+#dropzone{scroll-margin-top:16px}
+@media(max-width:600px){.meter-steps{gap:12px}.meter-steps p{font-size:14px}.meter-steps .button{width:100%;min-height:48px}.meter-heading a,.meter-return,#quickGuide{display:inline-flex;align-items:center;min-height:44px}.meter-heading{gap:0 8px}}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.1 — Acquisition-first onboarding
+- Real pilot feedback: a first-time user could not understand how to obtain the meter file. Put the acquisition steps before upload; explain the IEC Excel wording, email and return path in plain language.
+- Preserve a direct upload shortcut and illustrated guide; no external login automation or data collection.
+- Add onboarding navigation and screenshot coverage. Re-test with first-time users without assistance.
+
 ## 0.16.0 — Seasonal plan comparison
 - Compare selected eligible plans across calendar seasons using the same fee/cap/holiday/offer calculations as the total report.
 - Explicit coverage, missing seasons and ties; no annualization or seasonal switching recommendation.

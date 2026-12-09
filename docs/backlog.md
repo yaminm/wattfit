@@ -24,5 +24,11 @@
 - 0.16.0: calendar-season breakdown, historical coverage and overall-plan comparison; validate with real representative CSV data and review actual rendered mobile/desktop views before declaring mature.
 - Future: sensitivity to changed seasonal hourly profiles, seasonal switch constraints, DST-aware completeness and change-point detection. No unverified switching advice.
 
+## Pilot learning: meter file acquisition
+- 2026-12-09: first-time user reported that obtaining the file was unclear and asked for a call. Exact point of confusion not yet observed; public site was 0.14.8 at follow-up.
+- Response: acquisition-first steps in plain language, explicit IEC Excel/CSV terminology, official link, direct upload bypass and illustrated fallback.
+- Acceptance: observe at least 3 new users on their own devices requesting the file, finding the email and importing it without verbal instructions; record friction and waiting separately, no personal data. Authenticated IEC screens were not re-verified in this change.
+- Factory lesson: prerequisites are part of the product journey. A visible help link is not proof of task completion. Evaluate external-service handoffs with representative users.
+
 ## Architecture
 Core functions are separated from DOM interaction, but the static browser scripts still share globals. Keep the no-server-data-processing design until a separately reviewed product need requires a backend.

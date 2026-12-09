@@ -180,7 +180,12 @@ test('meter file acquisition is adjacent to upload and supports no-file paths',a
  await expect(page.locator('#quickIEC')).toHaveAttribute('href','https://www.iec.co.il/consumption-info-menu/remote-reading-info');
  await expect(page.locator('#quickIEC')).toHaveAttribute('target','_blank');
  const upload=await page.locator('#dropzone').boundingBox(), help=await shortcut.boundingBox();
- expect(help.y-(upload.y+upload.height)).toBeLessThan(60);
+ expect(help.y+help.height).toBeLessThan(upload.y);
+ await expect(shortcut.locator('ol li')).toHaveCount(3);
+ await expect(shortcut).toContainText('קובץ אקסל');
+ await expect(shortcut).toContainText('למייל שלך');
+ await page.locator('#alreadyHaveMeter').click();
+ await expect(page.locator('#dropzone')).toBeInViewport();
  await page.locator('#quickGuide').click();
  await expect(page.locator('#guide')).toHaveAttribute('open','');
  await expect(page.locator('.gslide:visible')).toHaveCount(1);
