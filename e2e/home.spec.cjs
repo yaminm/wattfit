@@ -200,9 +200,10 @@ test('compact mobile intake keeps source choices reachable and fields comfortabl
   await page.evaluate(()=>document.fonts.ready);
   const nav=page.locator('.entry-choices');
   await nav.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
-  const first=await page.locator('[data-intake="upload"]').boundingBox(),last=await page.locator('[data-intake="manualEntry"]').boundingBox();
-  expect(Math.abs(first.y-last.y)).toBeLessThan(2);
-  expect(first.height).toBeGreaterThanOrEqual(44);
+  const geometry=await nav.evaluate(el=>{const a=el.querySelector('[data-intake="upload"]').getBoundingClientRect(),b=el.querySelector('[data-intake="manualEntry"]').getBoundingClientRect();return {difference:Math.abs(a.top-b.top),height:a.height,columns:getComputedStyle(el).gridTemplateColumns.split(' ').length}});
+  expect(geometry.columns).toBe(3);
+  expect(geometry.difference).toBeLessThan(2);
+  expect(geometry.height).toBeGreaterThanOrEqual(44);
   await page.locator('[data-intake="manualEntry"]').click();
   await expect(page.locator('#manualForm')).toBeVisible();
   await expect(page.locator('#manualKwh')).toHaveCSS('font-size','16px');

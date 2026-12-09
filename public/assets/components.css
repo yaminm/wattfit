@@ -460,3 +460,7 @@ main:has(#output:not([hidden])) #reportSettings #prefs>.advanced{grid-column:1/-
 }
 
 #method #privacy{margin:18px 0 5px;font-size:16px}#method p{max-width:85ch}
+
+/* Fragment navigation must not compete with scripted scroll or focus. */
+html{scroll-behavior:auto}
+@media(max-width:600px){.intake-studio .entry-choices{align-items:stretch;grid-auto-rows:1fr}}
