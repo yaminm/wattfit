@@ -86,7 +86,7 @@ input[type=checkbox]{accent-color:var(--accent)}
 .linkbutton,.headnav a:hover{color:var(--accent)}
 @media(max-width:780px){
  main{padding-inline:16px}.site-header{height:66px}.brand{font-size:24px;gap:6px}.brandmark{width:36px;height:36px}.brandmark svg{width:25px;height:25px}.brand small{font-size:9px}
- .headnav{font-size:12px;gap:11px}.product-home{padding:27px 0 22px;gap:20px}.product-home h1{font-size:clamp(37px,10vw,55px);line-height:1.15;letter-spacing:-.05em}
+ .headnav{font-size:12px;gap:11px}.product-home{grid-template-columns:minmax(0,1fr);align-items:start;padding:27px 0 22px;gap:20px}.product-home h1{font-size:clamp(37px,10vw,55px);line-height:1.15;letter-spacing:-.05em}
  .home-lead{font-size:16px;line-height:1.65}.home-cta{margin-top:17px;gap:14px}.home-cta .button{min-height:46px}
  .home-art{max-width:300px;margin:10px auto 0}.home-estimate{padding:19px 20px 16px;box-shadow:3px 3px 0 #e9e0ca;margin-inline-end:3px}
  .estimate-heading h2{font-size:24px}.estimate-value>strong{font-size:49px}.provider-line{gap:10px;padding:14px 0}.provider-line>div{gap:7px 13px}.provider-line span{font-size:14px}
@@ -94,3 +94,29 @@ input[type=checkbox]{accent-color:var(--accent)}
  .home-benefits{gap:15px}.home-benefits h3{font-size:16px}.home-benefits p{font-size:13px}
 }
 @media(max-width:390px){.headnav{gap:8px;font-size:11px}.brand small{display:none}.home-cta{gap:9px}.home-cta .button{padding-inline:11px}.home-art{max-width:255px}.estimate-heading small{font-size:10px}}
+
+/* The hero must never squeeze the estimate into a narrow second column. */
+.home-copy{min-width:0}
+.estimate-value>strong{white-space:nowrap}
+.estimate-bars b{white-space:nowrap}
+@media(max-width:900px){
+ .product-home{grid-template-columns:minmax(0,1fr);align-items:start}
+ .home-estimate{width:100%;max-width:100%;justify-self:stretch;box-sizing:border-box;margin-inline:0}
+ .home-copy{width:100%}
+ .home-art{max-width:280px}
+}
+@media(max-width:600px){
+ .product-home{padding:22px 0 18px;gap:16px}
+ .product-home h1{font-size:clamp(34px,10vw,48px);letter-spacing:-.04em;line-height:1.16}
+ .home-lead{font-size:16px;max-width:100%}
+ .home-cta{align-items:flex-start;gap:10px}
+ .home-cta .button{min-height:48px}
+ .home-cta .home-demo{min-height:44px}
+ .home-art{max-width:235px;margin:6px auto 0}
+ .home-estimate{padding:17px 16px;box-shadow:2px 2px 0 #e9e0ca}
+ .estimate-input{gap:10px}
+ .estimate-input input{width:0;flex:1 1 0;min-width:0;min-height:36px}
+ .estimate-value>strong{font-size:clamp(38px,12vw,49px)}
+ .estimate-bars>div:not(.estimate-track){gap:8px}
+ .estimate-action{min-height:44px}
+}

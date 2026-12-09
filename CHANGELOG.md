@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.14.8 — Fix mobile homepage grid
+- Fix a later brand CSS rule that overrides the single-column responsive homepage grid. Stack hero and estimator at widths up to 900px.
+- Keep the savings amount and currency together, preserve useful slider width, and reduce mobile spacing.
+- Add actual geometry regression checks at phone, tablet and desktop widths.
+
+## 0.14.7 — Compact mobile intake
+- Three compact touch-friendly source choices on narrow screens, stable selection navigation, larger input typography and upload/help targets.
+- Browser regression at 320px and 390px. No tariff or privacy changes.
+
+## 0.14.6 — Direct meter-file acquisition
+- Provide an explicit no-file path directly below the CSV input, with the existing IEC consumption deep link, guide, concise email instructions and manual fallback.
+- Remove the duplicate acquisition CTA from the explanatory sidebar. Close the guide when switching to manual or PDF intake.
+- Browser regression checks for link placement, guide opening and fallback.
+
+## 0.14.5 — Editorial usability pass
+- Compact tutorial with named steps, one active slide, aligned instructions and illustration, stable navigation above changing content.
+- Results-first settings and controlled scroll navigation, flatter consumption layout with contextual section links, clearer provider conditions links and direct access to calculators.
+- Remove repetitive introductory blocks, retain all financial assumptions and input flows. Browser checks cover guide height, tab navigation, settings recovery and tools.
+
+## 0.14.4 — Result-first report
+- Move comparison settings below the recommendation, collapsed by default, with a concise current selection summary and direct current-plan edit action.
+- Preserve editable controls when validation fails while hiding stale calculations.
+- Add responsive browser coverage for ordering, editing and recovery.
+
+## 0.14.3 — Stable report navigation
+- Preserve viewport position when switching report panels; unify overview shortcut navigation and prevent browser scroll anchoring while viewing the report.
+- Add desktop/mobile tests for actual scroll position across all three tabs and both shortcuts.
+
+
 ## 0.14.2 — Unified data entry
 - One aligned input surface with mutually exclusive source choices, contextual guidance and responsive layout.
 - Hebrew PDF picker and filename, grouped manual fields and full-width form.

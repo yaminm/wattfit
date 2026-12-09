@@ -11,7 +11,7 @@ function drawInsights(){
  usageMetric(summary,'צריכת שישי–שבת',Math.round(u.weekendShare*100)+'%');
  const metrics=$('usageMetrics');metrics.replaceChildren();
  usageMetric(metrics,'סה״כ צריכה',fmt(u.total)+' קוט״ש',u.days.size+' ימים עם נתונים');
- usageMetric(metrics,'ממוצע יומי',oneDecimal(u.averageDay)+' קוט״ש',money(u.averageDay*(data.base/data.total))+' ליום לפני הנחה');
+ usageMetric(metrics,'ממוצע יומי',oneDecimal(u.averageDay)+' קוט״ש',money(u.averageDay*(data.base/data.total))+' ליום לפני הנחה · ימים עם נתונים');
  usageMetric(metrics,'ממוצע חודשי',fmt(u.averageMonth)+' קוט״ש','חודשים עם נתונים, כולל חלקיים');
  usageMetric(metrics,'יום שיא',oneDecimal(u.peakDay[1])+' קוט״ש',u.peakDay[0]);
  usageMetric(metrics,'חודש שיא',fmt(u.peakMonth[1])+' קוט״ש',u.peakMonth[0]);

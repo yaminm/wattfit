@@ -51,12 +51,15 @@ test('Sunlight shared components cover input, guide, workspace and analytics',as
  await page.locator('[data-intake="upload"]').click();
  await page.locator('#guide>summary').click();
  await expect(page.locator('#guideNext')).toBeVisible();
- const height=(await page.locator('#guideSlides').boundingBox()).height;
  await page.locator('#guideNext').click();
- expect(Math.abs((await page.locator('#guideSlides').boundingBox()).height-height)).toBeLessThan(2);
+ await expect(page.locator('.gslide:visible')).toHaveCount(1);
+ await expect(page.locator('#stepCount')).toHaveText('שלב 2 מתוך 5');
  await page.locator('#guide>summary').click();
  await page.locator('#homeDemo').click();
+ await expect(page.locator('#reportSettings')).not.toHaveAttribute('open','');
+ await page.locator('#reportSettings>summary').click();
  await expect(page.locator('#prefs')).toBeVisible();
+ await page.locator('#closeSettings').click();
  await expect(page.locator('#output .recommend')).toHaveCSS('background-color','rgb(255, 250, 233)');
  await page.locator('#openUsage').click();
  await expect(page.locator('#usagePanel .chart-section')).toHaveCount(10);
@@ -101,4 +104,143 @@ test('intake is one aligned surface with exclusive routes and Hebrew PDF action'
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  await page.goto('/#manualEntry');
  await expect(page.locator('#manualForm')).toBeVisible();
+});
+
+test('report tab switches retain the navigation viewport position',async({page})=>{
+ await page.goto('/#demo-report');
+ await expect(page.locator('#output')).toBeVisible();
+ await page.evaluate(()=>document.fonts.ready);
+ const nav=page.locator('.result-tabs');
+ for(const id of ['usagePanel','retentionPanel','compare','usagePanel','compare']){
+  await nav.evaluate(el=>window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-90,behavior:'instant'}));
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const before=(await nav.boundingBox()).y;
+  await page.locator('[data-panel="'+id+'"]').click();
+  await expect(page.locator('#'+id)).toBeVisible();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const after=(await nav.boundingBox()).y;
+  expect(Math.abs(after-before)).toBeLessThan(16);
+  expect(after).toBeGreaterThanOrEqual(0);
+ }
+ for(const [button,panel] of [['#openUsage','usagePanel'],['#openRanking','compare']]){
+  await page.locator(button).click();
+  await expect(page.locator('#'+panel)).toBeVisible();
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  expect(Math.abs((await nav.boundingBox()).y-16)).toBeLessThan(3);
+ }
+});
+
+test('report starts with results, optional settings remain accessible after validation errors',async({page})=>{
+ await page.goto('/#demo-report');
+ await expect(page.locator('#output')).toBeVisible();
+ await expect(page.locator('#prefs')).toBeHidden();
+ const rec=page.locator('.recommend'),settings=page.locator('#reportSettings');
+ expect((await rec.boundingBox()).y<(await settings.boundingBox()).y).toBeTruthy();
+ await page.locator('#editCurrentPlan').click();
+ await expect(page.locator('#currentPlan')).toBeFocused();
+ await page.locator('#currentPlan').selectOption('none');
+ await expect(page.locator('#extra')).not.toHaveText('—');
+ await settings.locator('.advanced>summary').click();
+ await page.locator('#rate').fill('0');
+ await page.locator('#rate').dispatchEvent('change');
+ await expect(page.locator('#prefsError')).toBeVisible();
+ await expect(rec).toBeHidden();
+ await expect(page.locator('#rate')).toBeVisible();
+ await page.locator('#rate').fill('0.6352');
+ await page.locator('#rate').dispatchEvent('change');
+ await expect(rec).toBeVisible();
+ await expect(page.locator('#prefsError')).toBeHidden();
+ await page.locator('#closeSettings').click();
+ await expect(page.locator('#prefs')).toBeHidden();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('editorial review: tutorial shows one compact step, consumption navigation and tool links work',async({page})=>{
+ await page.goto('/#guide');
+ await page.evaluate(()=>document.fonts.ready);
+ await expect(page.locator('.gslide:visible')).toHaveCount(1);
+ const current=page.locator('.gslide:visible');
+ expect(Math.abs((await current.boundingBox()).height-(await page.locator('#guideSlides').boundingBox()).height)).toBeLessThan(3);
+ for(let step=1;step<=5;step++){await page.locator('#guideDots button').nth(step-1).click();await expect(page.locator('.gslide:visible')).toHaveCount(1);await expect(page.locator('#stepCount')).toHaveText('שלב '+step+' מתוך 5')}
+ await page.locator('#guideNext').click();
+ await expect(page.locator('#guide')).not.toHaveAttribute('open','');
+ await page.locator('#homeDemo').click();
+ await page.locator('#openUsage').click();
+ await expect(page.locator('.analysis-intro a')).toHaveCount(4);
+ await page.locator('.analysis-intro a[href="#usageSimulation"]').click();
+ await expect(page.locator('#usageSimulation')).toBeInViewport();
+ await page.locator('.headnav a[href="#householdTools"]').click();
+ await expect(page.locator('#householdTools')).toHaveAttribute('open','');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('meter file acquisition is adjacent to upload and supports no-file paths',async({page})=>{
+ await page.goto('/#upload');
+ const shortcut=page.locator('#getMeterFile');
+ await expect(shortcut).toBeVisible();
+ await expect(page.locator('#quickIEC')).toHaveAttribute('href','https://www.iec.co.il/consumption-info-menu/remote-reading-info');
+ await expect(page.locator('#quickIEC')).toHaveAttribute('target','_blank');
+ const upload=await page.locator('#dropzone').boundingBox(), help=await shortcut.boundingBox();
+ expect(help.y-(upload.y+upload.height)).toBeLessThan(60);
+ await page.locator('#quickGuide').click();
+ await expect(page.locator('#guide')).toHaveAttribute('open','');
+ await expect(page.locator('.gslide:visible')).toHaveCount(1);
+ await page.locator('.meter-fallback').click();
+ await expect(page.locator('#manualForm')).toBeVisible();
+ await expect(shortcut).toBeHidden();
+ await expect(page.locator('#guide')).not.toHaveAttribute('open','');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});
+
+test('compact mobile intake keeps source choices reachable and fields comfortable',async({page},testInfo)=>{
+ test.skip(testInfo.project.name!=='mobile','mobile-specific layout');
+ for(const width of [320,390]){
+  await page.setViewportSize({width,height:800});
+  await page.goto('/#upload');
+  await page.evaluate(()=>document.fonts.ready);
+  const nav=page.locator('.entry-choices');
+  await nav.evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+  const first=await page.locator('[data-intake="upload"]').boundingBox(),last=await page.locator('[data-intake="manualEntry"]').boundingBox();
+  expect(Math.abs(first.y-last.y)).toBeLessThan(2);
+  expect(first.height).toBeGreaterThanOrEqual(44);
+  await page.locator('[data-intake="manualEntry"]').click();
+  await expect(page.locator('#manualForm')).toBeVisible();
+  await expect(page.locator('#manualKwh')).toHaveCSS('font-size','16px');
+  expect((await nav.boundingBox()).y).toBeGreaterThanOrEqual(-2);
+  await page.locator('#manualKwh').fill('900');
+  await page.locator('[data-intake="pdfEntry"]').click();
+  await expect(page.locator('#pdfPick')).toBeVisible();
+  expect((await page.locator('#pdfPick').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await page.locator('[data-intake="upload"]').click();
+  await expect(page.locator('#quickIEC')).toBeVisible();
+  expect((await page.locator('#quickIEC').boundingBox()).height).toBeGreaterThanOrEqual(44);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+});
+
+test('homepage hero is single-column on phones and tablets, two columns on desktop',async({page},testInfo)=>{
+ const widths=testInfo.project.name==='mobile'?[320,360,390,430,600,780,900]:[901,1280];
+ for(const width of widths){
+  await page.setViewportSize({width,height:850});
+  await page.goto('/');
+  await page.evaluate(()=>document.fonts.ready);
+  const hero=page.locator('.product-home'),copy=page.locator('.home-copy'),estimate=page.locator('.home-estimate');
+  const h=await hero.boundingBox(),c=await copy.boundingBox(),e=await estimate.boundingBox();
+  expect(h.width).toBeGreaterThan(0);
+  if(width<=900){
+   expect(e.y,c.width+'px content at '+width).toBeGreaterThanOrEqual(c.y+c.height);
+   expect(Math.abs(e.width-h.width)).toBeLessThan(2);
+   expect(Math.abs(c.width-e.width)).toBeLessThan(2);
+  }else{
+   expect(Math.abs(c.x-e.x)).toBeGreaterThan(100);
+   expect(e.width).toBeGreaterThan(250);
+  }
+  const slider=await page.locator('#homeConsumption').boundingBox();
+  expect(slider.width).toBeGreaterThan(80);
+  await expect(page.locator('#homeSaving')).toHaveCSS('white-space','nowrap');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  const before=await page.locator('#homeSaving').textContent();
+  await page.locator('#homeConsumption').fill('1200');
+  await expect(page.locator('#homeSaving')).not.toHaveText(before);
+ }
 });
