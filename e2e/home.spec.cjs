@@ -300,6 +300,7 @@ test('guide names exact actions and distinguishes the meter export from a bill',
 test('delivery delay is visible before users leave and at the send step',async({page})=>{
  await page.goto('/#upload');
  await expect(page.locator('#getMeterFile .meter-wait')).toBeVisible();
+ await expect(page.locator('#getMeterFile .meter-wait')).toContainText('עכשיו הזמן לכוס קפה!');
  await expect(page.locator('#getMeterFile .meter-wait')).toContainText('לא מגיע מיד');
  await expect(page.locator('#getMeterFile .meter-wait')).toContainText('מספר שעות');
  await page.locator('#quickGuide').click();

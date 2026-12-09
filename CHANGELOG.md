@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.16.6 — Friendlier waiting message
+- Use a short coffee-break message at both meter-request handoffs; suggest checking email in about an hour without promising delivery.
+
 ## 0.16.5 — Set email delivery expectations
 - Clarify that meter export email is not instant; suggest checking in 30–60 minutes and note it may take several hours.
 - Show waiting and recovery guidance at the request step and in the tutorial, with browser regression coverage.
