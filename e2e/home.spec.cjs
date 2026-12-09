@@ -181,6 +181,12 @@ test('meter file acquisition is adjacent to upload and supports no-file paths',a
  await expect(page.locator('#quickIEC')).toHaveAttribute('target','_blank');
  const upload=await page.locator('#dropzone').boundingBox(), help=await shortcut.boundingBox();
  expect(help.y+help.height).toBeLessThan(upload.y);
+ const explanation=page.locator('#meterExplanation');
+ await expect(explanation).toBeVisible();
+ await expect(explanation).toContainText('מתי צרכתם');
+ await expect(explanation).toContainText('רבע שעה');
+ await expect(explanation).toContainText('הקובץ נשאר במכשיר שלכם');
+ expect(await page.evaluate(()=>document.querySelector('#meterExplanation').getBoundingClientRect().bottom<=document.querySelector('#getMeterFile').getBoundingClientRect().top)).toBeTruthy();
  await expect(shortcut.locator('ol li')).toHaveCount(3);
  await expect(shortcut).toContainText('קובץ אקסל');
  await expect(shortcut).toContainText('למייל שלך');

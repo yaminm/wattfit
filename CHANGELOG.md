@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.2 — Explain the meter file before requesting it
+- Explain the difference between monthly billing totals and time-stamped meter data, with a day/evening example and local privacy reassurance.
+- Place the explanation before acquisition steps; remove redundant sidebar wording and test content/order.
+
 ## 0.16.1 — Acquisition-first onboarding
 - Real pilot feedback: a first-time user could not understand how to obtain the meter file. Put the acquisition steps before upload; explain the IEC Excel wording, email and return path in plain language.
 - Preserve a direct upload shortcut and illustrated guide; no external login automation or data collection.
