@@ -10,7 +10,7 @@
    const x=manualComparison(+by('manualKwh').value,+by('manualMonths').value,+by('manualRate').value,by('manualCurrent').value,by('manualGas').checked,by('manualHot').checked,by('manualReview').checked,by('manualCustom').value);
    by('manualHeadline').textContent='צריכה שנתית משוערת: '+fmt(x.yearly)+' קוט״ש';by('manualBase').textContent='עלות צריכה לפני הנחה: '+money(x.base);
    const root=by('manualRows');root.replaceChildren();
-   for(const v of x.rows){const tr=document.createElement('tr'),td=cell(tr,v.p[0]+' · '+v.p[1]),status=document.createElement('small');status.textContent=v.status==='personal'?'הצעה אישית':evidenceText(v.p)+(catalogRecord(v.p)?.monthlyFee?' · דמי תפעול '+catalogRecord(v.p).monthlyFee+' ₪ לחודש נוכו':'');status.style.display='block';td.append(status);link(td,v.url);cell(tr,v.p[2]+'%');cell(tr,money(v.s));cell(tr,x.current===null?'—':money(v.s-x.current));root.append(tr)}
+   for(const v of x.rows){const tr=document.createElement('tr'),td=cell(tr,v.p[0]+' · '+v.p[1]),status=document.createElement('small');status.textContent=v.status==='personal'?'הצעה אישית':evidenceText(v.p)+(catalogRecord(v.p)?.monthlyFee?' · דמי תפעול '+catalogRecord(v.p).monthlyFee+' ₪ לחודש נוכו':'');status.style.display='block';td.append(status);if(v.p[0]==='פזגז'){const note=document.createElement('small');note.textContent=catalogRecord(v.p).notes;td.append(note)}link(td,v.url);cell(tr,v.p[2]+'%');cell(tr,money(v.s));cell(tr,x.current===null?'—':money(v.s-x.current));root.append(tr)}
    by('manualResult').hidden=false;
   }catch(err){by('manualError').textContent=err.message;by('manualError').hidden=false}
  }

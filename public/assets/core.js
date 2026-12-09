@@ -2,8 +2,8 @@
 const $=x=>document.getElementById(x), fmt=x=>Math.round(x).toLocaleString('he-IL'), money=x=>fmt(x)+' ₪';
 // Canonical catalog. Stable IDs; changes tracked in Git and catalog snapshots.
 const tariffCatalog={
-  "version": "2026-12-07.1",
-  "reviewedAt": "2026-12-07",
+  "version": "2026-12-09.1",
+  "reviewedAt": "2026-12-09",
   "plans": [
     {
       "id": "plan-01",
@@ -14,7 +14,7 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -30,7 +30,7 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -46,7 +46,7 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -62,12 +62,12 @@ const tariffCatalog={
       "source": "https://super-power.co.il/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": null
+      "notes": "מבצע הצטרפות דיגיטלית לזמן מוגבל לפי הפרסום; מועד סיום לא אומת."
     },
     {
       "id": "plan-05",
@@ -78,7 +78,7 @@ const tariffCatalog={
       "source": "https://www.bezeq.co.il/benergy/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -94,7 +94,7 @@ const tariffCatalog={
       "source": "https://www.bezeq.co.il/benergy/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -110,7 +110,7 @@ const tariffCatalog={
       "source": "https://www.bezeq.co.il/benergy/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -158,12 +158,12 @@ const tariffCatalog={
       "source": "https://www.amisragas.co.il/amisragas-energy-electricity/",
       "eligibility": "gas",
       "evidence": "conditional",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": null
+      "notes": "7% ללקוחות גז פרטיים במרכזיית גז או שהזמינו מיכלי גז בשנה וחצי האחרונות, לפי אתר הספק."
     },
     {
       "id": "plan-11",
@@ -270,7 +270,7 @@ const tariffCatalog={
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -285,13 +285,13 @@ const tariffCatalog={
       "window": "day",
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
-      "evidence": "review",
-      "reviewedAt": "2026-12-07",
+      "evidence": "published",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": null
+      "notes": "20% א׳–ה׳ 07:00–17:00 פורסם בדף הרשמי; הסכם מלא עדיין דורש בדיקה."
     },
     {
       "id": "plan-19",
@@ -302,7 +302,7 @@ const tariffCatalog={
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -318,7 +318,7 @@ const tariffCatalog={
       "source": "https://cellcom.co.il/production/Private/1/energy3/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 0,
       "monthlyCap": null,
@@ -350,12 +350,12 @@ const tariffCatalog={
       "source": "https://www.pazgas.co.il/he/פירוט-תנאי-החבילות-פזגז-חשמל/",
       "eligibility": null,
       "evidence": "published",
-      "reviewedAt": "2026-12-07",
+      "reviewedAt": "2026-12-09",
       "effectiveFrom": null,
       "monthlyFee": 2.9,
       "monthlyCap": null,
       "holidayPolicy": "unspecified",
-      "notes": "תנאי החבילות סעיף 3: דמי תפעול 2.90 ₪ בכל המסלולים; עדכון מסמך 01/09/2025"
+      "notes": "תנאי החבילות מציינים 2.90 ₪ לחודש; תנאי התקשרות כלליים מאונדקסים מציינים 2.93 ₪. האומדן משתמש ב־2.90 ₪; יש לאמת את דמי התפעול בהצעה."
     }
   ],
   "points": {
@@ -367,12 +367,12 @@ const tariffCatalog={
     "source": "https://www.pazgas.co.il/he/פירוט-תנאי-החבילות-פזגז-חשמל/",
     "eligibility": "yellow",
     "evidence": "conditional",
-    "reviewedAt": "2026-12-07",
+    "reviewedAt": "2026-12-09",
     "effectiveFrom": null,
     "monthlyFee": 2.9,
     "monthlyCap": 50,
     "holidayPolicy": "unspecified",
-    "notes": "עד 10% צבירה, בכפוף לחברות במועדון ומימוש; לא הנחה כספית."
+    "notes": "עד 10% צבירה, תקרה 50 ₪ לחודש; נדרש מימוש. דמי תפעול לפי תנאי החבילות 2.90 ₪, במסמך כללי מאונדקס 2.93 ₪; יש לאמת."
   }
 };
 const plans=tariffCatalog.plans.map(p=>[p.provider,p.name,p.percent,p.window,p.source,...(p.eligibility?[p.eligibility]:[])]);
