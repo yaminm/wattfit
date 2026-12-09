@@ -1,7 +1,7 @@
 // Compact, accessible tutorial. Only the active step contributes to height.
 (()=>{
  const get=id=>document.getElementById(id),g=get('guide'),slides=[...document.querySelectorAll('.gslide')],prev=get('guidePrev'),next=get('guideNext'),steps=get('guideDots');
- const names=['התחברות','בחירת תקופה','בקשת קובץ','שליחה למייל','הורדה'];
+ const names=['מצב צריכה עדכני','״לפי תקופה״','״למייל שלך״','״שלחו לי״','הורדת CSV'];
  let step=0;
  const show=n=>{
   step=Math.max(0,Math.min(slides.length-1,n));

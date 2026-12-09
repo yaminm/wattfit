@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.4 — Exact-action guide
+- Name each guide step after the actual screen, tab or button; quote the full Excel-export line and clarify the expected result after clicking.
+- Clarify the email attachment and return to upload. Retain illustrated screens and test all five headings.
+
 ## 0.16.3 — Wrong-file recovery
 - Explain that a bill, screenshot and meter CSV are different inputs; provide manual alternative before selection.
 - Validate filename/type and common binary signatures before parsing; give actionable messages instead of parser errors, preserve retry and reset behavior.

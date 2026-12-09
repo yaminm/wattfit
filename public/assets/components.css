@@ -514,3 +514,5 @@ html{scroll-behavior:auto}
 .import-recovery{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 12px;font-size:13px}
 .import-recovery[hidden]{display:none!important}
 @media(max-width:600px){.import-recovery a{display:inline-flex;align-items:center;min-height:44px}}
+
+#guide .guide-target{border-inline-start:3px solid var(--accent);padding:9px 12px;background:var(--accent-pale);color:var(--ink);line-height:1.6;max-width:48ch}#guide .guide-target strong{display:inline;text-decoration:underline;text-underline-offset:3px}#guide .guide-instruction>p{max-width:55ch}

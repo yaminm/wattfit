@@ -284,3 +284,15 @@ test('seasonal comparison distinguishes complete data from partial data',async({
  await expect(page.locator('[data-season="winter"]')).toContainText('נתונים חלקיים');
  await expect(page.locator('[data-season="summer"]')).toContainText('אין בסיס להשוואה');
 });
+
+test('guide names exact actions and distinguishes the meter export from a bill',async({page})=>{
+ await page.goto('/#guide');
+ const titles=['פתחו את ״מצב צריכה עדכני״','לחצו על ״לפי תקופה״','לחצו על ״למייל שלך״','הזינו מייל ולחצו על ״שלחו לי״','הורידו מהמייל את קובץ ה־CSV'];
+ for(let i=0;i<titles.length;i++){
+  await page.locator('#guideDots button').nth(i).click();
+  await expect(page.locator('.gslide:visible h3').first()).toHaveText(titles[i]);
+  if(i===2){await expect(page.locator('.gslide:visible .guide-target')).toContainText('שליחת קובץ אקסל עם נתוני צריכה מהשנתיים האחרונות');await expect(page.locator('.gslide:visible .guide-instruction')).toContainText('לא לחשבון החשמל');}
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+ }
+ await page.locator('#guideNext').click();await expect(page.locator('#guide')).not.toHaveAttribute('open','');await expect(page.locator('#dropzone')).toBeInViewport();
+});
