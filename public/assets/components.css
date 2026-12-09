@@ -516,3 +516,7 @@ html{scroll-behavior:auto}
 @media(max-width:600px){.import-recovery a{display:inline-flex;align-items:center;min-height:44px}}
 
 #guide .guide-target{border-inline-start:3px solid var(--accent);padding:9px 12px;background:var(--accent-pale);color:var(--ink);line-height:1.6;max-width:48ch}#guide .guide-target strong{display:inline;text-decoration:underline;text-underline-offset:3px}#guide .guide-instruction>p{max-width:55ch}
+
+.meter-wait{margin:10px 0;padding:10px 12px;border-inline-start:3px solid #c89529;background:var(--sun-pale);border-radius:4px;color:var(--ink)}
+.meter-wait strong{display:block;font-size:14px;line-height:1.5}
+.meter-wait p,#guide .meter-wait p{font-size:13px;line-height:1.65;margin:4px 0 0;color:var(--ink)}

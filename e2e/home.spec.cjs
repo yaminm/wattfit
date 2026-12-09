@@ -296,3 +296,17 @@ test('guide names exact actions and distinguishes the meter export from a bill',
  }
  await page.locator('#guideNext').click();await expect(page.locator('#guide')).not.toHaveAttribute('open','');await expect(page.locator('#dropzone')).toBeInViewport();
 });
+
+test('delivery delay is visible before users leave and at the send step',async({page})=>{
+ await page.goto('/#upload');
+ await expect(page.locator('#getMeterFile .meter-wait')).toBeVisible();
+ await expect(page.locator('#getMeterFile .meter-wait')).toContainText('לא מגיע מיד');
+ await expect(page.locator('#getMeterFile .meter-wait')).toContainText('מספר שעות');
+ await page.locator('#quickGuide').click();
+ await page.locator('#guideDots button').nth(3).click();
+ await expect(page.locator('.gslide:visible .meter-wait')).toBeVisible();
+ await expect(page.locator('.gslide:visible .meter-wait')).toContainText('אין צורך להישאר באתר');
+ await page.locator('#guideNext').click();
+ await expect(page.locator('.gslide:visible .guide-instruction')).toContainText('ספאם');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+});

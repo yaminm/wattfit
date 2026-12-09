@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.5 — Set email delivery expectations
+- Clarify that meter export email is not instant; suggest checking in 30–60 minutes and note it may take several hours.
+- Show waiting and recovery guidance at the request step and in the tutorial, with browser regression coverage.
+
 ## 0.16.4 — Exact-action guide
 - Name each guide step after the actual screen, tab or button; quote the full Excel-export line and clarify the expected result after clicking.
 - Clarify the email attachment and return to upload. Retain illustrated screens and test all five headings.
