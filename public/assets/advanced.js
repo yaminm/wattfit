@@ -42,7 +42,7 @@ function drawSeasons(d){
   coverage.textContent=s.expectedDays?s.covered+' מתוך '+s.expectedDays+' ימים מלאים · '+s.months+' מתוך 3 סוגי חודשים':'אין נתונים בתקופה';
   heading.append(coverage);
   cell(s.average===null?'—':oneDecimal(s.average)+' קוט״ש');
-  if(!s.best){cell('אין בסיס להשוואה');cell('—');cell('—')}
+  if(!s.best){cell(s.observedDays&&s.total===0?'לא נמדדה צריכה חיובית':'אין בסיס להשוואה');cell('—');cell(s.overall?money(s.overall.s):'—')}
   else{
    const winner=cell(s.winners.length>1?'מסלולים בתיקו':label(s.best)),detail=document.createElement('small');
    detail.textContent=s.complete?'כיסוי מלא לפי מרווח המדידה':'נתונים חלקיים — לא המלצה לעונה שלמה';

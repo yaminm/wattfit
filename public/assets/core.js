@@ -569,8 +569,8 @@ function seasonalComparison(records,rate,candidates,overallKey,yellowValue=0,bou
  return [...buckets.values()].map(b=>{
   const r=b.records,usage=detailedUsage(r),total=sum(r);
   const covered=usage.fullDays,complete=b.monthTypes.size===3&&b.expectedDays>0&&covered===b.expectedDays;
-  const ranked=r.length&&total>0?candidates.map(x=>({key:planKey(x),p:x.p,s:x.custom?customSavings(r,rate,x.custom,origin).s:x.y?yellowSavings(r,rate,yellowValue):catalogSavings(r,rate,x.p).s})).sort((a,b)=>b.s-a.s):[];
-  const best=ranked[0]||null,overall=ranked.find(x=>x.key===overallKey)||null;
+  const ranked=r.length?candidates.map(x=>({key:planKey(x),p:x.p,s:x.custom?customSavings(r,rate,x.custom,origin).s:x.y?yellowSavings(r,rate,yellowValue):catalogSavings(r,rate,x.p).s})).sort((a,b)=>b.s-a.s):[];
+  const best=total>0?(ranked[0]||null):null,overall=ranked.find(x=>x.key===overallKey)||null;
   const winners=best?ranked.filter(x=>Math.abs(x.s-best.s)<0.005):[];
   return {key:b.key,expectedDays:b.expectedDays,covered,observedDays:usage.observedDays,months:b.monthTypes.size,complete,total,average:usage.seasons[0]?.average??null,ranked,best,overall,winners,gap:best&&overall?Math.max(0,best.s-overall.s):null};
  });
