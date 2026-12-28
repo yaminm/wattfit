@@ -163,6 +163,8 @@ test('editorial review: tutorial shows one compact step, consumption navigation 
  expect(Math.abs((await current.boundingBox()).height-(await page.locator('#guideSlides').boundingBox()).height)).toBeLessThan(3);
  for(let step=1;step<=5;step++){await page.locator('#guideDots button').nth(step-1).click();await expect(page.locator('.gslide:visible')).toHaveCount(1);await expect(page.locator('#stepCount')).toHaveText('שלב '+step+' מתוך 5')}
  await page.locator('#guideNext').click();
+ await expect(page.locator('#guideRecap')).toBeVisible();
+ await page.locator('#skipGuide').click();
  await expect(page.locator('#guide')).not.toHaveAttribute('open','');
  await page.locator('#homeDemo').click();
  await page.locator('#openUsage').click();
@@ -243,4 +245,17 @@ test('homepage hero is single-column on phones and tablets, two columns on deskt
   await page.locator('#homeConsumption').fill('1200');
   await expect(page.locator('#homeSaving')).not.toHaveText(before);
  }
+});
+
+test('practice leads to a recap before leaving for IEC',async({page})=>{
+ await page.goto('/');
+ await page.locator('.home-cta a[href="#guide"]').click();
+ for(let i=1;i<=5;i++){
+  await expect(page.locator('#stepCount')).toHaveText('שלב '+i+' מתוך 5');
+  await expect(page.locator('#quickIEC')).toBeHidden();
+  await page.locator('.practice-target:visible').click();
+ }
+ await expect(page.locator('#quickIEC')).toBeVisible();
+ await page.locator('#retryGuide').click();
+ await expect(page.locator('#stepCount')).toHaveText('שלב 1 מתוך 5');
 });
