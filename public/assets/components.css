@@ -458,3 +458,17 @@ main:has(#output:not([hidden])) #reportSettings #prefs>.advanced{grid-column:1/-
  .site-header .brand{font-size:22px}
  .headnav{max-width:160px;gap:4px 7px}
 }
+
+.home-cta{flex-wrap:wrap}
+.practice-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:8px 0 16px}
+#guideRecap{max-width:620px;margin:auto;padding:16px;background:#f1f7f5;color:#233a73;border-radius:16px}
+#guideRecap ol{padding-inline-start:22px;line-height:1.8}
+#guideRecap :is(button,a){margin-block:5px}
+#guideReturn{border-top:1px solid #adc6c4;margin-top:14px}
+#guide.recap :is(.practice-bar,#guideDots,.guide-nav,#guideSlides){display:none!important}
+#guide .practice-target{cursor:pointer;outline:3px solid #00685d;outline-offset:2px;border-radius:8px;min-height:44px}
+#guide .practice-target:focus-visible{outline:4px solid #233a73}
+@media(prefers-reduced-motion:no-preference){
+ #guide .practice-target{animation:guidePulse 1.6s ease-out infinite}
+ @keyframes guidePulse{from{box-shadow:0 0 0 3px #00806e55}to{box-shadow:0 0 0 12px transparent}}
+}
